@@ -1,0 +1,17 @@
+{
+  "name": "knowledge-funnel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "First working release of Knowledge Funnel: lecture notes for Obsidian and NJROTC Brain Brawl review.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node scripts/acceptance.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0"
+  }
+}

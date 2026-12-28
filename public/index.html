@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Funnel</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Obsidian notes and Brain Brawl</p>
+      <h1>Knowledge Funnel</h1>
+    </div>
+    <nav>
+      <button type="button" data-view="submit" class="nav active">Submit</button>
+      <button type="button" data-view="review" class="nav">Review</button>
+      <button type="button" data-view="brawl" class="nav">Brain Brawl</button>
+      <button type="button" id="logout" class="ghost" hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="auth" class="panel">
+      <h2>Sign in to your notes</h2>
+      <p>Uploads stay in private storage for this account. A different account cannot open them.</p>
+      <form id="auth-form" class="stack">
+        <label>Name <input name="name" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <div class="row">
+          <button type="submit">Sign in</button>
+          <button type="button" id="register">Create account</button>
+        </div>
+      </form>
+      <p id="auth-error" class="error" hidden></p>
+    </section>
+
+    <section id="submit" class="panel" hidden>
+      <h2>Submit a lecture</h2>
+      <p>Drop an MP4 and an optional WebVTT or SRT transcript. A supplied transcript is used before any transcription service.</p>
+      <form id="upload-form" class="stack">
+        <label>Title <input name="title" placeholder="Constant speed"></label>
+        <label class="drop">MP4
+          <input name="video" type="file" accept="video/mp4,.mp4">
+        </label>
+        <label class="drop">Transcript
+          <input name="transcript" type="file" accept=".vtt,.srt,text/vtt">
+        </label>
+        <button type="submit">Start review job</button>
+      </form>
+      <p id="capability" class="note"></p>
+      <p id="upload-status" class="note"></p>
+      <h3>Recent submissions</h3>
+      <ul id="source-list" class="list"></ul>
+    </section>
+
+    <section id="review" class="panel" hidden>
+      <div class="review-head">
+        <div>
+          <h2 id="review-title">Review</h2>
+          <p id="review-meta" class="note"></p>
+        </div>
+        <div class="row">
+          <button type="button" id="export-zip">Export ZIP</button>
+          <button type="button" id="export-md">Download Markdown</button>
+          <button type="button" id="delete-source" class="danger">Delete source</button>
+        </div>
+      </div>
+      <div id="unresolved" class="warning" hidden></div>
+      <div class="review-grid">
+        <div>
+          <video id="player" controls hidden></video>
+          <p id="no-video" class="note" hidden>No video in this session. The transcript and review controls stay available. No screenshot is invented from the transcript.</p>
+          <div id="frames" class="frames"></div>
+      <div class="row">
+        <button type="button" id="capture">Capture current frame</button>
+        <label class="replace-label">Replace selected frame
+          <input id="replace-image" type="file" accept="image/png,image/jpeg">
+        </label>
+      </div>
+        </div>
+        <div>
+          <h3>Transcript</h3>
+          <ol id="cues" class="cues"></ol>
+        </div>
+        <div>
+          <h3>Markdown preview</h3>
+          <pre id="note" class="note-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="brawl" class="panel" hidden>
+      <h2>NJROTC import</h2>
+      <p>Comma-delimited Anki text with question, answer, and deck. Optional source IDs and tags. Headerless files are previewed before import.</p>
+      <form id="brawl-form" class="stack">
+        <label>Anki text <textarea name="text" rows="8" required></textarea></label>
+        <label>Answer rules JSON <textarea name="rules" rows="6" placeholder="Optional"></textarea></label>
+        <div class="row">
+          <button type="button" id="preview-brawl">Preview mapping</button>
+          <button type="submit">Import</button>
+        </div>
+      </form>
+      <pre id="brawl-preview" class="note-preview"></pre>
+      <div id="brawl-review"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
