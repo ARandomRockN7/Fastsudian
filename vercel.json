@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/note.js": {
+      "maxDuration": 60
+    },
+    "api/oembed.js": {
+      "maxDuration": 15
+    }
+  }
+}

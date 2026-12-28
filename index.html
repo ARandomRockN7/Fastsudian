@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fastsudian</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">YouTube to Obsidian</p>
+        <h1>Fastsudian</h1>
+        <p class="lede">
+          Paste a YouTube link and the transcript from Show transcript, or upload a VTT/SRT file.
+          The page writes one Markdown note. It does not fetch YouTube captions.
+        </p>
+      </header>
+
+      <form id="note-form">
+        <label>
+          YouTube link
+          <input id="youtube-url" name="youtubeUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…" />
+        </label>
+        <p id="oembed-status" class="status" hidden></p>
+
+        <label>
+          Transcript
+          <textarea id="transcript" name="transcript" rows="14" placeholder="Paste the transcript here. Timestamps like 0:02 on their own line are kept."></textarea>
+        </label>
+
+        <label class="file">
+          Or upload VTT / SRT
+          <input id="transcript-file" name="file" type="file" accept=".vtt,.srt,text/vtt,text/plain" />
+        </label>
+
+        <label class="file">
+          Previous note, if you are rebuilding
+          <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
+        </label>
+        <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
+
+        <div class="actions">
+          <button type="submit" id="build-btn">Write note</button>
+          <button type="button" id="download-btn" disabled>Download .md</button>
+        </div>
+      </form>
+
+      <p id="form-status" class="status" role="status"></p>
+      <section id="preview-wrap" hidden>
+        <h2>Note preview</h2>
+        <pre id="preview"></pre>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
