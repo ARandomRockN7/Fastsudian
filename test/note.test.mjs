@@ -250,8 +250,10 @@ test("transcript fallback writes a short opening summary and timestamped study s
   assert.match(note.markdown, /## My notes/);
   const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
   assert.equal(/What did the speaker say at/.test(questions), false);
-  assert.match(questions, /main argument/);
+  assert.equal(/main argument/.test(questions), false);
+  assert.equal(/walkthrough step/.test(questions), false);
   assert.match(questions, /define Creativity/);
+  assert.match(questions, /hierarchy of subjects/);
   const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
   for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
     const claim = line.replace(/^- /, "").replace(/\s+\[.*$/, "").replace(/\s+\d+:\d+$/, "");
@@ -267,8 +269,9 @@ test("fallback questions can be answered later from the note", () => {
     walkthrough: [{ heading: "Water evaporates from the leaf" }],
   });
   assert.equal(questions.some((question) => /What did the speaker say at/.test(question)), false);
-  assert.match(questions.join(" "), /define Xylem/);
-  assert.match(questions.join(" "), /walkthrough step/);
+  assert.equal(questions.some((question) => /main argument|walkthrough step/.test(question)), false);
+  assert.match(questions.join(" "), /xylem carry/i);
+  assert.ok(questions.length >= 2 && questions.length <= 3);
 });
 
 test("fallback does not ask for a definition the note does not contain", async () => {
@@ -287,7 +290,8 @@ test("fallback does not ask for a definition the note does not contain", async (
   const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
   assert.match(note.markdown, /## Definitions[\s\S]*Xylem/);
   assert.match(note.markdown, /tissue that carries that water upward/);
-  assert.match(questions, /define Xylem/);
+  assert.match(questions, /xylem carry/i);
+  assert.equal(/main argument|walkthrough step/.test(questions), false);
   assert.equal(noteHasDefinition([], "creativity"), false);
 });
 
@@ -442,6 +446,48 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   assert.match(walkthrough, /soil is dry/);
   assert.match(note.markdown, /Transcript source: Pasted transcript\n/);
   assert.equal(note.markdown.includes("Pasted transcript (pasted)"), false);
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.match(questions, /xylem carry/i);
+  assert.match(questions, /soil is dry/i);
+  assert.equal(/main argument|walkthrough step/.test(questions), false);
+  const questionLines = questions.split("\n").filter((item) => item.startsWith("- "));
+  assert.ok(questionLines.length >= 2 && questionLines.length <= 3);
+});
+
+test("TED revisit questions stay tied to claims already in the note", async () => {
+  const { readFile } = await import("node:fs/promises");
+  let transcript = "";
+  try {
+    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
+  } catch {
+    transcript = [
+      "2:41",
+      "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
+      "2:49",
+      "Creativity now is as important in education as literacy, and we should treat it with the same status.",
+      "8:19",
+      "Every education system on earth has the same hierarchy of subjects.",
+      "12:48",
+      "My definition -- creativity is the process of having original ideas that have value.",
+    ].join("\n");
+  }
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    transcript,
+  });
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
+  assert.match(questions, /define creativity/i);
+  assert.match(questions, /hierarchy of subjects/i);
+  assert.equal(/main argument|walkthrough step/.test(questions), false);
+  assert.equal(/human beings disappeared/i.test(questions), false);
+  assert.match(keyIdeas, /all kids have tremendous talents, and we squander them, pretty ruthlessly/i);
+  assert.match(keyIdeas, /creativity now is as important in education as literacy/i);
+  assert.match(keyIdeas, /2:41/);
+  assert.match(keyIdeas, /2:49/);
+  const questionLines = questions.split("\n").filter((item) => item.startsWith("- "));
+  assert.ok(questionLines.length >= 2 && questionLines.length <= 3);
 });
 
 test("compare preview shows summary and key ideas without the missing-key warning", () => {
