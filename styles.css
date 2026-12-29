@@ -198,6 +198,7 @@ textarea { resize: vertical; min-height: 120px; }
   white-space: pre-wrap;
   font: 0.92rem/1.45 ui-sans-serif, system-ui, sans-serif;
   box-sizing: border-box;
+  overflow: auto;
   resize: none;
 }
 #edit-log-wrap, #preference-log-wrap {
