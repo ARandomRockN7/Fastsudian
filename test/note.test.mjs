@@ -103,6 +103,29 @@ test("manual note works without a YouTube link", async () => {
   assert.equal(note.markdown.includes("Pasted transcript (pasted)"), false);
 });
 
+test("a typed title stays when a YouTube link is present", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    title: "My classroom title",
+    transcript: "0:08\nXylem is the tissue that carries that water upward.\n",
+  });
+  assert.equal(note.title, "My classroom title");
+  assert.match(note.markdown, /^title: "My classroom title"$/m);
+  assert.equal(note.markdown.includes("Do schools kill creativity?"), false);
+});
+
+test("an empty title takes the YouTube title", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    title: "",
+    transcript: "0:08\nXylem is the tissue that carries that water upward.\n",
+  });
+  assert.equal(note.title, "Do schools kill creativity? | Sir Ken Robinson | TED");
+  assert.match(note.markdown, /^title: "Do schools kill creativity\? \| Sir Ken Robinson \| TED"$/m);
+});
+
 test("automated without a key points to Manual", async () => {
   await assert.rejects(
     () =>
