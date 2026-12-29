@@ -376,6 +376,7 @@ async function writeNote(extra = {}) {
   lastNote = null;
   buildBtn.disabled = true;
   renderResultBtn.disabled = true;
+  buildBtn.setAttribute("aria-busy", "true");
   setStatus(formStatus, extra.chatgptResult ? "Rendering the pasted result…" : "Writing the note…");
   try {
     const data = await writeNoteRequest(extra);
@@ -398,6 +399,7 @@ async function writeNote(extra = {}) {
     setStatus(formStatus, err.message, "error");
   } finally {
     buildBtn.disabled = false;
+    buildBtn.removeAttribute("aria-busy");
     renderResultBtn.disabled = false;
   }
 }

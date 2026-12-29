@@ -22,6 +22,10 @@ If `OPENAI_API_KEY` is set on the server, generation uses the same brain. Fine-t
 6. Download the `.md` note and open it in Obsidian.
 7. Write under `## My notes`. Rebuilding the generated sections leaves that heading and its text in place.
 
+## Design
+
+The page follows the Editorial skill copied from awesome-design-skills. The copied skills, tokens, and example images are in `design/awesome-design-skills/`. See `design/README.md`.
+
 ## Local
 
 ```bash
