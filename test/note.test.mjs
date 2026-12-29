@@ -987,6 +987,45 @@ test("TED definition uses the transcript line that states it", async () => {
   assert.match(classroom.markdown, /\*\*Xylem:\*\* the tissue that carries that water upward 0:08/);
 });
 
+test("a second matching shorter-summary complaint proposes the rule", () => {
+  const brain = defaultBrain();
+  const original = "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n";
+  const edited = "## Summary\n\nOne.\n\n## Key ideas\n\n- A\n";
+  const first = proposeBrainUpdate({ original, edited, brain, editLog: [] });
+  assert.equal(first.kind, "rule");
+  assert.match(first.rule, /1 sentence/);
+  assert.equal(first.message.includes("again"), false);
+  const second = proposeBrainUpdate({
+    original,
+    edited,
+    brain,
+    editLog: [
+      {
+        title: "Classroom talk",
+        before: "One. Two. Three.",
+        after: "One.",
+      },
+      {
+        title: "Classroom talk",
+        before: "One. Two. Three.",
+        after: "One.",
+        kind: "short-summary",
+      },
+    ],
+  });
+  assert.equal(second.kind, "rule");
+  assert.match(second.rule, /1 sentence/);
+  assert.match(second.message, /shortened the summary again/);
+  assert.equal(second.note, "");
+  const wording = proposeBrainUpdate({
+    original: "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- Keep this line.\n",
+    edited: "## Summary\n\nOne changed. Two. Three.\n\n## Key ideas\n\n- Keep this line.\n",
+    brain,
+  });
+  assert.equal(wording.kind, "example");
+  assert.deepEqual(brain, defaultBrain());
+});
+
 test("a sixth gold example stays in the gold log and can swap back into the prompt", () => {
   let brain = defaultBrain();
   const starter = brain.goldExamples;

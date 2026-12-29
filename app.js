@@ -1,5 +1,5 @@
 import { renderCompareHtml, renderNoteHtml } from "./preview.js";
-import { goldExampleCompare, proposeBrainUpdate } from "./lib/propose.mjs";
+import { goldExampleCompare, proposeBrainUpdate, sectionBody, sentenceCount } from "./lib/propose.mjs";
 import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
@@ -582,16 +582,31 @@ function currentEditReason() {
   return oneLineReason(editReasonInput?.value);
 }
 
+function shortenedSummaryKind(beforeMarkdown, afterMarkdown) {
+  const before = sentenceCount(sectionBody(beforeMarkdown, "Summary") || sectionBody(beforeMarkdown, "Overview"));
+  const after = sentenceCount(sectionBody(afterMarkdown, "Summary") || sectionBody(afterMarkdown, "Overview"));
+  return after > 0 && after < before ? "short-summary" : "";
+}
+
 function rememberEdit(beforeMarkdown, afterMarkdown, reason = currentEditReason()) {
   const edits = readJson(EDIT_KEY, []);
   const before = summaryExcerpt(beforeMarkdown);
   const after = summaryExcerpt(afterMarkdown);
   const title = noteTitle();
   const noted = oneLineReason(reason);
+  const kind = shortenedSummaryKind(beforeMarkdown, afterMarkdown);
   const last = edits[edits.length - 1];
   if (last && last.title === title && last.before === before && last.after === after) {
+    let changed = false;
     if (noted && !oneLineReason(last.reason)) {
       last.reason = noted;
+      changed = true;
+    }
+    if (kind && last.kind !== kind) {
+      last.kind = kind;
+      changed = true;
+    }
+    if (changed) {
       localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
       renderLogs();
     }
@@ -604,6 +619,7 @@ function rememberEdit(beforeMarkdown, afterMarkdown, reason = currentEditReason(
     before,
     after,
     reason: noted,
+    kind,
     markdown: afterMarkdown,
   });
   localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
