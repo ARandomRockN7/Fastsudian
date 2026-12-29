@@ -452,6 +452,72 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   assert.equal(/main argument|walkthrough step/.test(questions), false);
   const questionLines = questions.split("\n").filter((item) => item.startsWith("- "));
   assert.ok(questionLines.length >= 2 && questionLines.length <= 3);
+  const links = note.markdown.split("## Links")[1].split("## ")[0];
+  const myNotes = note.markdown.split("## My notes")[1].split("## ")[0];
+  assert.match(links, /\[\[Xylem\]\]/);
+  assert.equal(links.includes("Suggested links stay empty until you add them."), false);
+  assert.equal(myNotes.includes("[[Xylem]]"), false);
+  assert.equal(/\[\[(?:Photosynthesis|Chlorophyll|Osmosis)\]\]/.test(links), false);
+});
+
+test("suggested links stay on terms the note already names", async () => {
+  const classroom = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem is the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  assert.match(classroom.markdown, /## Links[\s\S]*\[\[Xylem\]\]/);
+
+  const { readFile } = await import("node:fs/promises");
+  let transcript = "";
+  try {
+    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
+  } catch {
+    transcript = [
+      "2:41",
+      "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
+      "8:19",
+      "Every education system on earth has the same hierarchy of subjects.",
+      "12:48",
+      "My definition -- creativity is the process of having original ideas that have value.",
+    ].join("\n");
+  }
+  const ted = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    transcript,
+  });
+  const tedLinks = ted.markdown.split("## Links")[1].split("## ")[0];
+  const tedNotes = ted.markdown.split("## My notes")[1].split("## ")[0];
+  assert.match(ted.markdown, /creativity/i);
+  assert.match(tedLinks, /\[\[Creativity\]\]/);
+  assert.match(tedLinks, /\[\[Hierarchy of subjects\]\]/);
+  assert.equal(tedNotes.includes("[[Creativity]]"), false);
+  assert.equal(/\[\[(?:Photosynthesis|Montessori|Finland)\]\]/.test(tedLinks), false);
+  const headings = [...ted.markdown.matchAll(/^### (.+?) — /gm)].map((match) => match[1]);
+  for (const heading of headings) {
+    if (new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(transcript)) {
+      assert.match(tedLinks, new RegExp(`\\[\\[${heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\]\\]`));
+    }
+  }
+
+  const empty = await buildNote({
+    mode: "manual",
+    title: "Banter",
+    transcript: "0:02\nGood morning. How are you?\n0:04\n(Audience) Good.\n",
+  });
+  const emptyLinks = empty.markdown.split("## Links")[1].split("## ")[0];
+  assert.match(emptyLinks, /Suggested links stay empty until you add them/);
+  assert.equal(/\[\[[^\]]+\]\]/.test(emptyLinks), false);
 });
 
 test("TED revisit questions stay tied to claims already in the note", async () => {
