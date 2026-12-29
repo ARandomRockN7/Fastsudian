@@ -4,6 +4,8 @@ import { parseYoutubeUrl, timestampLink } from "../lib/youtube.mjs";
 import { parseTranscript } from "../lib/transcript.mjs";
 import { extractMyNotes } from "../lib/my-notes.mjs";
 import { transcriptNote } from "../lib/note.mjs";
+import { buildNote } from "../lib/pipeline.mjs";
+import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -74,10 +76,41 @@ test("rebuild keeps My notes", () => {
   assert.match(second.markdown, /OPENAI_API_KEY/);
 });
 
+test("manual note works without a YouTube link", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "",
+    title: "Classroom talk",
+    transcript: "0:02\nGood morning. How are you?\n0:04\n(Audience) Good.\n",
+  });
+  assert.equal(note.title, "Classroom talk");
+  assert.match(note.markdown, /## My notes/);
+  assert.match(note.markdown, /No YouTube link was provided/);
+  assert.equal(note.markdown.includes("youtube.com/watch"), false);
+  assert.equal(note.videoId, "");
+});
+
+test("automated without a key points to Manual", async () => {
+  await assert.rejects(
+    () =>
+      buildNote({
+        mode: "automated",
+        youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+      }),
+    (err) => {
+      assert.equal(err.code, "missing_transcript_key");
+      assert.match(err.message, /Manual/);
+      assert.equal(err.message, missingTranscriptApiMessage());
+      return true;
+    },
+  );
+});
+
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
   const files = [
     "lib/youtube.mjs",
     "lib/pipeline.mjs",
+    "lib/transcriptapi.mjs",
     "api/note.js",
     "api/oembed.js",
     "index.html",
@@ -87,6 +120,8 @@ test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
   assert.equal(blob.includes("youtube-transcript-api"), false);
   assert.equal(blob.includes("yt-dlp"), false);
   assert.equal(blob.includes("timedtext"), false);
+  assert.equal(blob.includes("youtubetotranscript.com/transcript"), false);
   assert.equal(/brain brawl/i.test(blob), false);
   assert.equal(blob.includes("OPENAI_API_KEY="), false);
+  assert.equal(blob.includes("TRANSCRIPTAPI_API_KEY="), false);
 });

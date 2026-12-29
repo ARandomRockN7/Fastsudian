@@ -1,5 +1,6 @@
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
+const titleInput = document.querySelector("#note-title");
 const transcriptInput = document.querySelector("#transcript");
 const fileInput = document.querySelector("#transcript-file");
 const previousInput = document.querySelector("#previous-file");
@@ -9,16 +10,48 @@ const previewWrap = document.querySelector("#preview-wrap");
 const preview = document.querySelector("#preview");
 const downloadBtn = document.querySelector("#download-btn");
 const buildBtn = document.querySelector("#build-btn");
+const manualFields = document.querySelector("#manual-fields");
+const modeHelp = document.querySelector("#mode-help");
+const modeInputs = [...document.querySelectorAll('input[name="mode"]')];
 
 let lastNote = null;
 let uploadedName = "";
 let previousMarkdown = "";
+
+function currentMode() {
+  return modeInputs.find((input) => input.checked)?.value || "manual";
+}
 
 function setStatus(el, text, kind) {
   el.hidden = !text;
   el.textContent = text || "";
   if (kind) el.dataset.kind = kind;
   else delete el.dataset.kind;
+}
+
+async function syncMode() {
+  const automated = currentMode() === "automated";
+  manualFields.hidden = automated;
+  urlInput.required = automated;
+  if (!automated) {
+    modeHelp.textContent = "Paste the transcript yourself. A YouTube link is optional.";
+    return;
+  }
+  modeHelp.textContent = "Automated asks TranscriptAPI for the transcript. Checking whether a key is configured…";
+  try {
+    const response = await fetch("/api/health");
+    const data = await response.json();
+    if (!data.transcriptApi) {
+      modeHelp.textContent =
+        "Automated needs TRANSCRIPTAPI_API_KEY, and no key is configured. Use Manual and paste the transcript.";
+      setStatus(formStatus, modeHelp.textContent, "error");
+      return;
+    }
+    modeHelp.textContent = "Automated will fetch the transcript with TranscriptAPI. Paste a YouTube link.";
+  } catch {
+    modeHelp.textContent =
+      "Could not check the TranscriptAPI key. Use Manual and paste the transcript.";
+  }
 }
 
 async function lookupTitle() {
@@ -37,6 +70,9 @@ async function lookupTitle() {
     setStatus(oembedStatus, err.message, "error");
   }
 }
+
+modeInputs.forEach((input) => input.addEventListener("change", syncMode));
+syncMode();
 
 urlInput.addEventListener("change", lookupTitle);
 urlInput.addEventListener("blur", lookupTitle);
@@ -67,7 +103,9 @@ form.addEventListener("submit", async (event) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        mode: currentMode(),
         youtubeUrl: urlInput.value.trim(),
+        title: titleInput.value.trim(),
         transcript: transcriptInput.value,
         filename: uploadedName,
         previousMarkdown,

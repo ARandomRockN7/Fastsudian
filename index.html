@@ -12,27 +12,48 @@
         <p class="eyebrow">YouTube to Obsidian</p>
         <h1>Fastsudian</h1>
         <p class="lede">
-          Paste a YouTube link and the transcript from Show transcript, or upload a VTT/SRT file.
-          The page writes one Markdown note. It does not fetch YouTube captions.
+          Manual is the main path: paste a transcript, with or without a YouTube link.
+          Automated can fetch a transcript later, once a TranscriptAPI key is set on the server.
+          This page does not scrape YouTube.
         </p>
       </header>
 
       <form id="note-form">
+        <fieldset class="modes">
+          <legend>Transcript mode</legend>
+          <label class="choice">
+            <input type="radio" name="mode" value="manual" checked />
+            Manual — paste or upload the transcript
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" value="automated" />
+            Automated — fetch with TranscriptAPI
+          </label>
+        </fieldset>
+        <p id="mode-help" class="hint">Paste the transcript yourself. A YouTube link is optional.</p>
+
+        <label>
+          Note title, if there is no YouTube link
+          <input id="note-title" name="title" type="text" placeholder="Optional title for a transcript from another video" />
+        </label>
+
         <label>
           YouTube link
-          <input id="youtube-url" name="youtubeUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…" />
+          <input id="youtube-url" name="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=…  (optional in Manual)" />
         </label>
         <p id="oembed-status" class="status" hidden></p>
 
-        <label>
-          Transcript
-          <textarea id="transcript" name="transcript" rows="14" placeholder="Paste the transcript here. Timestamps like 0:02 on their own line are kept."></textarea>
-        </label>
+        <div id="manual-fields">
+          <label>
+            Transcript
+            <textarea id="transcript" name="transcript" rows="14" placeholder="Paste the transcript here. Timestamps like 0:02 on their own line are kept."></textarea>
+          </label>
 
-        <label class="file">
-          Or upload VTT / SRT
-          <input id="transcript-file" name="file" type="file" accept=".vtt,.srt,text/vtt,text/plain" />
-        </label>
+          <label class="file">
+            Or upload VTT / SRT
+            <input id="transcript-file" name="file" type="file" accept=".vtt,.srt,text/vtt,text/plain" />
+          </label>
+        </div>
 
         <label class="file">
           Previous note, if you are rebuilding

@@ -1,14 +1,18 @@
 # Fastsudian
 
-Personal hosted page that turns a YouTube link plus a transcript you paste or upload into one Obsidian Markdown note.
+Personal hosted page that turns a transcript into one Obsidian Markdown note.
 
-YouTube captions are not fetched. Copy the transcript from YouTube's Show transcript panel, or upload a `.vtt` or `.srt` file.
+**Manual** is the main mode. Paste a transcript, or upload `.vtt` / `.srt`. A YouTube link is optional. Without a link, the note still writes, using the transcript title you type or the first transcript line.
+
+**Automated** is the later path. It calls TranscriptAPI only when `TRANSCRIPTAPI_API_KEY` is set on the server. If the key is missing, Automated says so and points you to Manual. This app does not scrape YouTube, youtubetotranscript.com, or any caption page.
+
+YouTube oEmbed is used for the title when a YouTube link is present.
 
 ## Use
 
 1. Open the deployed page.
-2. Paste a YouTube link.
-3. Paste the transcript, or upload WebVTT/SRT.
+2. Stay on Manual.
+3. Paste the transcript. Add a YouTube link if you have one.
 4. Download the `.md` note and open it in Obsidian.
 5. Write under `## My notes`. Rebuilding the generated sections leaves that heading and its text in place.
 
