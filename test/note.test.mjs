@@ -584,7 +584,7 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(css, /\.properties-fold > summary \{ display: list-item; \}/);
   assert.match(html, /id="chatgpt-key-help"/);
   assert.match(html, /Current rule/);
-  assert.match(html, /Proposed rule/);
+  assert.match(html, /<h3>Proposed rule<\/h3>/);
   assert.match(html, /id="proposal-current"/);
   assert.match(css, /\.proposal-compare/);
   assert.match(html, /<h2>Edit log<\/h2>/);
