@@ -330,9 +330,13 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
   assert.equal(/something strikes you/i.test(keyIdeas), false);
   assert.equal(/these things have in common/i.test(keyIdeas), false);
   assert.equal(/kids will take a chance/i.test(keyIdeas), false);
-  if (/contention is/i.test(keyIdeas)) {
-    assert.match(keyIdeas, /all kids have tremendous talents, and we squander them, pretty ruthlessly/);
-  }
+  const ideaLines = keyIdeas.split("\n").filter((item) => item.startsWith("- "));
+  const contentionOpeners = ideaLines.filter((item) => /^- My contention\b/i.test(item));
+  assert.ok(contentionOpeners.length < 2, "two TED key ideas both open with My contention");
+  assert.match(keyIdeas, /all kids have tremendous talents, and we squander them, pretty ruthlessly/i);
+  assert.match(keyIdeas, /creativity now is as important in education as literacy/i);
+  assert.match(note.markdown, /^## Links\b/m);
+  assert.match(note.markdown, /^## Source\b/m);
   assert.match(walkthroughQuote(note.markdown), /hierarchy of subjects/i);
   assert.equal(/move to America/i.test(walkthroughQuote(note.markdown)), false);
   for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
@@ -417,6 +421,8 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
     const claim = line.replace(/^- /, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
   }
+  assert.match(note.markdown, /^## Links\b/m);
+  assert.match(note.markdown, /^## Source\b/m);
   assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
   assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
 });
