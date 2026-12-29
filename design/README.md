@@ -2,6 +2,8 @@
 
 This folder holds a copy of [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills), MIT licensed. The license text is in `awesome-design-skills/LICENSE`.
 
+It also holds a copy of [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), MIT licensed. The license text is in `awesome-design-md/LICENSE`. That copy is reference material. The hosted page still uses the design-skill choice.
+
 The copy includes:
 
 - `README.md` and `LICENSE`

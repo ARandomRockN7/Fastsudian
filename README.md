@@ -24,7 +24,7 @@ If `OPENAI_API_KEY` is set on the server, generation uses the same brain. Fine-t
 
 ## Design
 
-The page can use any one of the 67 design skills copied from awesome-design-skills. Editorial is the default, and the choice stays in this browser. The copied skills, tokens, and example images are in `design/awesome-design-skills/`. Agent copies of each `SKILL.md` are in `.cursor/skills/`. See `design/README.md`.
+The page can use any one of the 67 design skills copied from awesome-design-skills. Editorial is the default, and the choice stays in this browser. The copied skills, tokens, and example images are in `design/awesome-design-skills/`. Agent copies of each `SKILL.md` are in `.cursor/skills/`. A separate copy of the awesome-design-md collection is in `design/awesome-design-md/`. See `design/README.md`.
 
 ## Local
 
