@@ -85,6 +85,7 @@
 
         <div class="actions">
           <button type="submit" id="build-btn">Write note</button>
+          <button type="button" id="ab-btn">Compare two drafts</button>
           <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
           <button type="button" id="copy-prompt-btn" disabled>Copy prompt</button>
         </div>
@@ -107,6 +108,41 @@
           <button type="button" id="sample-result-btn">Insert sample result</button>
           <button type="button" id="render-result-btn">Render pasted result</button>
         </div>
+      </section>
+
+      <section id="ab-wrap" hidden>
+        <h2>Compare two drafts</h2>
+        <p class="hint">Same transcript. Draft A uses a shorter summary. Draft B uses a longer summary. Pick one. The winner becomes a gold example only if you confirm. The loser stays in the preference log.</p>
+        <div class="ab-grid">
+          <article>
+            <h3 id="ab-a-label">Draft A</h3>
+            <div id="ab-a" class="note-preview"></div>
+            <button type="button" id="pick-a-btn">Pick draft A</button>
+          </article>
+          <article>
+            <h3 id="ab-b-label">Draft B</h3>
+            <div id="ab-b" class="note-preview"></div>
+            <button type="button" id="pick-b-btn">Pick draft B</button>
+          </article>
+        </div>
+        <div id="ab-confirm" hidden>
+          <p id="ab-confirm-message" class="hint"></p>
+          <div class="actions">
+            <button type="button" id="confirm-gold-btn">Add winner as gold example</button>
+            <button type="button" id="skip-gold-btn">Keep preference only</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="eval-wrap">
+        <h2>Held-out eval set</h2>
+        <p class="hint">These transcripts stay out of the gold examples. After a brain change, regenerate them and read the checklist.</p>
+        <ul id="eval-list" class="eval-list"></ul>
+        <div class="actions">
+          <button type="button" id="add-eval-btn">Add current transcript</button>
+          <button type="button" id="run-eval-btn">Regenerate and check</button>
+        </div>
+        <div id="eval-results"></div>
       </section>
 
       <p id="form-status" class="status" role="status"></p>

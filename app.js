@@ -1,6 +1,9 @@
 import { renderNoteHtml } from "./preview.js";
-import { applyProposal, proposeBrainUpdate } from "./lib/propose.mjs";
+import { proposeBrainUpdate } from "./lib/propose.mjs";
 import { evaluateNote } from "./lib/eval.mjs";
+import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
+import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
+import { applyProposal } from "./lib/propose.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -40,12 +43,30 @@ const proposalMessage = document.querySelector("#proposal-message");
 const proposalEdit = document.querySelector("#proposal-edit");
 const acceptProposalBtn = document.querySelector("#accept-proposal-btn");
 const rejectProposalBtn = document.querySelector("#reject-proposal-btn");
+const abBtn = document.querySelector("#ab-btn");
+const abWrap = document.querySelector("#ab-wrap");
+const abA = document.querySelector("#ab-a");
+const abB = document.querySelector("#ab-b");
+const abALabel = document.querySelector("#ab-a-label");
+const abBLabel = document.querySelector("#ab-b-label");
+const pickABtn = document.querySelector("#pick-a-btn");
+const pickBBtn = document.querySelector("#pick-b-btn");
+const abConfirm = document.querySelector("#ab-confirm");
+const abConfirmMessage = document.querySelector("#ab-confirm-message");
+const confirmGoldBtn = document.querySelector("#confirm-gold-btn");
+const skipGoldBtn = document.querySelector("#skip-gold-btn");
+const evalList = document.querySelector("#eval-list");
+const addEvalBtn = document.querySelector("#add-eval-btn");
+const runEvalBtn = document.querySelector("#run-eval-btn");
+const evalResults = document.querySelector("#eval-results");
 const manualFields = document.querySelector("#manual-fields");
 const modeHelp = document.querySelector("#mode-help");
 const modeInputs = [...document.querySelectorAll('input[name="mode"]')];
 
 const BRAIN_KEY = "fastsudian.brain";
 const EDIT_KEY = "fastsudian.edits";
+const PREF_KEY = "fastsudian.preferences";
+const EVAL_KEY = "fastsudian.evalset";
 
 let lastNote = null;
 let uploadedName = "";
@@ -55,6 +76,8 @@ let previewMode = "rendered";
 let generatedMarkdown = "";
 let pendingProposal = null;
 let lastTranscript = "";
+let abDrafts = null;
+let pendingWinner = null;
 
 function currentMode() {
   return modeInputs.find((input) => input.checked)?.value || "manual";
@@ -86,6 +109,77 @@ function payload(extra = {}) {
     brain: currentBrain(),
     ...extra,
   };
+}
+
+function readJson(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function currentEvalSet() {
+  const stored = readJson(EVAL_KEY, null);
+  if (Array.isArray(stored) && stored.length) return stored.map(normalizeEvalItem).filter(Boolean);
+  return defaultEvalSet();
+}
+
+function renderEvalList() {
+  evalList.innerHTML = currentEvalSet()
+    .map((item) => `<li>${item.title}${item.youtubeUrl ? "" : " · no YouTube link"}</li>`)
+    .join("");
+}
+
+function renderChecklist(target, result) {
+  target.innerHTML = result.checks
+    .map(
+      (check) =>
+        `<li data-ok="${check.ok ? "true" : "false"}"><strong>${check.ok ? "Pass" : "Fail"}.</strong> ${check.label}. ${check.detail}</li>`,
+    )
+    .join("");
+}
+
+async function writeNoteRequest(extra = {}) {
+  const response = await fetch("/api/note", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload(extra)),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Could not write the note.");
+  return data;
+}
+
+async function runHeldOutEval() {
+  const items = currentEvalSet();
+  evalResults.innerHTML = "<p class=\"hint\">Regenerating held-out notes…</p>";
+  const blocks = [];
+  for (const item of items) {
+    const data = await writeNoteRequest({
+      mode: "manual",
+      title: item.title,
+      youtubeUrl: item.youtubeUrl,
+      transcript: item.transcript,
+      previousMarkdown: "",
+      chatgptResult: "",
+    });
+    const result = evaluateNote({
+      markdown: data.markdown,
+      template: noteTemplateInput.value,
+      transcript: item.transcript,
+    });
+    blocks.push(
+      `<section class="eval-result"><h3>${item.title}: ${result.ok ? "Pass" : "Fail"}</h3><ul class="checklist">${result.checks
+        .map(
+          (check) =>
+            `<li data-ok="${check.ok ? "true" : "false"}"><strong>${check.ok ? "Pass" : "Fail"}.</strong> ${check.label}. ${check.detail}</li>`,
+        )
+        .join("")}</ul></section>`,
+    );
+  }
+  evalResults.innerHTML = blocks.join("");
+  return blocks.length;
 }
 
 function showPreview(markdown) {
@@ -180,13 +274,7 @@ async function writeNote(extra = {}) {
   renderResultBtn.disabled = true;
   setStatus(formStatus, extra.chatgptResult ? "Rendering the pasted result…" : "Writing the note…");
   try {
-    const response = await fetch("/api/note", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload(extra)),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Could not write the note.");
+    const data = await writeNoteRequest(extra);
     lastNote = data;
     generatedMarkdown = data.markdown;
     lastTranscript = transcriptInput.value;
@@ -211,6 +299,7 @@ async function writeNote(extra = {}) {
 modeInputs.forEach((input) => input.addEventListener("change", syncMode));
 syncMode();
 loadBrain().catch((err) => setStatus(formStatus, err.message, "error"));
+renderEvalList();
 
 urlInput.addEventListener("change", lookupTitle);
 urlInput.addEventListener("blur", lookupTitle);
@@ -274,7 +363,10 @@ renderResultBtn.addEventListener("click", async () => {
 
 saveBrainBtn.addEventListener("click", () => {
   localStorage.setItem(BRAIN_KEY, JSON.stringify(currentBrain()));
-  setStatus(formStatus, "Saved the style brain in this browser.", "ok");
+  setStatus(formStatus, "Saved the style brain in this browser. Regenerating the held-out eval set…", "ok");
+  runHeldOutEval()
+    .then((count) => setStatus(formStatus, `Saved the style brain. Regenerated ${count} held-out note(s).`, "ok"))
+    .catch((err) => setStatus(formStatus, err.message, "error"));
 });
 
 resetBrainBtn.addEventListener("click", async () => {
@@ -364,7 +456,10 @@ acceptProposalBtn.addEventListener("click", () => {
   localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
   proposalWrap.hidden = true;
   pendingProposal = null;
-  setStatus(formStatus, "Accepted the style update. The next note will use the updated brain.", "ok");
+  setStatus(formStatus, "Accepted the style update. Regenerating the held-out eval set…", "ok");
+  runHeldOutEval()
+    .then((count) => setStatus(formStatus, `Accepted the style update. Regenerated ${count} held-out note(s).`, "ok"))
+    .catch((err) => setStatus(formStatus, err.message, "error"));
 });
 
 rejectProposalBtn.addEventListener("click", () => {
@@ -384,18 +479,114 @@ checklistBtn.addEventListener("click", () => {
     template: noteTemplateInput.value,
     transcript: lastTranscript || transcriptInput.value,
   });
-  checklistResults.innerHTML = result.checks
-    .map(
-      (check) =>
-        `<li data-ok="${check.ok ? "true" : "false"}"><strong>${check.ok ? "Pass" : "Fail"}.</strong> ${check.label}. ${check.detail}</li>`,
-    )
-    .join("");
+  renderChecklist(checklistResults, result);
   checklistWrap.hidden = false;
   setStatus(
     formStatus,
     result.ok ? "Checklist passed." : "Checklist found a problem. See the results under the preview.",
     result.ok ? "ok" : "error",
   );
+});
+
+abBtn.addEventListener("click", async () => {
+  if (!transcriptInput.value.trim() && currentMode() !== "automated") {
+    setStatus(formStatus, "Paste a transcript before comparing two drafts.", "error");
+    return;
+  }
+  abBtn.disabled = true;
+  setStatus(formStatus, "Writing two drafts that differ by summary length…");
+  try {
+    const variants = brainsForAb(currentBrain());
+    const [draftA, draftB] = await Promise.all([
+      writeNoteRequest({ brain: variants.a.brain }),
+      writeNoteRequest({ brain: variants.b.brain }),
+    ]);
+    abDrafts = { variants, a: draftA, b: draftB };
+    pendingWinner = null;
+    abALabel.textContent = `Draft A · ${variants.a.label}`;
+    abBLabel.textContent = `Draft B · ${variants.b.label}`;
+    abA.innerHTML = renderNoteHtml(draftA.markdown);
+    abB.innerHTML = renderNoteHtml(draftB.markdown);
+    abWrap.hidden = false;
+    abConfirm.hidden = true;
+    lastTranscript = transcriptInput.value;
+    setStatus(formStatus, "Pick the draft you prefer. The brain stays unchanged until you confirm a gold example.", "ok");
+  } catch (err) {
+    setStatus(formStatus, err.message, "error");
+  } finally {
+    abBtn.disabled = false;
+  }
+});
+
+function pickDraft(side) {
+  if (!abDrafts) return;
+  const winner = side === "A" ? abDrafts.a : abDrafts.b;
+  const loser = side === "A" ? abDrafts.b : abDrafts.a;
+  const prefs = readJson(PREF_KEY, []);
+  prefs.push(
+    preferenceEntry({
+      winner: side,
+      loser: side === "A" ? "B" : "A",
+      winnerMarkdown: winner.markdown,
+      loserMarkdown: loser.markdown,
+    }),
+  );
+  localStorage.setItem(PREF_KEY, JSON.stringify(prefs.slice(-20)));
+  pendingWinner = winner;
+  generatedMarkdown = winner.markdown;
+  lastNote = winner;
+  showPreview(winner.markdown);
+  abConfirm.hidden = false;
+  abConfirmMessage.textContent = `Draft ${side} won and was saved to the preference log. Add it as a gold example only if you confirm.`;
+  setStatus(formStatus, `Picked draft ${side}. Confirm if the winner should become a gold example.`, "ok");
+}
+
+pickABtn.addEventListener("click", () => pickDraft("A"));
+pickBBtn.addEventListener("click", () => pickDraft("B"));
+
+confirmGoldBtn.addEventListener("click", () => {
+  if (!pendingWinner) return;
+  const next = applyProposal(currentBrain(), { kind: "example", note: pendingWinner.markdown }, pendingWinner.markdown);
+  styleGuideInput.value = next.styleGuide;
+  noteTemplateInput.value = next.noteTemplate;
+  goldExamplesInput.value = next.goldExamples;
+  localStorage.setItem(BRAIN_KEY, JSON.stringify(next));
+  abConfirm.hidden = true;
+  pendingWinner = null;
+  setStatus(formStatus, "Added the winning draft as a gold example. Regenerating the held-out eval set…", "ok");
+  runHeldOutEval()
+    .then((count) => setStatus(formStatus, `Added the winning draft as a gold example. Regenerated ${count} held-out note(s).`, "ok"))
+    .catch((err) => setStatus(formStatus, err.message, "error"));
+});
+
+skipGoldBtn.addEventListener("click", () => {
+  abConfirm.hidden = true;
+  pendingWinner = null;
+  setStatus(formStatus, "Kept the preference. The gold examples were left unchanged.", "ok");
+});
+
+addEvalBtn.addEventListener("click", () => {
+  const item = normalizeEvalItem({
+    id: `eval-${Date.now()}`,
+    title: titleInput.value.trim() || "Held-out transcript",
+    youtubeUrl: urlInput.value.trim(),
+    transcript: transcriptInput.value,
+  });
+  if (!item) {
+    setStatus(formStatus, "Paste a transcript before adding it to the held-out eval set.", "error");
+    return;
+  }
+  const next = [...currentEvalSet(), item];
+  localStorage.setItem(EVAL_KEY, JSON.stringify(next));
+  renderEvalList();
+  setStatus(formStatus, `Added ${item.title} to the held-out eval set.`, "ok");
+});
+
+runEvalBtn.addEventListener("click", () => {
+  setStatus(formStatus, "Regenerating held-out notes…");
+  runHeldOutEval()
+    .then((count) => setStatus(formStatus, `Regenerated ${count} held-out note(s) and ran the checklist.`, "ok"))
+    .catch((err) => setStatus(formStatus, err.message, "error"));
 });
 
 downloadBtn.addEventListener("click", () => {

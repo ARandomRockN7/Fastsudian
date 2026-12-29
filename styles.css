@@ -45,7 +45,7 @@ h2 { margin: 0 0 0.6rem; }
   color: var(--muted);
 }
 
-form, #preview-wrap, #brain-wrap, #prompt-wrap, #chatgpt-wrap, #proposal-wrap {
+form, #preview-wrap, #brain-wrap, #prompt-wrap, #chatgpt-wrap, #proposal-wrap, #ab-wrap, #eval-wrap {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -129,7 +129,7 @@ button[disabled] {
   cursor: not-allowed;
 }
 
-#download-btn, #download-brain-btn, #save-brain-btn, #view-rendered-btn, #view-source-btn, #reject-proposal-btn {
+#download-btn, #download-brain-btn, #save-brain-btn, #view-rendered-btn, #view-source-btn, #reject-proposal-btn, #skip-gold-btn {
   background: #2f4a3c;
 }
 
@@ -201,6 +201,35 @@ button[disabled] {
 
 .checklist li[data-ok="true"] { background: #e7f3ea; }
 .checklist li[data-ok="false"] { background: #f8e4e1; }
+
+.ab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.ab-grid article {
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.eval-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.eval-result {
+  margin-top: 0.8rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .ab-grid { grid-template-columns: 1fr; }
+}
 
 .status[data-kind="error"] { color: #8f1d1d; }
 .status[data-kind="ok"] { color: #215c38; }

@@ -9,6 +9,9 @@ import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
 import { applyProposal, proposeBrainUpdate } from "../lib/propose.mjs";
 import { evaluateNote } from "../lib/eval.mjs";
+import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
+import { defaultEvalSet } from "../lib/evalset.mjs";
+import { fallbackQuestions } from "../lib/template.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -227,6 +230,67 @@ test("transcript fallback writes a short opening summary and timestamped study s
   assert.ok(note.markdown.indexOf("## Key ideas") < note.markdown.indexOf("## Transcript"));
   assert.match(note.markdown, /## Transcript[\s\S]*\[0:02\]/);
   assert.match(note.markdown, /## My notes/);
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.equal(/What did the speaker say at/.test(questions), false);
+  assert.match(questions, /main argument/);
+});
+
+test("fallback questions can be answered later from the note", () => {
+  const questions = fallbackQuestions({
+    summary: "Plants move water from roots to leaves.",
+    keyIdeas: [{ claim: "Xylem carries water upward." }],
+    definitions: [{ term: "Xylem" }],
+    walkthrough: [{ heading: "Water evaporates from the leaf" }],
+  });
+  assert.equal(questions.some((question) => /What did the speaker say at/.test(question)), false);
+  assert.match(questions.join(" "), /define Xylem/);
+  assert.match(questions.join(" "), /walkthrough step/);
+});
+
+test("A/B drafts differ by summary length", async () => {
+  const variants = brainsForAb(defaultBrain());
+  const transcript = [
+    "0:02",
+    "Today we will look at how plants move water from the roots to the leaves.",
+    "0:08",
+    "Xylem is the tissue that carries that water upward.",
+    "0:14",
+    "The pull starts when water evaporates from the leaf surface.",
+    "0:20",
+    "If the soil is dry, the plant closes its stomata and the pull slows down.",
+  ].join("\n");
+  const shortNote = await buildNote({ mode: "manual", title: "Classroom talk", transcript, brain: variants.a.brain });
+  const longNote = await buildNote({ mode: "manual", title: "Classroom talk", transcript, brain: variants.b.brain });
+  const shortSummary = shortNote.markdown.split("## Summary")[1].split("## ")[0].trim();
+  const longSummary = longNote.markdown.split("## Summary")[1].split("## ")[0].trim();
+  assert.equal(shortSummary.split(/(?<=[.!?])\s+/).filter(Boolean).length, 1);
+  assert.ok(longSummary.split(/(?<=[.!?])\s+/).filter(Boolean).length > 1);
+  const pref = preferenceEntry({
+    winner: "A",
+    loser: "B",
+    winnerMarkdown: shortNote.markdown,
+    loserMarkdown: longNote.markdown,
+  });
+  assert.equal(pref.loser, "B");
+  assert.match(pref.loserMarkdown, /## Summary/);
+});
+
+test("held-out eval set stays off the gold examples and passes the checklist", async () => {
+  const gold = defaultBrain().goldExamples;
+  for (const item of defaultEvalSet()) {
+    assert.equal(gold.includes(item.transcript.split("\n")[1]), false);
+    const note = await buildNote({
+      mode: "manual",
+      title: item.title,
+      transcript: item.transcript,
+    });
+    const result = evaluateNote({
+      markdown: note.markdown,
+      template: defaultBrain().noteTemplate,
+      transcript: item.transcript,
+    });
+    assert.equal(result.ok, true);
+  }
 });
 
 test("renamed heading proposes a template change", () => {
