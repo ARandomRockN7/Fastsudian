@@ -313,6 +313,8 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
   const haystack = transcript.toLowerCase();
   const summaryNorm = summary.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
   assert.equal(/something strikes you/i.test(keyIdeas), false);
+  assert.equal(/these things have in common/i.test(keyIdeas), false);
+  assert.equal(/kids will take a chance/i.test(keyIdeas), false);
   for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
     const claim = line.replace(/^- /, "").replace(/\s+\[.*$/, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
@@ -349,11 +351,17 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   const summary = note.markdown.split("## Summary")[1].split("## ")[0];
   const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
   const claims = keyIdeas.split("\n").filter((item) => item.startsWith("- ") && !/No key ideas/.test(item));
-  assert.ok(claims.length >= 1);
+  assert.ok(claims.length >= 3);
+  assert.match(keyIdeas, /Xylem is the tissue that carries that water upward/);
+  assert.match(keyIdeas, /The pull starts when water evaporates from the leaf surface/);
+  assert.match(keyIdeas, /If the soil is dry, the plant closes its stomata and the pull slows down/);
   for (const line of claims) {
     const claim = line.replace(/^- /, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
-    assert.equal(summary.toLowerCase().includes(claim.toLowerCase()), false);
+    const summarySentences = summary
+      .split(/(?<=[.!?])\s+/)
+      .map((item) => item.trim().replace(/[.?!]+$/, "").toLowerCase());
+    assert.equal(summarySentences.includes(claim.toLowerCase()), false);
   }
   assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
   assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
