@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { GET as healthGet } from "../api/health.js";
 import { GET as oembedGet } from "../api/oembed.js";
 import { POST as notePost, GET as noteGet } from "../api/note.js";
+import { POST as promptPost, GET as promptGet } from "../api/prompt.js";
+import { GET as brainGet } from "../api/brain.js";
 
 const root = path.dirname(fileURLToPath(new URL("../package.json", import.meta.url)));
 const port = Number(process.env.PORT || 8787);
@@ -13,6 +15,7 @@ const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
 };
 
 async function sendWeb(res, response) {
@@ -30,6 +33,22 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === "/api/oembed") {
       await sendWeb(res, await oembedGet(new Request(url, { method: req.method })));
+      return;
+    }
+    if (url.pathname === "/api/brain") {
+      await sendWeb(res, await brainGet());
+      return;
+    }
+    if (url.pathname === "/api/prompt") {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const body = Buffer.concat(chunks);
+      const request = new Request(url, {
+        method: req.method,
+        headers: req.headers,
+        body: req.method === "GET" || req.method === "HEAD" ? undefined : body,
+      });
+      await sendWeb(res, req.method === "POST" ? await promptPost(request) : await promptGet());
       return;
     }
     if (url.pathname === "/api/note") {

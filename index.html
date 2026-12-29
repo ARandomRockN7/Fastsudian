@@ -13,10 +13,32 @@
         <h1>Fastsudian</h1>
         <p class="lede">
           Manual is the main path: paste a transcript, with or without a YouTube link.
-          Automated can fetch a transcript later, once a TranscriptAPI key is set on the server.
+          Edit the style brain, copy the compiled ChatGPT prompt, and paste the result back.
           This page does not scrape YouTube.
         </p>
       </header>
+
+      <section id="brain-wrap">
+        <h2>Style brain</h2>
+        <p class="hint">The template controls headings and order. The style guide controls the writing. Both stay in this browser until you download them.</p>
+        <label>
+          Style guide
+          <textarea id="style-guide" rows="10"></textarea>
+        </label>
+        <label>
+          Note template
+          <textarea id="note-template" rows="16"></textarea>
+        </label>
+        <label>
+          Gold examples
+          <textarea id="gold-examples" rows="10"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="save-brain-btn">Save brain in this browser</button>
+          <button type="button" id="download-brain-btn">Download brain files</button>
+          <button type="button" id="reset-brain-btn">Reset starter brain</button>
+        </div>
+      </section>
 
       <form id="note-form">
         <fieldset class="modes">
@@ -63,14 +85,44 @@
 
         <div class="actions">
           <button type="submit" id="build-btn">Write note</button>
-          <button type="button" id="download-btn" disabled>Download .md</button>
+          <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
+          <button type="button" id="copy-prompt-btn" disabled>Copy prompt</button>
         </div>
       </form>
 
+      <section id="prompt-wrap" hidden>
+        <h2>Compiled ChatGPT prompt</h2>
+        <p class="hint">Copy this into ChatGPT. Then paste the JSON or Markdown result below.</p>
+        <textarea id="compiled-prompt" rows="12" readonly></textarea>
+      </section>
+
+      <section id="chatgpt-wrap">
+        <h2>Paste a ChatGPT result</h2>
+        <p class="hint">Paste JSON or Markdown. Fastsudian renders it through the current template. A transcript-only note stays available if you skip this step.</p>
+        <label>
+          ChatGPT result
+          <textarea id="chatgpt-result" rows="10" placeholder="Paste the ChatGPT JSON or Markdown here."></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="sample-result-btn">Insert sample result</button>
+          <button type="button" id="render-result-btn">Render pasted result</button>
+        </div>
+      </section>
+
       <p id="form-status" class="status" role="status"></p>
+
       <section id="preview-wrap" hidden>
-        <h2>Note preview</h2>
-        <pre id="preview"></pre>
+        <div class="preview-bar">
+          <h2>Note preview</h2>
+          <div class="actions">
+            <button type="button" id="view-rendered-btn">Rendered</button>
+            <button type="button" id="view-source-btn">Source</button>
+            <button type="button" id="save-edits-btn">Save my edits</button>
+            <button type="button" id="download-btn" disabled>Download .md</button>
+          </div>
+        </div>
+        <article id="rendered-preview" class="note-preview"></article>
+        <textarea id="source-preview" rows="22" hidden></textarea>
       </section>
     </main>
     <script src="/app.js" type="module"></script>

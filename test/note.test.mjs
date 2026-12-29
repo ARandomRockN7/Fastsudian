@@ -6,6 +6,7 @@ import { extractMyNotes } from "../lib/my-notes.mjs";
 import { transcriptNote } from "../lib/note.mjs";
 import { buildNote } from "../lib/pipeline.mjs";
 import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
+import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -106,11 +107,66 @@ test("automated without a key points to Manual", async () => {
   );
 });
 
+test("template heading change shows up in the note", async () => {
+  const brain = defaultBrain();
+  brain.noteTemplate = brain.noteTemplate.replace("## Summary", "## Overview");
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "",
+    title: "Classroom talk",
+    transcript: "0:02\nGood morning. How are you?\n0:04\n(Audience) Good.\n",
+    brain,
+  });
+  assert.match(note.markdown, /## Overview/);
+  assert.equal(note.markdown.includes("## Summary"), false);
+  assert.match(note.prompt, /Good morning/);
+  assert.match(note.prompt, /# Style rules/);
+});
+
+test("pasted ChatGPT JSON renders through the template", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    transcript: "8:19\nevery education system on earth has the same hierarchy of subjects.\n12:48\nthe process of having original ideas that have value.\n",
+    chatgptResult: JSON.stringify({
+      summary: "Robinson argues that schools rank subjects in a fixed order.",
+      key_ideas: [
+        {
+          claim: "Every education system he has seen puts mathematics and languages at the top.",
+          start_seconds: 499,
+          quote: "",
+        },
+      ],
+      definitions: [],
+      walkthrough: [],
+      questions: ["Where does a subject I care about sit in the hierarchy he describes?"],
+    }),
+  });
+  assert.match(note.markdown, /Robinson argues that schools rank subjects/);
+  assert.match(note.markdown, /## Key ideas/);
+  assert.match(note.markdown, /iG9CE55wbtY&t=499s/);
+  assert.equal(note.source, "chatgpt");
+});
+
+test("compiled prompt keeps the transcript last", () => {
+  const prompt = compilePrompt({
+    brain: defaultBrain(),
+    title: "Classroom talk",
+    videoId: "",
+    cues: [{ start: 2, text: "Good morning. How are you?" }],
+  });
+  assert.ok(prompt.indexOf("# Style rules") < prompt.indexOf("# Transcript"));
+  assert.match(prompt, /Good morning/);
+  const parsed = parseChatgptResult('{"summary":"Hi","key_ideas":[],"definitions":[],"walkthrough":[],"questions":[]}');
+  assert.equal(parsed.kind, "json");
+});
+
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
   const files = [
     "lib/youtube.mjs",
     "lib/pipeline.mjs",
     "lib/transcriptapi.mjs",
+    "lib/brain.mjs",
     "api/note.js",
     "api/oembed.js",
     "index.html",

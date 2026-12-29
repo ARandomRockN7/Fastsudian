@@ -33,6 +33,8 @@ export async function POST(request) {
       filename: body.filename || "",
       previousMarkdown: body.previousMarkdown || "",
       watched: body.watched || "",
+      brain: body.brain || {},
+      chatgptResult: body.chatgptResult || "",
     });
     return json(result);
   } catch (err) {
