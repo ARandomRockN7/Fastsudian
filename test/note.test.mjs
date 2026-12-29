@@ -1091,6 +1091,49 @@ test("a colon definition walkthrough starts with the xylem claim", async () => {
   assert.match(usualWalkthrough, /soil is dry/);
 });
 
+test("a colon definition note asks about the claims", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem: the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  const definitions = note.markdown.split("## Definitions")[1].split("## ")[0];
+  assert.match(definitions, /\*\*Xylem:\*\* the tissue that carries that water upward/);
+  assert.match(note.markdown, /### Xylem — 0:08/);
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.equal(/How does the note define/i.test(questions), false);
+  assert.match(questions, /xylem carry/i);
+  assert.match(questions, /soil is dry/i);
+  assert.match(questions, /pull start/i);
+  const usual = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem is the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  const usualQuestions = usual.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.match(usualQuestions, /xylem carry/i);
+  assert.equal(/How does the note define/i.test(usualQuestions), false);
+  assert.match(usual.markdown, /### Xylem — 0:08/);
+});
+
 test("a second matching shorter-summary complaint proposes the rule", () => {
   const brain = defaultBrain();
   const original = "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n";
