@@ -1,10 +1,10 @@
 import { renderCompareHtml, renderNoteHtml } from "./preview.js";
-import { proposeBrainUpdate } from "./lib/propose.mjs";
+import { goldExampleCompare, proposeBrainUpdate } from "./lib/propose.mjs";
 import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
 import { applyProposal } from "./lib/propose.mjs";
-import { editLogMarkdown, editLogRows, formatLogTime, oneLineReason, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
+import { editLogMarkdown, editLogRows, formatLogTime, localDateStamp, oneLineReason, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -119,6 +119,7 @@ function payload(extra = {}) {
     transcript: transcriptInput.value,
     filename: uploadedName,
     previousMarkdown,
+    watched: localDateStamp(),
     brain: currentBrain(),
     ...extra,
   };
@@ -681,7 +682,7 @@ function currentRuleText(proposal) {
     if (proposal.from) return `## ${proposal.from}`;
     return brain.noteTemplate;
   }
-  if (proposal.kind === "example") return "This edited note is not a gold example yet.";
+  if (proposal.kind === "example") return goldExampleCompare(brain.goldExamples, proposal.note).current;
   return "";
 }
 
@@ -695,8 +696,9 @@ function showProposal(proposal) {
     proposalEdit.value = proposal.to
       ? `Rename heading "${proposal.from}" to "${proposal.to}".`
       : proposal.proposedTemplate || currentBrain().noteTemplate;
-  } else if (proposal.kind === "example") proposalEdit.value = proposal.note;
-  else proposalEdit.value = "";
+  } else if (proposal.kind === "example") {
+    proposalEdit.value = goldExampleCompare(currentBrain().goldExamples, proposal.note).proposed;
+  } else proposalEdit.value = "";
   if (proposal.kind !== "none") proposalWrap.scrollIntoView({ block: "nearest" });
 }
 
@@ -739,7 +741,8 @@ proposeBtn.addEventListener("click", () => {
 
 acceptProposalBtn.addEventListener("click", () => {
   if (!pendingProposal || pendingProposal.kind === "none") return;
-  const next = applyProposal(currentBrain(), pendingProposal, proposalEdit.value);
+  const editedText = pendingProposal.kind === "example" ? pendingProposal.note : proposalEdit.value;
+  const next = applyProposal(currentBrain(), pendingProposal, editedText);
   styleGuideInput.value = next.styleGuide;
   noteTemplateInput.value = next.noteTemplate;
   goldExamplesInput.value = next.goldExamples;

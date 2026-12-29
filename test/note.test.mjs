@@ -7,13 +7,13 @@ import { transcriptNote } from "../lib/note.mjs";
 import { buildNote } from "../lib/pipeline.mjs";
 import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
-import { applyProposal, proposeBrainUpdate } from "../lib/propose.mjs";
+import { applyProposal, goldExampleCompare, proposeBrainUpdate } from "../lib/propose.mjs";
 import { evaluateNote } from "../lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
 import { defaultEvalSet } from "../lib/evalset.mjs";
 import { fallbackQuestions, noteHasDefinition } from "../lib/template.mjs";
 import { renderCompareHtml } from "../preview.js";
-import { editLogMarkdown, formatLogTime, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "../lib/logs.mjs";
+import { editLogMarkdown, formatLogTime, localDateStamp, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "../lib/logs.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -738,6 +738,8 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(preview, /properties-fold/);
   assert.match(app, /fold\.open = !narrowPreview\(\)/);
   assert.match(app, /revealNarrowSummary/);
+  assert.match(app, /localDateStamp/);
+  assert.match(app, /goldExampleCompare/);
 });
 
 test("brain logs keep a short before and after and the winning draft", () => {
@@ -820,6 +822,62 @@ test("an optional edit reason is logged, restored, and read by the next proposal
     editLog: [restored[1]],
   });
   assert.equal(silent.message.includes("You noted:"), false);
+});
+
+test("a gold-example proposal compares gold state in plain language", () => {
+  const note = `---
+title: "Classroom talk"
+watched: 2026-12-28
+---
+
+# Classroom talk
+
+## Summary
+
+Xylem carries water upward. Water evaporates from the leaf. Dry soil slows the pull.
+
+## Key ideas
+
+- Xylem is the tissue that carries that water upward 0:08
+- The pull starts when water evaporates from the leaf surface 0:14
+
+## My notes
+
+Mine.
+`;
+  const proposal = proposeBrainUpdate({
+    original: note.replace("Xylem carries water upward.", "Xylem carries water upward from the roots."),
+    edited: note,
+    brain: defaultBrain(),
+    reason: "Summary was too long.",
+  });
+  assert.equal(proposal.kind, "example");
+  assert.match(proposal.message, /You noted: “Summary was too long\.”/);
+  const compare = goldExampleCompare(defaultBrain().goldExamples, proposal.note);
+  assert.match(compare.current, /gold example/);
+  assert.match(compare.current, /Do schools kill creativity/);
+  assert.match(compare.proposed, /Add this edited note as a gold example/);
+  assert.match(compare.proposed, /Summary: Xylem carries water upward/);
+  assert.equal(compare.proposed.includes("title:"), false);
+  assert.equal(compare.proposed.includes("watched:"), false);
+  assert.equal(compare.proposed.includes("---"), false);
+  const next = applyProposal(defaultBrain(), proposal, proposal.note);
+  assert.match(next.goldExamples, /Xylem carries water upward/);
+  assert.equal(defaultBrain().goldExamples.includes("Xylem carries water upward"), false);
+});
+
+test("watched date uses the browser local day, not the UTC day", async () => {
+  const evening = "2026-12-29T02:43:00.000Z";
+  assert.equal(localDateStamp(evening, "America/Los_Angeles"), "2026-12-28");
+  assert.equal(localDateStamp(evening, "UTC"), "2026-12-29");
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: "0:08\nXylem is the tissue that carries that water upward.\n",
+    watched: localDateStamp(evening, "America/Los_Angeles"),
+  });
+  assert.match(note.markdown, /^watched: 2026-12-28$/m);
+  assert.equal(note.markdown.includes("watched: 2026-12-29"), false);
 });
 
 test("TED definition uses the transcript line that states it", async () => {
