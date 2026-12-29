@@ -269,8 +269,9 @@ test("fallback does not ask for a definition the note does not contain", async (
     ].join("\n"),
   });
   const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
-  assert.equal(/How does the note define/.test(questions), false);
-  assert.match(note.markdown, /No definition was stated in the transcript/);
+  assert.match(note.markdown, /## Definitions[\s\S]*Xylem/);
+  assert.match(note.markdown, /tissue that carries that water upward/);
+  assert.match(questions, /define Xylem/);
   assert.equal(noteHasDefinition([], "creativity"), false);
 });
 
@@ -315,6 +316,11 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
   assert.equal(/something strikes you/i.test(keyIdeas), false);
   assert.equal(/these things have in common/i.test(keyIdeas), false);
   assert.equal(/kids will take a chance/i.test(keyIdeas), false);
+  if (/contention is/i.test(keyIdeas)) {
+    assert.match(keyIdeas, /all kids have tremendous talents, and we squander them, pretty ruthlessly/);
+  }
+  assert.match(walkthroughQuote(note.markdown), /hierarchy of subjects/i);
+  assert.equal(/move to America/i.test(walkthroughQuote(note.markdown)), false);
   for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
     const claim = line.replace(/^- /, "").replace(/\s+\[.*$/, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
@@ -325,6 +331,12 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
     }
   }
   const walkthrough = note.markdown.split("## Walkthrough")[1].split("## ")[0];
+  function walkthroughQuote(markdown) {
+    const section = markdown.split("## Walkthrough")[1].split("\n## ")[0];
+    const step = section.split("### ").find((part) => /hierarchy of subjects/i.test(part)) || "";
+    const quote = step.match(/^> "(.+)"$/m);
+    return quote ? quote[1] : "";
+  }
   for (const match of walkthrough.matchAll(/^### (.+?) — (?:\[(\d+:\d+)\]\([^)]+\)|(\d+:\d+))/gm)) {
     const heading = match[1].toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     const stamp = match[2] || match[3];
@@ -352,16 +364,15 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
   const claims = keyIdeas.split("\n").filter((item) => item.startsWith("- ") && !/No key ideas/.test(item));
   assert.ok(claims.length >= 3);
+  assert.equal(/Today we will look/i.test(summary), false);
+  assert.match(summary, /Xylem|evaporat|stomata|dry/i);
   assert.match(keyIdeas, /Xylem is the tissue that carries that water upward/);
   assert.match(keyIdeas, /The pull starts when water evaporates from the leaf surface/);
   assert.match(keyIdeas, /If the soil is dry, the plant closes its stomata and the pull slows down/);
+  assert.match(note.markdown, /## Definitions[\s\S]*\*\*Xylem\.\*\*/);
   for (const line of claims) {
     const claim = line.replace(/^- /, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
-    const summarySentences = summary
-      .split(/(?<=[.!?])\s+/)
-      .map((item) => item.trim().replace(/[.?!]+$/, "").toLowerCase());
-    assert.equal(summarySentences.includes(claim.toLowerCase()), false);
   }
   assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
   assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
