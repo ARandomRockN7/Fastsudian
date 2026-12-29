@@ -98,6 +98,8 @@ test("manual note works without a YouTube link", async () => {
   assert.match(note.markdown, /No YouTube link was provided/);
   assert.equal(note.markdown.includes("youtube.com/watch"), false);
   assert.equal(note.videoId, "");
+  assert.match(note.markdown, /Transcript source: Pasted transcript\n/);
+  assert.equal(note.markdown.includes("Pasted transcript (pasted)"), false);
 });
 
 test("automated without a key points to Manual", async () => {
@@ -335,8 +337,16 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
   assert.ok(contentionOpeners.length < 2, "two TED key ideas both open with My contention");
   assert.match(keyIdeas, /all kids have tremendous talents, and we squander them, pretty ruthlessly/i);
   assert.match(keyIdeas, /creativity now is as important in education as literacy/i);
+  assert.equal(/this gift wisely/i.test(keyIdeas), false);
+  assert.equal(/scenarios that we've talked about/i.test(keyIdeas), false);
+  assert.ok(ideaLines.length >= 5, "TED note has fewer than five key ideas");
   assert.match(note.markdown, /^## Links\b/m);
   assert.match(note.markdown, /^## Source\b/m);
+  assert.match(note.markdown, /Transcript source: Pasted transcript\n/);
+  assert.equal(note.markdown.includes("Pasted transcript (pasted)"), false);
+  for (const match of note.markdown.matchAll(/^### (.+?) — /gm)) {
+    assert.ok(match[1].split(/\s+/).length <= 5, `walkthrough heading is not short: ${match[1]}`);
+  }
   assert.match(walkthroughQuote(note.markdown), /hierarchy of subjects/i);
   assert.equal(/move to America/i.test(walkthroughQuote(note.markdown)), false);
   for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
@@ -423,8 +433,15 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   }
   assert.match(note.markdown, /^## Links\b/m);
   assert.match(note.markdown, /^## Source\b/m);
-  assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
-  assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
+  assert.match(note.markdown, /### Xylem — 0:08/);
+  assert.equal(note.markdown.includes("### Xylem — 0:02"), false);
+  assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward —"), false);
+  const walkthrough = note.markdown.split("## Walkthrough")[1].split("\n## ")[0];
+  assert.match(walkthrough, /Xylem is the tissue that carries that water upward/);
+  assert.match(walkthrough, /water evaporates from the leaf surface/);
+  assert.match(walkthrough, /soil is dry/);
+  assert.match(note.markdown, /Transcript source: Pasted transcript\n/);
+  assert.equal(note.markdown.includes("Pasted transcript (pasted)"), false);
 });
 
 test("compare preview shows summary and key ideas without the missing-key warning", () => {
