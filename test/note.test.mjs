@@ -776,6 +776,14 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(app, /parseEditLog/);
   assert.match(app, /parsePreferenceLog/);
   assert.match(app, /Reset to the starter brain\? This replaces the brain in this browser\./);
+  assert.match(html, /id="design-skill"/);
+  assert.match(html, /Design skill/);
+  const skills = JSON.parse(await readFile(new URL("../design-skills.json", import.meta.url), "utf8"));
+  assert.equal(Object.keys(skills).length, 67);
+  assert.equal(skills.editorial.fonts.display, "Gelasio");
+  assert.equal(skills.glassmorphism.treatment, "glass");
+  assert.equal(skills.brutalism.treatment, "brutal");
+  assert.equal(skills.minimal.colors.surface, "#F4F4F1");
   assert.match(html, /placeholder="Optional YouTube link"/);
   assert.match(html, /placeholder="Optional title"/);
   assert.equal(html.includes("Optional title for a transcript from another video"), false);

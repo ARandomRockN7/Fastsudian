@@ -1,0 +1,3218 @@
+{
+  "agentic": {
+    "slug": "agentic",
+    "name": "Agentic",
+    "overview": "Conversational AI-first interface with minimal controls, clear outcomes, and delegated task flows for agentic workflows.",
+    "visual": "modern, bold",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#FF5701",
+      "secondary": "#F6F6F1",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#F6F6F1"
+    },
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "Playfair Display",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "ant": {
+    "slug": "ant",
+    "name": "Ant",
+    "overview": "Structured, enterprise-focused design system emphasizing clarity, consistency, and efficiency for data-dense web applications.",
+    "visual": "data-dense, enterprise",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#1677ff",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "artistic": {
+    "slug": "artistic",
+    "name": "Artistic",
+    "overview": "High-contrast, expressive style with creative typography and bold color choices for visually striking interfaces.",
+    "visual": "high-contrast, artistic",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Limelight",
+      "body": "Limelight",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.125rem",
+      "xxl": "1.5rem",
+      "xxxl": "2.25rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "basic": {
+    "slug": "basic",
+    "name": "Basic",
+    "overview": "Print-inspired visual language for books, magazines, and reports with editorial grids and expressive typography.",
+    "visual": "modern, editorial",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#A855F7",
+      "secondary": "#0A1829",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#0A1829",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Oswald",
+      "body": "Nunito",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "bento": {
+    "slug": "bento",
+    "name": "Bento",
+    "overview": "Modular grid layout with card-like blocks, clear hierarchy, soft spacing, and subtle visual contrast for organized, scannable interfaces.",
+    "visual": "modern, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#FAD4C0",
+      "secondary": "#80A1C1",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFF5E6",
+      "text": "#111827",
+      "neutral": "#FFF5E6",
+      "background": "#FFF5E6"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "bold": {
+    "slug": "bold",
+    "name": "Bold",
+    "overview": "Strong visual presence with heavyweight typography, high-contrast colors, and commanding layouts.",
+    "visual": "bold",
+    "treatment": "plain",
+    "dark": true,
+    "colors": {
+      "primary": "#0077BC",
+      "secondary": "#009866",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#111111",
+      "text": "#111827",
+      "neutral": "#111111",
+      "background": "#111111"
+    },
+    "fonts": {
+      "display": "Archivo Black",
+      "body": "Archivo Black",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "brutalism": {
+    "slug": "brutalism",
+    "name": "Brutalism",
+    "overview": "Raw, anti-design aesthetic inspired by concrete architecture with unadorned elements, jarring layouts, and functional minimalism.",
+    "visual": "bold",
+    "treatment": "brutal",
+    "dark": false,
+    "colors": {
+      "primary": "#DD614C",
+      "secondary": "#DAA144",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Darker Grotesque",
+      "body": "Darker Grotesque",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "4px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "cafe": {
+    "slug": "cafe",
+    "name": "Cafe",
+    "overview": "Cozy cafe-inspired interface with warm tones, soft typography, and clean layouts for a relaxed browsing experience.",
+    "visual": "minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#5D4432",
+      "secondary": "#E9E3DD",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#F9F7F5",
+      "text": "#3E2B1E",
+      "neutral": "#F9F7F5",
+      "background": "#F9F7F5"
+    },
+    "fonts": {
+      "display": "Poppins",
+      "body": "Poppins",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "2px",
+      "4px",
+      "8px",
+      "12px",
+      "16px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "claude": {
+    "slug": "claude",
+    "name": "Claude",
+    "overview": "Research-journal aesthetic on warm stone with near-black ink, restrained earthy accents, and editorially strict contrast.",
+    "visual": "modern, minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#141413",
+      "secondary": "#FAF9F6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FAF9F6"
+    },
+    "fonts": {
+      "display": "Anthropic Sans",
+      "body": "Anthropic Sans",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "claymorphism": {
+    "slug": "claymorphism",
+    "name": "Claymorphism",
+    "overview": "Soft, rounded 3D-like shapes mimicking malleable clay with playful, puffy elements and colorful surfaces.",
+    "visual": "modern, high-contrast, playful",
+    "treatment": "clay",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#FFFFFF",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#1C398E",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Poppins",
+      "body": "Montserrat",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "16px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "clean": {
+    "slug": "clean",
+    "name": "Clean",
+    "overview": "Simplicity-focused design with ample whitespace, legible typography, and a limited color palette to reduce visual clutter.",
+    "visual": "minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Poppins",
+      "body": "Roboto",
+      "mono": "Inconsolata"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets"
+  },
+  "codex": {
+    "slug": "codex",
+    "name": "Codex",
+    "overview": "Radically minimal blank-canvas interface where black carries structure and typography drives hierarchy.",
+    "visual": "modern, minimal, clean",
+    "treatment": "minimal",
+    "dark": false,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Open Sans",
+      "body": "Open Sans",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "colorful": {
+    "slug": "colorful",
+    "name": "Colorful",
+    "overview": "Vibrant, high-contrast palettes and gradients for engaging, memorable, and modern user experiences.",
+    "visual": "high-contrast, playful, premium",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets"
+  },
+  "contemporary": {
+    "slug": "contemporary",
+    "name": "Contemporary",
+    "overview": "Current-era minimalist design with bento grids, dark mode support, and high-performance accessible layouts.",
+    "visual": "modern, minimal, bold, playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#C800DF",
+      "secondary": "#E60076",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Jost",
+      "body": "Jost",
+      "mono": "Overpass Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "corporate": {
+    "slug": "corporate",
+    "name": "Corporate",
+    "overview": "Professional, brand-aligned design with structured grids, minimalist layouts, and consistent enterprise patterns.",
+    "visual": "enterprise, premium",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Poppins",
+      "body": "Open Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "cosmic": {
+    "slug": "cosmic",
+    "name": "Cosmic",
+    "overview": "Futuristic sci-fi aesthetic with dark themes, vibrant neon accents, and immersive spatial elements.",
+    "visual": "playful, premium",
+    "treatment": "neon",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Audiowide",
+      "body": "Audiowide",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "creative": {
+    "slug": "creative",
+    "name": "Creative",
+    "overview": "Playful, character-driven design with expressive typography and bold graphics for landing pages and creative projects.",
+    "visual": "playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Bangers",
+      "body": "Bangers",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "dithered": {
+    "slug": "dithered",
+    "name": "Dithered",
+    "overview": "Dot-pattern rendering technique that simulates shades with a limited palette for nostalgic, retro, high-contrast visuals.",
+    "visual": "modern, minimal",
+    "treatment": "dither",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Open Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "doodle": {
+    "slug": "doodle",
+    "name": "Doodle",
+    "overview": "Hand-drawn, sketch-like style with doodles, handwritten fonts, and imperfect lines for a playful, informal feel.",
+    "visual": "playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#49B6E5",
+      "secondary": "#263D5B",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Delius Swash Caps",
+      "body": "Delius Swash Caps",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "dramatic": {
+    "slug": "dramatic",
+    "name": "Dramatic",
+    "overview": "High-contrast, theatrical design with bold layouts, immersive visuals, and unconventional compositions that command attention.",
+    "visual": "modern, clean, high-contrast",
+    "treatment": "plain",
+    "dark": true,
+    "colors": {
+      "primary": "#8B5CF6",
+      "secondary": "#F43F5E",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#09090B",
+      "text": "#FAFAFA",
+      "neutral": "#09090B",
+      "background": "#09090B"
+    },
+    "fonts": {
+      "display": "Outfit",
+      "body": "Outfit",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "editorial": {
+    "slug": "editorial",
+    "name": "Editorial",
+    "overview": "Magazine-inspired editorial layout with refined serif typography, structured grids, and elegant reading experiences.",
+    "visual": "modern, editorial",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#111111",
+      "secondary": "#f1f1f1",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#f1f1f1"
+    },
+    "fonts": {
+      "display": "Gelasio",
+      "body": "Gelasio",
+      "mono": "Ubuntu Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "enterprise": {
+    "slug": "enterprise",
+    "name": "Enterprise",
+    "overview": "Dark-themed cloud-platform aesthetic with modular grids, glass-like panels, and strong data hierarchy for productivity dashboards.",
+    "visual": "modern, clean, cloud-platform aesthetic (Heroku/Vercel/GitHub inspired), dark theme, subtle gradients, soft shadows, glass-like panels, rounded components",
+    "treatment": "glass",
+    "dark": true,
+    "colors": {
+      "primary": "#0C5CAB",
+      "secondary": "#0a4a8a",
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "danger": "#ef4444",
+      "surface": "#09090b",
+      "text": "#fafafa",
+      "neutral": "#09090b",
+      "background": "#09090b"
+    },
+    "fonts": {
+      "display": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Sans"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "expressive": {
+    "slug": "expressive",
+    "name": "Expressive",
+    "overview": "Vibrant, personality-driven design with bold colors, playful graphics, and dynamic layouts that balance creativity with structure.",
+    "visual": "modern, playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#db2777",
+      "secondary": "#2563eb",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "IBM Plex Mono",
+      "body": "IBM Plex Mono",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "fantasy": {
+    "slug": "fantasy",
+    "name": "Fantasy",
+    "overview": "Game-inspired fantasy aesthetic with bold, premium visuals, rich color palettes, and immersive thematic elements.",
+    "visual": "bold, premium",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#0250CC",
+      "secondary": "#FDC800",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "New Rocker",
+      "body": "New Rocker",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "fiction": {
+    "slug": "fiction",
+    "name": "Fiction",
+    "overview": "Playful, storybook-inspired interface with warm surfaces, chunky outlines, and expressive display typography.",
+    "visual": "playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#222222",
+      "secondary": "#FFE9CE",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFE9CE"
+    },
+    "fonts": {
+      "display": "Cossette Texte",
+      "body": "Cossette Texte",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "flat": {
+    "slug": "flat",
+    "name": "Flat",
+    "overview": "Two-dimensional minimalist style with vibrant colors, clean typography, and no 3D effects for fast, user-friendly interfaces.",
+    "visual": "minimal, enterprise",
+    "treatment": "flat",
+    "dark": false,
+    "colors": {
+      "primary": "#F2673C",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "friendly": {
+    "slug": "friendly",
+    "name": "Friendly",
+    "overview": "Approachable, intuitive design with rounded elements, ample whitespace, and soft pastel color palettes.",
+    "visual": "bold, playful, premium",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#F2D9DC",
+      "secondary": "#D9F2D8",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#D9F2D8"
+    },
+    "fonts": {
+      "display": "Noto Serif Display",
+      "body": "Noto Serif Display",
+      "mono": "Space Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "futuristic": {
+    "slug": "futuristic",
+    "name": "Futuristic",
+    "overview": "Forward-looking design with tech-inspired typography, modern layouts, and a sleek, innovation-driven aesthetic.",
+    "visual": "modern",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Audiowide",
+      "body": "Roboto",
+      "mono": "Anonymous Pro"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "geometric": {
+    "slug": "geometric",
+    "name": "Geometric",
+    "overview": "Geometric, structured design with clean typography, neutral colors, precise shapes, and intuitive layouts that stay out of the way.",
+    "visual": "geometric, structured, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "glassmorphism": {
+    "slug": "glassmorphism",
+    "name": "Glassmorphism",
+    "overview": "Frosted glass effect with translucent layers, subtle blur, and luminous borders for depth and modern elegance.",
+    "visual": "clean, high-contrast, bold, enterprise, liquidglass effect, glassmorphism",
+    "treatment": "glass",
+    "dark": false,
+    "colors": {
+      "primary": "#1856FF",
+      "secondary": "#3A344E",
+      "success": "#07CA6B",
+      "warning": "#E89558",
+      "danger": "#EA2143",
+      "surface": "#FFFFFF",
+      "text": "#141414",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "gradient": {
+    "slug": "gradient",
+    "name": "Gradient",
+    "overview": "Smooth color transitions and gradient-rich surfaces for modern, playful interfaces with visual depth.",
+    "visual": "modern, playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#990FFA",
+      "secondary": "#E60076",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Montserrat",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.125rem",
+      "xxl": "1.5rem",
+      "xxxl": "2.25rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, 44px+ touch targets"
+  },
+  "immersive": {
+    "slug": "immersive",
+    "name": "Immersive",
+    "overview": "Exhibit-style interface that blends storytelling and game-like interaction on a continuous deep-green canvas.",
+    "visual": "modern, clean, high-contrast",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#00592B",
+      "secondary": "#0023D1",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Oswald",
+      "body": "Oswald",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "impeccable": {
+    "slug": "impeccable",
+    "name": "Impeccable",
+    "overview": "Graphic editorial-poster aesthetic with warm cream and burnt-orange rhythm plus a sharp amber accent.",
+    "visual": "modern, clean, high-contrast",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#CC8800",
+      "secondary": "#C55221",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Chakra Petch",
+      "body": "Chakra Petch",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "levels": {
+    "slug": "levels",
+    "name": "Levels",
+    "overview": "Conversion-focused design that removes friction and guides users toward action through clarity, trust, and speed.",
+    "visual": "modern, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#27272A",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "lingo": {
+    "slug": "lingo",
+    "name": "Lingo",
+    "overview": "Playful, minimal design with bright colors, rounded shapes, tactile 3D borders, and friendly illustrations for approachable interfaces.",
+    "visual": "bold, playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#58cc02",
+      "secondary": "#ce82ff",
+      "success": "#58cc02",
+      "warning": "#ffc800",
+      "danger": "#ff4b4b",
+      "surface": "#FFFFFF",
+      "text": "#3c3c3c",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Nunito",
+      "body": "Nunito",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "material": {
+    "slug": "material",
+    "name": "Material",
+    "overview": "Google's Material Design with layered surfaces, dynamic theming, built-in motion, and responsive cross-platform patterns.",
+    "visual": "modern, minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#6442D6",
+      "secondary": "#C8B3FD",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Roboto",
+      "body": "Inter",
+      "mono": "Fira Code"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "matrix": {
+    "slug": "matrix",
+    "name": "Matrix",
+    "overview": "Dark cyber-terminal visual language with mono typography, dense data layouts, and one green interaction accent.",
+    "visual": "high-contrast",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#2DB58A",
+      "secondary": "#0B0C14",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Space Mono",
+      "body": "Space Mono",
+      "mono": "Space Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "minimal": {
+    "slug": "minimal",
+    "name": "Minimal",
+    "overview": "Stripped-back design emphasizing whitespace, clean typography, and restrained color for maximum clarity and focus.",
+    "visual": "minimal, clean, bold",
+    "treatment": "minimal",
+    "dark": false,
+    "colors": {
+      "primary": "#0C0C09",
+      "secondary": "#312C85",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#F4F4F1",
+      "text": "#0C0C09",
+      "neutral": "#F4F4F1",
+      "background": "#F4F4F1"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Open Sans",
+      "mono": "Inconsolata"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "modern": {
+    "slug": "modern",
+    "name": "Modern",
+    "overview": "Contemporary editorial style with serif typography, minimal palettes, and clean layouts for polished digital products.",
+    "visual": "modern, minimal, clean, editorial",
+    "treatment": "plain",
+    "dark": true,
+    "colors": {
+      "primary": "#553F83",
+      "secondary": "#111111",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#553F83",
+      "text": "#ffffff",
+      "neutral": "#553F83",
+      "background": "#553F83"
+    },
+    "fonts": {
+      "display": "IBM Plex Serif",
+      "body": "IBM Plex Serif",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "mono": {
+    "slug": "mono",
+    "name": "Mono",
+    "overview": "Monospace-driven, matrix-inspired design with high-contrast elements, compact density, and a hacker-chic aesthetic.",
+    "visual": "minimal, clean, high-contrast, playful, matrix",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#37F712",
+      "secondary": "#00A6F4",
+      "success": "#00A63D",
+      "warning": "#FE9900",
+      "danger": "#FF2157",
+      "surface": "#E7E5E4",
+      "text": "#78716B",
+      "neutral": "#E7E5E4",
+      "background": "#E7E5E4"
+    },
+    "fonts": {
+      "display": "Space Mono",
+      "body": "Space Mono",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels"
+  },
+  "neobrutalism": {
+    "slug": "neobrutalism",
+    "name": "Neobrutalism",
+    "overview": "Modern take on brutalism with bold borders, vivid accent colors, and raw, high-contrast layouts on warm surfaces.",
+    "visual": "modern, clean, high-contrast",
+    "treatment": "brutal",
+    "dark": false,
+    "colors": {
+      "primary": "#FDC800",
+      "secondary": "#432DD7",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FBFBF9",
+      "text": "#1C293C",
+      "neutral": "#FBFBF9",
+      "background": "#FBFBF9"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.8125rem",
+      "md": "0.9375rem",
+      "lg": "1.0625rem",
+      "xl": "1.3125rem",
+      "xxl": "1.6875rem",
+      "xxxl": "2.1875rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "4px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "neon": {
+    "slug": "neon",
+    "name": "Neon",
+    "overview": "Electric neon glow effects with high-contrast color pairings for bold, attention-grabbing interfaces.",
+    "visual": "high-contrast",
+    "treatment": "neon",
+    "dark": false,
+    "colors": {
+      "primary": "#BBF351",
+      "secondary": "#00BCFF",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "STIX Two Text",
+      "body": "Roboto",
+      "mono": "Source Code Pro"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "neumorphism": {
+    "slug": "neumorphism",
+    "name": "Neumorphism",
+    "overview": "Soft, extruded UI elements with inner and outer shadows on monochromatic surfaces for a tactile, embedded look.",
+    "visual": "minimal, clean, high-contrast, playful, matrix",
+    "treatment": "neu",
+    "dark": false,
+    "colors": {
+      "primary": "#006666",
+      "secondary": "#F1F2F5",
+      "success": "#00A63D",
+      "warning": "#FE9900",
+      "danger": "#FF2157",
+      "surface": "#E7E5E4",
+      "text": "#1E2938",
+      "neutral": "#E7E5E4",
+      "background": "#F1F2F5"
+    },
+    "fonts": {
+      "display": "Space Mono",
+      "body": "Space Mono",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels"
+  },
+  "pacman": {
+    "slug": "pacman",
+    "name": "Pacman",
+    "overview": "Retro arcade-inspired design with pixel fonts, dotted borders, playful high-contrast colors, and 8-bit game aesthetics.",
+    "visual": "high-contrast, playful, dotted borders",
+    "treatment": "pixel",
+    "dark": true,
+    "colors": {
+      "primary": "#2A3FE5",
+      "secondary": "#F4B9B0",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#000000",
+      "text": "#111827",
+      "neutral": "#000000",
+      "background": "#000000"
+    },
+    "fonts": {
+      "display": "Press Start 2P",
+      "body": "Press Start 2P",
+      "mono": "Space Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "0px",
+      "md": "0px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "paper": {
+    "slug": "paper",
+    "name": "Paper",
+    "overview": "Paper-textured, print-inspired design with minimal colors, clean serif/sans typography, and tactile surface qualities.",
+    "visual": "minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#111111",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Montserrat",
+      "body": "Roboto",
+      "mono": "PT Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "perspective": {
+    "slug": "perspective",
+    "name": "Perspective",
+    "overview": "Spatial depth design with isometric views, vanishing points, and layered elements that guide attention through 3D-like realism.",
+    "visual": "modern, clean, high-contrast",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#00BD7D",
+      "secondary": "#00BD7D",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Oswald",
+      "body": "Poppins",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "power": {
+    "slug": "power",
+    "name": "Power",
+    "overview": "High-end dark aesthetic with bold headings, monochromatic palette, and premium feel for premium brand experiences.",
+    "visual": "modern, bold, big headings",
+    "treatment": "plain",
+    "dark": true,
+    "colors": {
+      "primary": "#FAFAFA",
+      "secondary": "#FAFAFA",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#000000",
+      "text": "#ffffff",
+      "neutral": "#000000",
+      "background": "#000000"
+    },
+    "fonts": {
+      "display": "Oswald",
+      "body": "Oswald",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": false,
+    "highContrast": true,
+    "accessibility": "keyboard-first interactions, visible focus states, semantic HTML before ARIA, 44px+ touch targets, high-contrast support"
+  },
+  "premium": {
+    "slug": "premium",
+    "name": "Premium",
+    "overview": "Apple-inspired premium aesthetic with precise spacing, modern typography, and a refined, polished visual language.",
+    "visual": "modern",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.125rem",
+      "xxl": "1.5rem",
+      "xxxl": "2.25rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "professional": {
+    "slug": "professional",
+    "name": "Professional",
+    "overview": "Polished, business-ready design with modern typography, structured layouts, and a trustworthy visual identity.",
+    "visual": "modern",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#FECE14",
+      "secondary": "#000000",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Poppins",
+      "body": "Poppins",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "pulse": {
+    "slug": "pulse",
+    "name": "Pulse",
+    "overview": "Dynamic, vibrant style with thick borders, geometric shapes, high-contrast colors, and expressive typography conveying motion and vitality.",
+    "visual": "bold, geometric, vibrant, thick-bordered",
+    "treatment": "pulse",
+    "dark": false,
+    "colors": {
+      "primary": "#EA580B",
+      "secondary": "#F59E0B",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FDBA74",
+      "text": "#EA580C",
+      "neutral": "#FDBA74",
+      "background": "#FFEDD5"
+    },
+    "fonts": {
+      "display": "Limelight",
+      "body": "Limelight",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "4px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states. High contrast is naturally achieved through bold colors and thick borders."
+  },
+  "refined": {
+    "slug": "refined",
+    "name": "Refined",
+    "overview": "Carefully curated, modern minimal style with elegant serif typography and understated, sophisticated palettes.",
+    "visual": "modern, minimal",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "Playfair Display",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "retro": {
+    "slug": "retro",
+    "name": "Retro",
+    "overview": "Throwback design with vintage-inspired typography, high-contrast retro palettes, and nostalgic visual elements.",
+    "visual": "high-contrast, retro",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Macondo",
+      "body": "Macondo",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "riso": {
+    "slug": "riso",
+    "name": "Riso",
+    "overview": "Playful two-color risograph-inspired system with paper-like warmth, vivid pink actions, and bold blue structure.",
+    "visual": "clean, high-contrast",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#F237A1",
+      "secondary": "#2C40A7",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Space Grotesk",
+      "mono": "Overpass Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "roku": {
+    "slug": "roku",
+    "name": "Roku",
+    "overview": "App dashboard with purple-themed aesthetic, top-bar navigation, card-based layouts, and developer-first workflows.",
+    "visual": "modern, clean, high-contrast, glass-like panels, soft shadows, rounded components",
+    "treatment": "glass",
+    "dark": false,
+    "colors": {
+      "primary": "#9333ea",
+      "secondary": "#a855f7",
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "danger": "#ef4444",
+      "surface": "#FFFFFF",
+      "text": "#09090b",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "sega": {
+    "slug": "sega",
+    "name": "Sega",
+    "overview": "Arcade-inspired game interface with pixel typography, hard edges, and physically punchy, offset-shadow controls.",
+    "visual": "modern, playful",
+    "treatment": "pixel",
+    "dark": false,
+    "colors": {
+      "primary": "#4502FF",
+      "secondary": "#FFDA14",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "VT323",
+      "body": "VT323",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.8125rem",
+      "md": "0.9375rem",
+      "lg": "1.0625rem",
+      "xl": "1.3125rem",
+      "xxl": "1.6875rem",
+      "xxxl": "2.1875rem"
+    },
+    "radius": {
+      "sm": "0px",
+      "md": "0px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "shadcn": {
+    "slug": "shadcn",
+    "name": "Shadcn",
+    "overview": "Shadcn/ui-inspired design with minimal, clean components, monochrome palette, and utility-first patterns.",
+    "visual": "minimal, clean",
+    "treatment": "minimal",
+    "dark": false,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#111111",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Geist",
+      "body": "Geist",
+      "mono": "Fira Code"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "sketch": {
+    "slug": "sketch",
+    "name": "Sketch",
+    "overview": "Hand-drawn sketch aesthetic on warm paper with soft teal accents, dashed outlines, and tactile illustrated shadows.",
+    "visual": "modern, clean, high-contrast",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#1DAD97",
+      "secondary": "#F4EDE0",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#F4EDE0"
+    },
+    "fonts": {
+      "display": "Delicious Handrawn",
+      "body": "Delicious Handrawn",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "skeumorphism": {
+    "slug": "skeumorphism",
+    "name": "Skeumorphism",
+    "overview": "Real-world mimicry with textured surfaces, 3D effects, and familiar physical metaphors for intuitive digital interfaces.",
+    "visual": "playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#FA3C00",
+      "secondary": "#F08321",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Germania One",
+      "body": "Roboto",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "sleek": {
+    "slug": "sleek",
+    "name": "Sleek",
+    "overview": "Modern minimalist aesthetic with clean lines, intentional color palette, subtle interactions, and consistent spacing.",
+    "visual": "modern, minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "spacious": {
+    "slug": "spacious",
+    "name": "Spacious",
+    "overview": "Generous whitespace, consistent padding, and grid-based layouts for clean, readable, and breathing interfaces.",
+    "visual": "minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Montserrat",
+      "body": "Open Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.125rem",
+      "xxl": "1.5rem",
+      "xxxl": "2.25rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "square": {
+    "slug": "square",
+    "name": "Square",
+    "overview": "Graceful, refined aesthetic with delicate typography, minimal palettes, and polished layouts that exude sophistication.",
+    "visual": "minimal, clean",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Google Sans",
+      "body": "Google Sans",
+      "mono": "Anonymous Pro"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "stitch": {
+    "slug": "stitch",
+    "name": "Stitch",
+    "overview": "Clean, high-contrast enterprise design for data-driven workflows with intuitive drag-and-drop patterns and structured layouts.",
+    "visual": "clean, high-contrast, enterprise",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#072C2C",
+      "secondary": "#FF5F03",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#EDEADE",
+      "text": "#111827",
+      "neutral": "#EDEADE",
+      "background": "#EDEADE"
+    },
+    "fonts": {
+      "display": "Oswald",
+      "body": "Ubuntu",
+      "mono": "Ubuntu Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "40px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "storytelling": {
+    "slug": "storytelling",
+    "name": "Storytelling",
+    "overview": "Narrative-driven design using visuals, copy, and interaction to guide users through engaging, emotionally resonant journeys.",
+    "visual": "playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#3B82F6",
+      "secondary": "#8B5CF6",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Abril Fatface",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "terracotta": {
+    "slug": "terracotta",
+    "name": "Terracotta",
+    "overview": "Sun-baked, clay-toned editorial system with warm cream surfaces, serif headlines, and a single terracotta accent.",
+    "visual": "modern, clean, high-contrast, playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#C56A3C",
+      "secondary": "#F3E9D8",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#111827",
+      "neutral": "#FFFFFF",
+      "background": "#F3E9D8"
+    },
+    "fonts": {
+      "display": "DM Serif Display",
+      "body": "DM Serif Display",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": false,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, 44px+ touch targets, high-contrast support"
+  },
+  "tetris": {
+    "slug": "tetris",
+    "name": "Tetris",
+    "overview": "Classic block-game inspired design with playful colors, bold display fonts, and compact, high-energy layouts.",
+    "visual": "high-contrast, playful, premium",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#1C202B",
+      "secondary": "#7107E7",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#DFE7FF",
+      "text": "#1C398E",
+      "neutral": "#DFE7FF",
+      "background": "#DFE7FF"
+    },
+    "fonts": {
+      "display": "Bangers",
+      "body": "Bangers",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "3rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  },
+  "vibrant": {
+    "slug": "vibrant",
+    "name": "Vibrant",
+    "overview": "Lively, colorful design with bold playful typography, warm accents, and dynamic visual energy.",
+    "visual": "modern, clean, bold, playful",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#7C61D4",
+      "secondary": "#EAAE87",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#FFFFFF",
+      "text": "#2F281D",
+      "neutral": "#FFFFFF",
+      "background": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "Fascinate",
+      "body": "Noto Sans",
+      "mono": "Fira Code"
+    },
+    "type": {
+      "sm": "0.875rem",
+      "md": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.5rem",
+      "xxl": "2rem",
+      "xxxl": "2.5rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "2px",
+      "4px",
+      "8px",
+      "12px",
+      "16px"
+    ],
+    "border": "1px",
+    "target": "44px",
+    "reducedMotion": true,
+    "highContrast": true,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support"
+  },
+  "vintage": {
+    "slug": "vintage",
+    "name": "Vintage",
+    "overview": "1950s-1990s nostalgia with skeuomorphic touches, grainy textures, retro color palettes, and pixel-style typography.",
+    "visual": "clean, vintage, retro",
+    "treatment": "plain",
+    "dark": false,
+    "colors": {
+      "primary": "#008080",
+      "secondary": "#C0C0C0",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "surface": "#C0C0C0",
+      "text": "#000000",
+      "neutral": "#C0C0C0",
+      "background": "#C0C0C0"
+    },
+    "fonts": {
+      "display": "Silkscreen",
+      "body": "Silkscreen",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "sm": "0.75rem",
+      "md": "0.875rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem",
+      "xxxl": "2rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px"
+    ],
+    "border": "1px",
+    "target": "36px",
+    "reducedMotion": false,
+    "highContrast": false,
+    "accessibility": "WCAG 2.2 AA, keyboard-first interactions, visible focus states"
+  }
+}

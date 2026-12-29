@@ -8,6 +8,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600;700&family=Ubuntu+Mono&display=swap" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/design-themes.css" />
+    <script>
+      try {
+        document.documentElement.dataset.designSkill = localStorage.getItem("fastsudian-design-skill") || "editorial";
+      } catch (err) {
+        document.documentElement.dataset.designSkill = "editorial";
+      }
+    </script>
   </head>
   <body>
     <main>
@@ -19,6 +27,13 @@
           The main actions run in order: write note, copy ChatGPT prompt, paste result, save edits, download.
           This page does not scrape YouTube.
         </p>
+        <label class="design-skill" for="design-skill">
+          Design skill
+          <select id="design-skill" aria-label="Design skill">
+            <option value="editorial">Editorial</option>
+          </select>
+        </label>
+        <p id="design-skill-note" class="hint">Magazine-inspired editorial layout with refined serif typography, structured grids, and elegant reading experiences.</p>
       </header>
 
       <div class="page-grid">

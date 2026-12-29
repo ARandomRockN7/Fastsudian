@@ -6,6 +6,7 @@ import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
 import { applyProposal } from "./lib/propose.mjs";
 import { capActiveGold, goldBlocks, goldExampleLabel, goldExampleSummary, swapGoldFromLog } from "./lib/gold.mjs";
 import { editLogMarkdown, editLogRows, formatLogTime, localDateStamp, oneLineReason, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
+import { startDesignSkills } from "./design-theme.js";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -985,6 +986,8 @@ runEvalBtn.addEventListener("click", () => {
     .then((count) => setStatus(formStatus, `Regenerated ${count} held-out note(s) and ran the checklist.`, "ok"))
     .catch((err) => setStatus(formStatus, err.message, "error"));
 });
+
+startDesignSkills().catch(() => {});
 
 downloadBtn.addEventListener("click", () => {
   const markdown = previewMode === "source" ? sourcePreview.value : lastNote?.markdown;

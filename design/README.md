@@ -13,11 +13,9 @@ Ten example images have no matching skill folder: anime, candy, dark, forest, ma
 
 ## What Fastsudian uses
 
-The hosted page implements the Editorial skill: `awesome-design-skills/skills/editorial/SKILL.md` and `DESIGN.md`.
+Each skill is installed for later agent work at `.cursor/skills/<slug>/SKILL.md`. The `DESIGN.md` companions stay in `awesome-design-skills/skills/<slug>/`.
 
-Editorial fits a study note: serif reading type, a structured grid, and a quiet palette. The page uses those tokens for layout, type, color, spacing, and component states.
-
-The other skills stay in this folder so later work can follow them. They are not mixed into the current page, because the registry asks for one visual metaphor at a time.
+The hosted page can apply any one of the 67 skills. Editorial is the default. The choice stays in this browser. Only one skill is on screen at a time. Each choice applies that skill's `DESIGN.md` tokens, type, spacing, and radius, plus the skill's accessibility and component-state rules.
 
 Shared rules taken from the skills and applied on the page:
 

@@ -9,8 +9,11 @@
   --text: #111827;
   --neutral: #ffffff;
   --muted: #4b5563;
-  --line: #d1d5db;
+  --line: #111827;
   --focus: #111111;
+  --page: #f1f1f1;
+  --button-ink: #ffffff;
+  --line-width: 1px;
   --font-display: "Gelasio", "Iowan Old Style", Palatino, serif;
   --font-body: "Gelasio", "Iowan Old Style", Palatino, serif;
   --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -37,7 +40,7 @@
 body {
   margin: 0;
   font: 400 var(--text-md)/1.5 var(--font-body);
-  background: var(--secondary);
+  background: var(--page);
   color: var(--text);
 }
 
@@ -100,9 +103,33 @@ h3 {
   color: var(--muted);
 }
 
+#mode-help {
+  max-width: 36rem;
+  margin: 0.4rem 0 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.design-skill {
+  max-width: 24rem;
+}
+
+.design-skill select {
+  display: block;
+  width: 100%;
+  min-height: var(--target);
+  margin-top: var(--space-1);
+  padding: var(--space-1);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 var(--text-md)/1.45 var(--font-body);
+}
+
 .panel, #proposal-wrap, #ab-wrap, #eval-wrap {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: var(--line-width) solid var(--line);
   border-radius: var(--radius-md);
   padding: var(--space-2);
   min-width: 0;
@@ -181,7 +208,7 @@ input[type="file"] {
   margin-top: var(--space-1);
   min-height: var(--target);
   padding: var(--space-1);
-  border: 1px solid var(--line);
+  border: var(--line-width) solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
@@ -290,17 +317,17 @@ textarea { resize: vertical; min-height: 120px; }
 
 button {
   min-height: var(--target);
-  border: 1px solid var(--primary);
+  border: var(--line-width) solid var(--primary);
   border-radius: var(--radius-sm);
   padding: var(--space-1) var(--space-2);
   background: var(--primary);
-  color: var(--neutral);
+  color: var(--button-ink);
   font: 600 var(--text-md)/1 var(--font-body);
   cursor: pointer;
 }
 
 button:hover:not([disabled]) {
-  background: #000000;
+  filter: brightness(0.92);
 }
 
 button:active:not([disabled]) {
@@ -318,7 +345,7 @@ button[aria-busy="true"] {
 
 #download-btn, #download-brain-btn, #view-rendered-btn, #view-source-btn, #reject-proposal-btn, #skip-gold-btn, #brain-cancel-btn {
   background: var(--surface);
-  color: var(--primary);
+  color: var(--text);
 }
 
 #download-btn:hover:not([disabled]),
@@ -329,7 +356,7 @@ button[aria-busy="true"] {
 #skip-gold-btn:hover:not([disabled]),
 #brain-cancel-btn:hover:not([disabled]),
 .secondary-actions button:hover:not([disabled]) {
-  background: var(--secondary);
+  background: color-mix(in srgb, var(--surface) 86%, var(--text));
 }
 
 :focus-visible {
@@ -375,7 +402,7 @@ button[aria-busy="true"] {
   gap: var(--space-1);
   margin: 0 0 var(--space-2);
   padding: var(--space-2);
-  background: var(--secondary);
+  background: color-mix(in srgb, var(--surface) 86%, var(--text));
   border-radius: var(--radius-md);
 }
 
@@ -475,7 +502,7 @@ button[aria-busy="true"] {
   padding: var(--space-2);
   border: 1px dashed var(--line);
   border-radius: var(--radius-md);
-  background: var(--secondary);
+  background: color-mix(in srgb, var(--surface) 86%, var(--text));
 }
 
 @media (max-width: 900px) {
@@ -540,7 +567,85 @@ button[aria-busy="true"] {
 
 @media (prefers-contrast: more) {
   :root {
-    --muted: #111827;
-    --line: #111111;
+    --muted: var(--text);
+    --line: var(--text);
   }
+}
+
+html[data-treatment="glass"] body {
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--primary) 42%, transparent), transparent 36%),
+    radial-gradient(circle at 88% 0%, color-mix(in srgb, var(--secondary) 55%, transparent), transparent 32%),
+    var(--page);
+}
+
+html[data-treatment="glass"] .panel,
+html[data-treatment="glass"] #proposal-wrap,
+html[data-treatment="glass"] #ab-wrap,
+html[data-treatment="glass"] #eval-wrap,
+html[data-treatment="glass"] #edit-log-wrap,
+html[data-treatment="glass"] #preference-log-wrap {
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 55%, white);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary) 28%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+html[data-treatment="brutal"] .panel,
+html[data-treatment="brutal"] #proposal-wrap,
+html[data-treatment="brutal"] #ab-wrap,
+html[data-treatment="brutal"] #eval-wrap,
+html[data-treatment="brutal"] button,
+html[data-treatment="brutal"] input,
+html[data-treatment="brutal"] textarea,
+html[data-treatment="brutal"] select {
+  border-width: var(--line-width);
+  border-color: var(--text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--text);
+}
+
+html[data-treatment="neu"] .panel,
+html[data-treatment="neu"] button,
+html[data-treatment="neu"] input,
+html[data-treatment="neu"] textarea {
+  border-color: transparent;
+  box-shadow: 6px 6px 12px color-mix(in srgb, var(--text) 18%, transparent), -6px -6px 12px color-mix(in srgb, var(--surface) 80%, white);
+}
+
+html[data-treatment="clay"] .panel,
+html[data-treatment="clay"] button {
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 0 color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+html[data-treatment="neon"] .panel,
+html[data-treatment="neon"] button {
+  box-shadow: 0 0 0 1px var(--primary), 0 0 18px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+html[data-treatment="flat"] .panel,
+html[data-treatment="flat"] button {
+  box-shadow: none;
+}
+
+html[data-treatment="pulse"] .panel,
+html[data-treatment="pulse"] button,
+html[data-treatment="pulse"] input,
+html[data-treatment="pulse"] textarea {
+  border-width: 4px;
+}
+
+html[data-treatment="dither"] body {
+  background-color: var(--page);
+  background-image: radial-gradient(var(--text) 0.6px, transparent 0.7px);
+  background-size: 6px 6px;
+}
+
+html[data-treatment="minimal"] .panel {
+  box-shadow: none;
+}
+
+html[data-reduced-motion="false"] button:active:not([disabled]) {
+  transform: translateY(1px);
 }
