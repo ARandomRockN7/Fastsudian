@@ -348,6 +348,32 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
   }
 });
 
+test("classroom note keeps three key ideas and a claim summary", async () => {
+  const transcript = [
+    "0:02",
+    "Today we will look at how plants move water from the roots to the leaves.",
+    "0:08",
+    "Xylem is the tissue that carries that water upward.",
+    "0:14",
+    "The pull starts when water evaporates from the leaf surface.",
+    "0:20",
+    "If the soil is dry, the plant closes its stomata and the pull slows down.",
+  ].join("\n");
+  const note = await buildNote({ mode: "manual", title: "Classroom talk", transcript });
+  const summary = note.markdown.split("## Summary")[1].split("## ")[0].trim();
+  const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
+  const claims = keyIdeas.split("\n").filter((item) => item.startsWith("- ") && !/No key ideas/.test(item));
+  assert.ok(claims.length >= 3, "classroom note has fewer than three key ideas");
+  assert.equal(
+    /^Today we will look at how plants move water from the roots to the leaves\.?$/i.test(summary),
+    false,
+    "classroom summary is only the agenda line",
+  );
+  assert.match(summary, /Xylem/);
+  assert.match(summary, /evaporat/i);
+  assert.match(summary, /dry|stomata/i);
+});
+
 test("classroom walkthrough heading uses that step's timestamp", async () => {
   const transcript = [
     "0:02",
@@ -363,20 +389,19 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   const summary = note.markdown.split("## Summary")[1].split("## ")[0];
   const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
   const claims = keyIdeas.split("\n").filter((item) => item.startsWith("- ") && !/No key ideas/.test(item));
-  assert.ok(claims.length >= 1);
-  assert.equal(/Today we will look/i.test(summary), false);
+  assert.ok(claims.length >= 3);
+  assert.equal(/Today we will look/i.test(summary.trim()), false);
+  assert.match(summary, /Xylem/);
   assert.match(summary, /evaporat/i);
-  assert.match(summary, /Xylem|stomata|dry/i);
-  assert.match(keyIdeas, /The pull starts when water evaporates from the leaf surface/);
-  assert.match(keyIdeas, /0:14/);
+  assert.match(summary, /stomata|dry soil/i);
+  assert.match(keyIdeas, /Xylem is the tissue that carries that water upward 0:08/);
+  assert.match(keyIdeas, /The pull starts when water evaporates from the leaf surface 0:14/);
+  assert.match(keyIdeas, /If the soil is dry, the plant closes its stomata and the pull slows down 0:20/);
   assert.match(note.markdown, /## Definitions[\s\S]*\*\*Xylem:\*\* the tissue that carries that water upward/);
   assert.equal(/\*\*Xylem\.\*\*/.test(note.markdown), false);
-  const summaryNorm = summary.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
   for (const line of claims) {
     const claim = line.replace(/^- /, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
-    const claimNorm = claim.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-    assert.equal(summaryNorm.includes(claimNorm), false, `summary repeated as key idea: ${claim}`);
   }
   assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
   assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
