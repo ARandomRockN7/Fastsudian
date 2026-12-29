@@ -1210,6 +1210,74 @@ test("a refers-to definition keeps the classroom walkthrough, questions, and lin
   assert.match(definedAs.markdown.split("## Questions to revisit")[1].split("## ")[0], /What does xylem carry\?/);
 });
 
+test("a spaced em dash definition keeps the classroom note", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem — the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  const definitions = note.markdown.split("## Definitions")[1].split("## ")[0];
+  assert.match(definitions, /\*\*Xylem:\*\* the tissue that carries that water upward/);
+  assert.match(definitions, /0:08/);
+  assert.equal(/No definition was stated/.test(definitions), false);
+  assert.match(note.markdown, /### Xylem — 0:08/);
+  assert.equal(note.markdown.includes("### If the soil — 0:20"), false);
+  const walkthrough = note.markdown.split("## Walkthrough")[1].split("\n## ")[0];
+  assert.match(walkthrough, /Xylem — the tissue that carries that water upward/);
+  assert.match(walkthrough, /water evaporates from the leaf surface/);
+  assert.match(walkthrough, /soil is dry/);
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.match(questions, /What does xylem carry\?/);
+  assert.match(questions, /What happens if the soil is dry\?/);
+  assert.match(questions, /When does the pull start\?/);
+  const links = note.markdown.split("## Links")[1].split("## ")[0];
+  assert.match(links, /\[\[Xylem\]\]/);
+  assert.equal(links.includes("[[If the soil]]"), false);
+});
+
+test("a spaced hyphen definition keeps the classroom note", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem - the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  const definitions = note.markdown.split("## Definitions")[1].split("## ")[0];
+  assert.match(definitions, /\*\*Xylem:\*\* the tissue that carries that water upward/);
+  assert.match(definitions, /0:08/);
+  assert.equal(/No definition was stated/.test(definitions), false);
+  assert.match(note.markdown, /### Xylem — 0:08/);
+  assert.equal(note.markdown.includes("### If the soil — 0:20"), false);
+  const walkthrough = note.markdown.split("## Walkthrough")[1].split("\n## ")[0];
+  assert.match(walkthrough, /Xylem - the tissue that carries that water upward/);
+  assert.match(walkthrough, /water evaporates from the leaf surface/);
+  assert.match(walkthrough, /soil is dry/);
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.match(questions, /What does xylem carry\?/);
+  assert.match(questions, /What happens if the soil is dry\?/);
+  assert.match(questions, /When does the pull start\?/);
+  const links = note.markdown.split("## Links")[1].split("## ")[0];
+  assert.match(links, /\[\[Xylem\]\]/);
+  assert.equal(links.includes("[[If the soil]]"), false);
+});
+
 test("a second matching shorter-summary complaint proposes the rule", () => {
   const brain = defaultBrain();
   const original = "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n";
