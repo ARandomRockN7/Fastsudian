@@ -328,8 +328,8 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
     const stamp = match[2] || match[3];
     const stampIndex = transcript.search(new RegExp(`(?:^|\\n)${stamp.replace(":", "\\:")}\\n`));
     assert.ok(stampIndex >= 0, `missing walkthrough timestamp ${stamp}`);
-    const window = transcript.slice(stampIndex, stampIndex + 280).toLowerCase().replace(/[^a-z0-9\s]/g, " ");
-    const probe = heading.split(" ").filter(Boolean).slice(0, 5).join(" ");
+    const window = transcript.slice(stampIndex, stampIndex + 80).toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+    const probe = heading.split(" ").filter(Boolean).slice(0, 4).join(" ");
     assert.equal(window.includes(probe), true, `walkthrough heading "${match[1]}" is not at ${stamp}`);
   }
 });
@@ -356,6 +356,7 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
     assert.equal(summary.toLowerCase().includes(claim.toLowerCase()), false);
   }
   assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
+  assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
 });
 
 test("compare preview shows summary and key ideas without the missing-key warning", () => {
