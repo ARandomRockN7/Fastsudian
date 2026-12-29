@@ -20,7 +20,7 @@
 
       <section id="brain-wrap">
         <h2>Style brain</h2>
-        <p class="hint">The template controls headings and order. The style guide controls the writing. Both stay in this browser until you download them.</p>
+        <p class="hint">The template controls headings and order. The style guide controls the writing. Both stay in this browser until you download them. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
         <label>
           Style guide
           <textarea id="style-guide" rows="10"></textarea>
@@ -118,11 +118,25 @@
             <button type="button" id="view-rendered-btn">Rendered</button>
             <button type="button" id="view-source-btn">Source</button>
             <button type="button" id="save-edits-btn">Save my edits</button>
+            <button type="button" id="propose-btn">Propose a style update</button>
             <button type="button" id="download-btn" disabled>Download .md</button>
           </div>
         </div>
         <article id="rendered-preview" class="note-preview"></article>
         <textarea id="source-preview" rows="22" hidden></textarea>
+      </section>
+
+      <section id="proposal-wrap" hidden>
+        <h2>Proposed style update</h2>
+        <p id="proposal-message" class="hint"></p>
+        <label>
+          Proposed change
+          <textarea id="proposal-edit" rows="6"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="accept-proposal-btn">Accept</button>
+          <button type="button" id="reject-proposal-btn">Reject</button>
+        </div>
       </section>
     </main>
     <script src="/app.js" type="module"></script>

@@ -1,4 +1,5 @@
 import { renderNoteHtml } from "./preview.js";
+import { applyProposal, proposeBrainUpdate } from "./lib/propose.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -29,6 +30,12 @@ const resetBrainBtn = document.querySelector("#reset-brain-btn");
 const viewRenderedBtn = document.querySelector("#view-rendered-btn");
 const viewSourceBtn = document.querySelector("#view-source-btn");
 const saveEditsBtn = document.querySelector("#save-edits-btn");
+const proposeBtn = document.querySelector("#propose-btn");
+const proposalWrap = document.querySelector("#proposal-wrap");
+const proposalMessage = document.querySelector("#proposal-message");
+const proposalEdit = document.querySelector("#proposal-edit");
+const acceptProposalBtn = document.querySelector("#accept-proposal-btn");
+const rejectProposalBtn = document.querySelector("#reject-proposal-btn");
 const manualFields = document.querySelector("#manual-fields");
 const modeHelp = document.querySelector("#mode-help");
 const modeInputs = [...document.querySelectorAll('input[name="mode"]')];
@@ -41,6 +48,8 @@ let uploadedName = "";
 let previousMarkdown = "";
 let sampleChatgptResult = "";
 let previewMode = "rendered";
+let generatedMarkdown = "";
+let pendingProposal = null;
 
 function currentMode() {
   return modeInputs.find((input) => input.checked)?.value || "manual";
@@ -174,6 +183,9 @@ async function writeNote(extra = {}) {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Could not write the note.");
     lastNote = data;
+    generatedMarkdown = data.markdown;
+    pendingProposal = null;
+    proposalWrap.hidden = true;
     if (data.prompt) {
       compiledPrompt.value = data.prompt;
       promptWrap.hidden = false;
@@ -280,14 +292,78 @@ viewRenderedBtn.addEventListener("click", () => {
 
 viewSourceBtn.addEventListener("click", () => setPreviewMode("source"));
 
+function currentEditedMarkdown() {
+  return previewMode === "source" ? sourcePreview.value : lastNote?.markdown;
+}
+
+function showProposal(proposal) {
+  pendingProposal = proposal;
+  proposalWrap.hidden = proposal.kind === "none";
+  proposalMessage.textContent = proposal.message;
+  if (proposal.kind === "rule") proposalEdit.value = proposal.rule;
+  else if (proposal.kind === "template") {
+    proposalEdit.value = proposal.to
+      ? `Rename heading "${proposal.from}" to "${proposal.to}".`
+      : proposal.proposedTemplate || currentBrain().noteTemplate;
+  } else if (proposal.kind === "example") proposalEdit.value = proposal.note;
+  else proposalEdit.value = "";
+}
+
 saveEditsBtn.addEventListener("click", () => {
-  const markdown = previewMode === "source" ? sourcePreview.value : lastNote?.markdown;
+  const markdown = currentEditedMarkdown();
   if (!markdown) return;
   showPreview(markdown);
   const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
   edits.push({ savedAt: new Date().toISOString(), markdown });
   localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
   setStatus(formStatus, "Saved your preview edits in this browser. Download writes the edited note.", "ok");
+});
+
+proposeBtn.addEventListener("click", () => {
+  const edited = currentEditedMarkdown();
+  if (!generatedMarkdown || !edited) {
+    setStatus(formStatus, "Write a note and edit it before proposing a style update.", "error");
+    return;
+  }
+  showPreview(edited);
+  const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
+  const proposal = proposeBrainUpdate({
+    original: generatedMarkdown,
+    edited,
+    brain: currentBrain(),
+    editLog: edits,
+  });
+  showProposal(proposal);
+  setStatus(
+    formStatus,
+    proposal.kind === "none" ? proposal.message : "Review the proposed style update. The brain changes only if you accept.",
+    proposal.kind === "none" ? "error" : "ok",
+  );
+});
+
+acceptProposalBtn.addEventListener("click", () => {
+  if (!pendingProposal || pendingProposal.kind === "none") return;
+  const next = applyProposal(currentBrain(), pendingProposal, proposalEdit.value);
+  styleGuideInput.value = next.styleGuide;
+  noteTemplateInput.value = next.noteTemplate;
+  goldExamplesInput.value = next.goldExamples;
+  localStorage.setItem(BRAIN_KEY, JSON.stringify(next));
+  const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
+  edits.push({
+    savedAt: new Date().toISOString(),
+    kind: pendingProposal.editKind || pendingProposal.kind,
+    accepted: true,
+  });
+  localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
+  proposalWrap.hidden = true;
+  pendingProposal = null;
+  setStatus(formStatus, "Accepted the style update. The next note will use the updated brain.", "ok");
+});
+
+rejectProposalBtn.addEventListener("click", () => {
+  proposalWrap.hidden = true;
+  pendingProposal = null;
+  setStatus(formStatus, "Rejected the style update. The brain was left unchanged.", "ok");
 });
 
 downloadBtn.addEventListener("click", () => {

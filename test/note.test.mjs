@@ -7,6 +7,7 @@ import { transcriptNote } from "../lib/note.mjs";
 import { buildNote } from "../lib/pipeline.mjs";
 import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
+import { applyProposal, proposeBrainUpdate } from "../lib/propose.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -159,6 +160,49 @@ test("compiled prompt keeps the transcript last", () => {
   assert.match(prompt, /Good morning/);
   const parsed = parseChatgptResult('{"summary":"Hi","key_ideas":[],"definitions":[],"walkthrough":[],"questions":[]}');
   assert.equal(parsed.kind, "json");
+});
+
+test("rejecting a proposal leaves the brain unchanged", () => {
+  const brain = defaultBrain();
+  const original = "## Summary\n\nOne. Two. Three.\n\n## My notes\n\nMine.\n";
+  const edited = "## Summary\n\nOne.\n\n## My notes\n\nChanged mine.\n";
+  const proposal = proposeBrainUpdate({ original, edited, brain });
+  assert.equal(proposal.kind, "rule");
+  assert.match(proposal.rule, /1 sentence/);
+  assert.deepEqual(brain, defaultBrain());
+});
+
+test("accepting a shorter-summary rule updates the style guide", async () => {
+  const brain = defaultBrain();
+  const proposal = proposeBrainUpdate({
+    original: "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n",
+    edited: "## Summary\n\nOne.\n\n## Key ideas\n\n- A\n",
+    brain,
+  });
+  const next = applyProposal(brain, proposal, proposal.rule);
+  assert.match(next.styleGuide, /The summary is 1 sentence/);
+  assert.equal(next.noteTemplate.trim(), brain.noteTemplate.trim());
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: "0:02\nGood morning. How are you?\n0:04\n(Audience) Good.\n0:06\nIt's been great, hasn't it?\n",
+    brain: next,
+  });
+  const summary = note.markdown.split("## Summary")[1].split("## ")[0];
+  assert.match(summary, /Good morning/);
+  assert.equal(summary.includes("How are you?"), false);
+});
+
+test("renamed heading proposes a template change", () => {
+  const proposal = proposeBrainUpdate({
+    original: "## Summary\n\nText.\n\n## Key ideas\n\n- A\n",
+    edited: "## Overview\n\nText.\n\n## Key ideas\n\n- A\n",
+    brain: defaultBrain(),
+  });
+  assert.equal(proposal.kind, "template");
+  const next = applyProposal(defaultBrain(), proposal);
+  assert.match(next.noteTemplate, /## Overview/);
+  assert.equal(next.noteTemplate.includes("## Summary"), false);
 });
 
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {

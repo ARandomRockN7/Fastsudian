@@ -45,7 +45,7 @@ h2 { margin: 0 0 0.6rem; }
   color: var(--muted);
 }
 
-form, #preview-wrap, #brain-wrap, #prompt-wrap, #chatgpt-wrap {
+form, #preview-wrap, #brain-wrap, #prompt-wrap, #chatgpt-wrap, #proposal-wrap {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -129,7 +129,7 @@ button[disabled] {
   cursor: not-allowed;
 }
 
-#download-btn, #download-brain-btn, #save-brain-btn, #view-rendered-btn, #view-source-btn {
+#download-btn, #download-brain-btn, #save-brain-btn, #view-rendered-btn, #view-source-btn, #reject-proposal-btn {
   background: #2f4a3c;
 }
 
