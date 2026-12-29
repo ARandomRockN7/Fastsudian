@@ -123,23 +123,26 @@
 
         <section id="brain-wrap" class="panel brain-section">
           <h2>Style brain</h2>
-          <p class="hint">The template controls headings and order. The style guide controls the writing. Both stay in this browser until you download them. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
-          <label>
-            Style guide
-            <textarea id="style-guide" rows="8"></textarea>
-          </label>
-          <label>
-            Note template
-            <textarea id="note-template" rows="12"></textarea>
-          </label>
-          <label>
-            Gold examples
-            <textarea id="gold-examples" rows="8"></textarea>
-          </label>
-          <div class="actions">
-            <button type="button" id="save-brain-btn">Save brain in this browser</button>
-            <button type="button" id="download-brain-btn">Download brain files</button>
-            <button type="button" id="reset-brain-btn">Reset starter brain</button>
+          <p class="hint">The template controls headings and order. The style guide controls the writing. Save brain keeps them in this browser. Download is optional. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
+          <label for="style-guide">Style guide</label>
+          <textarea id="style-guide" rows="10" aria-label="Style guide"></textarea>
+          <label for="note-template">Note template</label>
+          <textarea id="note-template" rows="14" aria-label="Note template"></textarea>
+          <label for="gold-examples">Gold examples</label>
+          <textarea id="gold-examples" rows="10" aria-label="Gold examples"></textarea>
+          <div class="actions brain-actions">
+            <button type="button" id="save-brain-btn">Save brain</button>
+            <button type="button" id="download-brain-btn">Download brain</button>
+            <button type="button" id="reset-brain-btn">Reset to starter brain</button>
+          </div>
+          <label for="restore-brain-files">Restore brain from files</label>
+          <input id="restore-brain-files" type="file" accept=".md,text/markdown,text/plain" multiple />
+          <div id="brain-confirm" class="brain-confirm" hidden>
+            <p id="brain-confirm-text"></p>
+            <div class="actions">
+              <button type="button" id="brain-confirm-btn">Confirm</button>
+              <button type="button" id="brain-cancel-btn">Cancel</button>
+            </div>
           </div>
         </section>
       </div>

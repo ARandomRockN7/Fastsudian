@@ -551,6 +551,13 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   }
   assert.match(app, /Paste a transcript in the Transcript box, or upload a VTT or SRT file\./);
   assert.match(app, /Automated needs TRANSCRIPTAPI_API_KEY, and no key is configured/);
+  assert.match(html, />Save brain</);
+  assert.match(html, />Download brain</);
+  assert.match(html, /Restore brain from files/);
+  assert.match(html, />Reset to starter brain</);
+  assert.match(html, /id="restore-brain-files"/);
+  assert.match(app, /Replace the brain in this browser with the selected files\?/);
+  assert.match(app, /Reset to the starter brain\? This replaces the brain in this browser\./);
   assert.match(html, /placeholder="Optional YouTube link"/);
   assert.match(html, /placeholder="Optional title"/);
   assert.equal(html.includes("Optional title for a transcript from another video"), false);
@@ -561,6 +568,8 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(css, /\.preview-section \{ order: 3; \}/);
   assert.match(css, /\.paste-section \{ order: 5; \}/);
   assert.match(css, /\.properties-fold > summary \{ display: list-item; \}/);
+  assert.match(css, /\.callout\.warning \.warning-detail \{ display: none; \}/);
+  assert.match(preview, /warning-short/);
   assert.match(preview, /properties-fold/);
   assert.match(app, /fold\.open = !narrowPreview\(\)/);
   assert.match(app, /revealNarrowSummary/);

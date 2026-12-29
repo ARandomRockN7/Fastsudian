@@ -33,6 +33,11 @@ const goldExamplesInput = document.querySelector("#gold-examples");
 const saveBrainBtn = document.querySelector("#save-brain-btn");
 const downloadBrainBtn = document.querySelector("#download-brain-btn");
 const resetBrainBtn = document.querySelector("#reset-brain-btn");
+const restoreBrainFiles = document.querySelector("#restore-brain-files");
+const brainConfirm = document.querySelector("#brain-confirm");
+const brainConfirmText = document.querySelector("#brain-confirm-text");
+const brainConfirmBtn = document.querySelector("#brain-confirm-btn");
+const brainCancelBtn = document.querySelector("#brain-cancel-btn");
 const viewRenderedBtn = document.querySelector("#view-rendered-btn");
 const viewSourceBtn = document.querySelector("#view-source-btn");
 const saveEditsBtn = document.querySelector("#save-edits-btn");
@@ -422,10 +427,60 @@ saveBrainBtn.addEventListener("click", () => {
     .catch((err) => setStatus(formStatus, err.message, "error"));
 });
 
-resetBrainBtn.addEventListener("click", async () => {
-  localStorage.removeItem(BRAIN_KEY);
-  await loadBrain();
-  setStatus(formStatus, "Restored the starter style brain.", "ok");
+let pendingBrainAction = null;
+let pendingRestore = null;
+
+function askBrainConfirm(message) {
+  brainConfirmText.textContent = message;
+  brainConfirm.hidden = false;
+  brainConfirm.scrollIntoView({ block: "nearest" });
+}
+
+function clearBrainConfirm() {
+  pendingBrainAction = null;
+  pendingRestore = null;
+  brainConfirm.hidden = true;
+  brainConfirmText.textContent = "";
+}
+
+function brainFileKind(name) {
+  const file = String(name || "").toLowerCase();
+  if (file.includes("style-guide") || file.includes("style_guide")) return "styleGuide";
+  if (file.includes("gold")) return "goldExamples";
+  if (file.includes("note-template") || file.includes("template")) return "noteTemplate";
+  return "";
+}
+
+resetBrainBtn.addEventListener("click", () => {
+  pendingBrainAction = "reset";
+  pendingRestore = null;
+  askBrainConfirm("Reset to the starter brain? This replaces the brain in this browser.");
+});
+
+brainCancelBtn.addEventListener("click", () => {
+  clearBrainConfirm();
+  restoreBrainFiles.value = "";
+  setStatus(formStatus, "Kept the brain in this browser.", "ok");
+});
+
+brainConfirmBtn.addEventListener("click", async () => {
+  const action = pendingBrainAction;
+  const restored = pendingRestore;
+  clearBrainConfirm();
+  restoreBrainFiles.value = "";
+  if (action === "reset") {
+    localStorage.removeItem(BRAIN_KEY);
+    await loadBrain();
+    setStatus(formStatus, "Restored the starter style brain.", "ok");
+    return;
+  }
+  if (action === "restore" && restored) {
+    styleGuideInput.value = restored.styleGuide;
+    noteTemplateInput.value = restored.noteTemplate;
+    goldExamplesInput.value = restored.goldExamples;
+    localStorage.setItem(BRAIN_KEY, JSON.stringify(currentBrain()));
+    setStatus(formStatus, "Restored the brain from the selected files.", "ok");
+  }
 });
 
 downloadBrainBtn.addEventListener("click", () => {
@@ -433,6 +488,23 @@ downloadBrainBtn.addEventListener("click", () => {
   downloadText("fastsudian-style-guide.md", brain.styleGuide);
   downloadText("fastsudian-note-template.md", brain.noteTemplate);
   downloadText("fastsudian-gold-examples.md", brain.goldExamples);
+});
+
+restoreBrainFiles.addEventListener("change", async () => {
+  const files = [...(restoreBrainFiles.files || [])];
+  const restored = {};
+  for (const file of files) {
+    const kind = brainFileKind(file.name);
+    if (kind) restored[kind] = await file.text();
+  }
+  if (!restored.styleGuide || !restored.noteTemplate || !restored.goldExamples) {
+    clearBrainConfirm();
+    setStatus(formStatus, "Choose the three brain files: style guide, note template, and gold examples.", "error");
+    return;
+  }
+  pendingBrainAction = "restore";
+  pendingRestore = restored;
+  askBrainConfirm("Replace the brain in this browser with the selected files?");
 });
 
 viewRenderedBtn.addEventListener("click", () => {
