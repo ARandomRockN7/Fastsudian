@@ -1047,6 +1047,50 @@ test("a colon definition keeps the speaker wording", async () => {
   assert.equal(note.markdown.includes("**Xylem.**"), false);
 });
 
+test("a colon definition walkthrough starts with the xylem claim", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem: the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  const definitions = note.markdown.split("## Definitions")[1].split("## ")[0];
+  assert.match(definitions, /\*\*Xylem:\*\* the tissue that carries that water upward/);
+  assert.match(note.markdown, /### Xylem — 0:08/);
+  const walkthrough = note.markdown.split("## Walkthrough")[1].split("\n## ")[0];
+  assert.match(walkthrough, /Xylem: the tissue that carries that water upward/);
+  assert.match(walkthrough, /water evaporates from the leaf surface/);
+  assert.match(walkthrough, /soil is dry/);
+  assert.equal(walkthrough.includes("### If the soil — 0:20"), false);
+  const usual = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem is the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  assert.match(usual.markdown, /### Xylem — 0:08/);
+  const usualWalkthrough = usual.markdown.split("## Walkthrough")[1].split("\n## ")[0];
+  assert.match(usualWalkthrough, /Xylem is the tissue that carries that water upward/);
+  assert.match(usualWalkthrough, /water evaporates from the leaf surface/);
+  assert.match(usualWalkthrough, /soil is dry/);
+});
+
 test("a second matching shorter-summary complaint proposes the rule", () => {
   const brain = defaultBrain();
   const original = "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n";
