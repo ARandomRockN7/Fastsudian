@@ -809,6 +809,8 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.equal(skills.minimal.colors.surface, "#F4F4F1");
   assert.match(html, /placeholder="Optional YouTube link"/);
   assert.match(html, /placeholder="Optional title"/);
+  assert.match(html, /Optional note title\. A title you type is kept with or without a YouTube link\./);
+  assert.equal(html.includes("Note title, if there is no YouTube link"), false);
   assert.equal(html.includes("Optional title for a transcript from another video"), false);
   assert.equal(html.includes("https://www.youtube.com/watch?v=…"), false);
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
