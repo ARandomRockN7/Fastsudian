@@ -529,6 +529,30 @@ test("checklist fails a quote that is not in the transcript", () => {
   assert.equal(result.checks.find((check) => check.id === "quotes").ok, false);
 });
 
+test("page keeps transcript, brain, and preview distinct and orders the main actions", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const transcriptAt = html.indexOf('id="transcript-wrap"');
+  const brainAt = html.indexOf('id="brain-wrap"');
+  const previewAt = html.indexOf('id="preview-wrap"');
+  assert.ok(transcriptAt > 0 && brainAt > 0 && previewAt > 0);
+  assert.match(html, /<h2>Transcript<\/h2>/);
+  assert.match(html, /<h2>Style brain<\/h2>/);
+  assert.match(html, /<h2>Note preview<\/h2>/);
+  assert.match(html, /name="mode" value="manual" checked/);
+  assert.match(html, /name="mode" value="automated"/);
+  const actions = ["Write note", "Copy ChatGPT prompt", "Paste result", "Save edits", "Download"];
+  let cursor = html.indexOf('class="action-steps"');
+  assert.ok(cursor > 0);
+  for (const label of actions) {
+    const at = html.indexOf(`>${label}<`, cursor);
+    assert.ok(at > cursor, `missing action ${label}`);
+    cursor = at;
+  }
+  assert.match(app, /Paste a transcript in the Transcript box, or upload a VTT or SRT file\./);
+  assert.match(app, /Automated needs TRANSCRIPTAPI_API_KEY, and no key is configured/);
+});
+
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
   const files = [
     "lib/youtube.mjs",

@@ -14,7 +14,9 @@ const previousInput = document.querySelector("#previous-file");
 const oembedStatus = document.querySelector("#oembed-status");
 const formStatus = document.querySelector("#form-status");
 const previewWrap = document.querySelector("#preview-wrap");
+const previewEmpty = document.querySelector("#preview-empty");
 const renderedPreview = document.querySelector("#rendered-preview");
+const pasteResultBtn = document.querySelector("#paste-result-btn");
 const sourcePreview = document.querySelector("#source-preview");
 const downloadBtn = document.querySelector("#download-btn");
 const buildBtn = document.querySelector("#build-btn");
@@ -186,9 +188,21 @@ function showPreview(markdown) {
   lastNote = { ...(lastNote || {}), markdown };
   sourcePreview.value = markdown;
   renderedPreview.innerHTML = renderNoteHtml(markdown);
-  previewWrap.hidden = false;
-  downloadBtn.disabled = false;
+  previewEmpty.hidden = true;
+  renderedPreview.hidden = false;
   setPreviewMode(previewMode);
+}
+
+function missingTranscriptMessage() {
+  return "Paste a transcript in the Transcript box, or upload a VTT or SRT file.";
+}
+
+function requireManualTranscript() {
+  if (currentMode() === "automated") return true;
+  if (transcriptInput.value.trim()) return true;
+  setStatus(formStatus, missingTranscriptMessage(), "error");
+  transcriptInput.focus();
+  return false;
 }
 
 function setPreviewMode(mode) {
@@ -267,9 +281,8 @@ async function lookupTitle() {
 }
 
 async function writeNote(extra = {}) {
+  if (!requireManualTranscript()) return;
   lastNote = null;
-  downloadBtn.disabled = true;
-  previewWrap.hidden = true;
   buildBtn.disabled = true;
   renderResultBtn.disabled = true;
   setStatus(formStatus, extra.chatgptResult ? "Rendering the pasted result…" : "Writing the note…");
@@ -323,19 +336,24 @@ form.addEventListener("submit", async (event) => {
   await writeNote();
 });
 
+async function compilePrompt() {
+  const response = await fetch("/api/prompt", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload()),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Could not compile the prompt.");
+  compiledPrompt.value = data.prompt;
+  promptWrap.hidden = false;
+  return data.prompt;
+}
+
 compileBtn.addEventListener("click", async () => {
+  if (!requireManualTranscript()) return;
   setStatus(formStatus, "Compiling the ChatGPT prompt…");
   try {
-    const response = await fetch("/api/prompt", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload()),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Could not compile the prompt.");
-    compiledPrompt.value = data.prompt;
-    promptWrap.hidden = false;
-    copyPromptBtn.disabled = false;
+    await compilePrompt();
     setStatus(formStatus, "Prompt compiled. Copy it into ChatGPT.", "ok");
   } catch (err) {
     setStatus(formStatus, err.message, "error");
@@ -343,13 +361,28 @@ compileBtn.addEventListener("click", async () => {
 });
 
 copyPromptBtn.addEventListener("click", async () => {
+  if (!requireManualTranscript()) return;
+  setStatus(formStatus, "Compiling the ChatGPT prompt…");
   try {
-    await navigator.clipboard.writeText(compiledPrompt.value);
-    setStatus(formStatus, "Copied the compiled prompt.", "ok");
-  } catch {
-    compiledPrompt.select();
-    setStatus(formStatus, "Select the prompt and copy it.", "error");
+    await compilePrompt();
+    promptWrap.hidden = false;
+    try {
+      await navigator.clipboard.writeText(compiledPrompt.value);
+      setStatus(formStatus, "Copied the ChatGPT prompt.", "ok");
+    } catch {
+      compiledPrompt.focus();
+      compiledPrompt.select();
+      setStatus(formStatus, "The prompt is ready. Select it and copy it.", "error");
+    }
+  } catch (err) {
+    setStatus(formStatus, err.message, "error");
   }
+});
+
+pasteResultBtn.addEventListener("click", () => {
+  chatgptResult.focus();
+  chatgptResult.scrollIntoView({ block: "center" });
+  setStatus(formStatus, "Paste the ChatGPT JSON or Markdown in Paste result, then render it.", "ok");
 });
 
 sampleResultBtn.addEventListener("click", () => {
@@ -410,7 +443,10 @@ function showProposal(proposal) {
 
 saveEditsBtn.addEventListener("click", () => {
   const markdown = currentEditedMarkdown();
-  if (!markdown) return;
+  if (!markdown) {
+    setStatus(formStatus, "Write a note before saving edits.", "error");
+    return;
+  }
   showPreview(markdown);
   const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
   edits.push({ savedAt: new Date().toISOString(), markdown });
@@ -489,10 +525,7 @@ checklistBtn.addEventListener("click", () => {
 });
 
 abBtn.addEventListener("click", async () => {
-  if (!transcriptInput.value.trim() && currentMode() !== "automated") {
-    setStatus(formStatus, "Paste a transcript before comparing two drafts.", "error");
-    return;
-  }
+  if (!requireManualTranscript()) return;
   abBtn.disabled = true;
   setStatus(formStatus, "Writing two drafts that differ by summary length…");
   try {
@@ -595,6 +628,9 @@ runEvalBtn.addEventListener("click", () => {
 
 downloadBtn.addEventListener("click", () => {
   const markdown = previewMode === "source" ? sourcePreview.value : lastNote?.markdown;
-  if (!markdown) return;
+  if (!markdown) {
+    setStatus(formStatus, "Write a note before downloading.", "error");
+    return;
+  }
   downloadText(lastNote?.filename || "note.md", markdown);
 });

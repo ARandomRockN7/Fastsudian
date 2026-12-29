@@ -13,102 +13,136 @@
         <h1>Fastsudian</h1>
         <p class="lede">
           Manual is the main path: paste a transcript, with or without a YouTube link.
-          Edit the style brain, copy the compiled ChatGPT prompt, and paste the result back.
+          The main actions run in order: write note, copy ChatGPT prompt, paste result, save edits, download.
           This page does not scrape YouTube.
         </p>
       </header>
 
-      <section id="brain-wrap">
-        <h2>Style brain</h2>
-        <p class="hint">The template controls headings and order. The style guide controls the writing. Both stay in this browser until you download them. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
-        <label>
-          Style guide
-          <textarea id="style-guide" rows="10"></textarea>
-        </label>
-        <label>
-          Note template
-          <textarea id="note-template" rows="16"></textarea>
-        </label>
-        <label>
-          Gold examples
-          <textarea id="gold-examples" rows="10"></textarea>
-        </label>
-        <div class="actions">
-          <button type="button" id="save-brain-btn">Save brain in this browser</button>
-          <button type="button" id="download-brain-btn">Download brain files</button>
-          <button type="button" id="reset-brain-btn">Reset starter brain</button>
-        </div>
-      </section>
+      <div class="page-grid">
+        <section id="transcript-wrap" class="panel transcript-section">
+          <h2>Transcript</h2>
+          <form id="note-form">
+            <fieldset class="modes">
+              <legend>Transcript mode</legend>
+              <label class="choice">
+                <input type="radio" name="mode" value="manual" checked />
+                Manual — paste or upload the transcript
+              </label>
+              <label class="choice">
+                <input type="radio" name="mode" value="automated" />
+                Automated — fetch with TranscriptAPI
+              </label>
+            </fieldset>
+            <p id="mode-help" class="hint">Paste the transcript yourself. A YouTube link is optional.</p>
 
-      <form id="note-form">
-        <fieldset class="modes">
-          <legend>Transcript mode</legend>
-          <label class="choice">
-            <input type="radio" name="mode" value="manual" checked />
-            Manual — paste or upload the transcript
-          </label>
-          <label class="choice">
-            <input type="radio" name="mode" value="automated" />
-            Automated — fetch with TranscriptAPI
-          </label>
-        </fieldset>
-        <p id="mode-help" class="hint">Paste the transcript yourself. A YouTube link is optional.</p>
+            <label>
+              Note title, if there is no YouTube link
+              <input id="note-title" name="title" type="text" placeholder="Optional title for a transcript from another video" />
+            </label>
 
-        <label>
-          Note title, if there is no YouTube link
-          <input id="note-title" name="title" type="text" placeholder="Optional title for a transcript from another video" />
-        </label>
+            <label>
+              YouTube link
+              <input id="youtube-url" name="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=…  (optional in Manual)" />
+            </label>
+            <p id="oembed-status" class="status" hidden></p>
 
-        <label>
-          YouTube link
-          <input id="youtube-url" name="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=…  (optional in Manual)" />
-        </label>
-        <p id="oembed-status" class="status" hidden></p>
+            <div id="manual-fields">
+              <label>
+                Transcript
+                <textarea id="transcript" name="transcript" rows="14" placeholder="Paste the transcript here. Timestamps like 0:02 on their own line are kept."></textarea>
+              </label>
 
-        <div id="manual-fields">
+              <label class="file">
+                Or upload VTT / SRT
+                <input id="transcript-file" name="file" type="file" accept=".vtt,.srt,text/vtt,text/plain" />
+              </label>
+            </div>
+
+            <label class="file">
+              Previous note, if you are rebuilding
+              <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
+            </label>
+            <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
+          </form>
+        </section>
+
+        <section id="actions-wrap" class="panel action-panel">
+          <h2>Main actions</h2>
+          <p class="hint">Use these in order. Write note first. Copy the ChatGPT prompt if you want a study note. Paste the result, save edits, then download.</p>
+          <ol class="action-steps">
+            <li><button type="submit" form="note-form" id="build-btn">Write note</button></li>
+            <li><button type="button" id="copy-prompt-btn">Copy ChatGPT prompt</button></li>
+            <li><button type="button" id="paste-result-btn">Paste result</button></li>
+            <li><button type="button" id="save-edits-btn">Save edits</button></li>
+            <li><button type="button" id="download-btn">Download</button></li>
+          </ol>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+          <div class="actions secondary-actions">
+            <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
+            <button type="button" id="ab-btn">Compare two drafts</button>
+          </div>
+        </section>
+
+        <section id="prompt-wrap" class="panel prompt-section" hidden>
+          <h2>Compiled ChatGPT prompt</h2>
+          <p class="hint">Copy this into ChatGPT. Then paste the JSON or Markdown result below.</p>
+          <textarea id="compiled-prompt" rows="12" readonly></textarea>
+        </section>
+
+        <section id="chatgpt-wrap" class="panel paste-section">
+          <h2>Paste result</h2>
+          <p class="hint">Paste JSON or Markdown. Fastsudian renders it through the current template. A transcript-only note stays available if you skip this step.</p>
           <label>
-            Transcript
-            <textarea id="transcript" name="transcript" rows="14" placeholder="Paste the transcript here. Timestamps like 0:02 on their own line are kept."></textarea>
+            ChatGPT result
+            <textarea id="chatgpt-result" rows="8" placeholder="Paste the ChatGPT JSON or Markdown here."></textarea>
           </label>
+          <div class="actions">
+            <button type="button" id="sample-result-btn">Insert sample result</button>
+            <button type="button" id="render-result-btn">Render pasted result</button>
+          </div>
+        </section>
 
-          <label class="file">
-            Or upload VTT / SRT
-            <input id="transcript-file" name="file" type="file" accept=".vtt,.srt,text/vtt,text/plain" />
+        <section id="preview-wrap" class="panel preview-section">
+          <div class="preview-bar">
+            <h2>Note preview</h2>
+            <div class="actions">
+              <button type="button" id="view-rendered-btn">Rendered</button>
+              <button type="button" id="view-source-btn">Source</button>
+              <button type="button" id="propose-btn">Propose a style update</button>
+              <button type="button" id="checklist-btn">Run checklist</button>
+            </div>
+          </div>
+          <p id="preview-empty" class="hint">Write a note to see the preview here.</p>
+          <article id="rendered-preview" class="note-preview" hidden></article>
+          <textarea id="source-preview" rows="22" hidden></textarea>
+          <section id="checklist-wrap" hidden>
+            <h3>Note checklist</h3>
+            <ul id="checklist-results" class="checklist"></ul>
+          </section>
+        </section>
+
+        <section id="brain-wrap" class="panel brain-section">
+          <h2>Style brain</h2>
+          <p class="hint">The template controls headings and order. The style guide controls the writing. Both stay in this browser until you download them. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
+          <label>
+            Style guide
+            <textarea id="style-guide" rows="8"></textarea>
           </label>
-        </div>
-
-        <label class="file">
-          Previous note, if you are rebuilding
-          <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
-        </label>
-        <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
-
-        <div class="actions">
-          <button type="submit" id="build-btn">Write note</button>
-          <button type="button" id="ab-btn">Compare two drafts</button>
-          <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
-          <button type="button" id="copy-prompt-btn" disabled>Copy prompt</button>
-        </div>
-      </form>
-
-      <section id="prompt-wrap" hidden>
-        <h2>Compiled ChatGPT prompt</h2>
-        <p class="hint">Copy this into ChatGPT. Then paste the JSON or Markdown result below.</p>
-        <textarea id="compiled-prompt" rows="12" readonly></textarea>
-      </section>
-
-      <section id="chatgpt-wrap">
-        <h2>Paste a ChatGPT result</h2>
-        <p class="hint">Paste JSON or Markdown. Fastsudian renders it through the current template. A transcript-only note stays available if you skip this step.</p>
-        <label>
-          ChatGPT result
-          <textarea id="chatgpt-result" rows="10" placeholder="Paste the ChatGPT JSON or Markdown here."></textarea>
-        </label>
-        <div class="actions">
-          <button type="button" id="sample-result-btn">Insert sample result</button>
-          <button type="button" id="render-result-btn">Render pasted result</button>
-        </div>
-      </section>
+          <label>
+            Note template
+            <textarea id="note-template" rows="12"></textarea>
+          </label>
+          <label>
+            Gold examples
+            <textarea id="gold-examples" rows="8"></textarea>
+          </label>
+          <div class="actions">
+            <button type="button" id="save-brain-btn">Save brain in this browser</button>
+            <button type="button" id="download-brain-btn">Download brain files</button>
+            <button type="button" id="reset-brain-btn">Reset starter brain</button>
+          </div>
+        </section>
+      </div>
 
       <section id="ab-wrap" hidden>
         <h2>Compare two drafts</h2>
@@ -143,28 +177,6 @@
           <button type="button" id="run-eval-btn">Regenerate and check</button>
         </div>
         <div id="eval-results"></div>
-      </section>
-
-      <p id="form-status" class="status" role="status"></p>
-
-      <section id="preview-wrap" hidden>
-        <div class="preview-bar">
-          <h2>Note preview</h2>
-          <div class="actions">
-            <button type="button" id="view-rendered-btn">Rendered</button>
-            <button type="button" id="view-source-btn">Source</button>
-            <button type="button" id="save-edits-btn">Save my edits</button>
-            <button type="button" id="propose-btn">Propose a style update</button>
-            <button type="button" id="checklist-btn">Run checklist</button>
-            <button type="button" id="download-btn" disabled>Download .md</button>
-          </div>
-        </div>
-        <article id="rendered-preview" class="note-preview"></article>
-        <textarea id="source-preview" rows="22" hidden></textarea>
-        <section id="checklist-wrap" hidden>
-          <h3>Note checklist</h3>
-          <ul id="checklist-results" class="checklist"></ul>
-        </section>
       </section>
 
       <section id="proposal-wrap" hidden>
