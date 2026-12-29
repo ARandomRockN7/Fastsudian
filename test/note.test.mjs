@@ -803,6 +803,7 @@ test("an optional edit reason is logged, restored, and read by the next proposal
     reason: "Summary was too long.",
   });
   assert.match(proposal.message, /You noted: “Summary was too long\.”/);
+  assert.equal(proposal.message.includes("long.”."), false);
   const brain = defaultBrain();
   const beforeGuide = brain.styleGuide;
   proposeBrainUpdate({
