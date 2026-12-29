@@ -321,6 +321,12 @@ button[disabled] {
     max-height: none;
     overflow: visible;
   }
+  .transcript-section { order: 1; }
+  .action-panel { order: 2; }
+  .preview-section { order: 3; }
+  .prompt-section { order: 4; }
+  .paste-section { order: 5; }
+  .brain-section { order: 6; }
   .properties div { grid-template-columns: 1fr; }
   .preview-bar { align-items: stretch; }
   .preview-bar .actions { width: 100%; }

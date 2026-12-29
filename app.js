@@ -300,6 +300,9 @@ async function writeNote(extra = {}) {
       copyPromptBtn.disabled = false;
     }
     showPreview(data.markdown);
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      previewWrap.scrollIntoView({ block: "start" });
+    }
     setStatus(formStatus, data.message, data.openai === "missing" && data.source === "fallback" ? "error" : "ok");
   } catch (err) {
     setStatus(formStatus, err.message, "error");

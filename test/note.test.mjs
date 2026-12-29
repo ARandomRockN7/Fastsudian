@@ -551,6 +551,13 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   }
   assert.match(app, /Paste a transcript in the Transcript box, or upload a VTT or SRT file\./);
   assert.match(app, /Automated needs TRANSCRIPTAPI_API_KEY, and no key is configured/);
+  assert.match(html, /placeholder="Optional YouTube link"/);
+  assert.equal(html.includes("https://www.youtube.com/watch?v=…"), false);
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.action-panel \{ order: 2; \}/);
+  assert.match(css, /\.preview-section \{ order: 3; \}/);
+  assert.match(css, /\.paste-section \{ order: 5; \}/);
+  assert.match(app, /previewWrap\.scrollIntoView/);
 });
 
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
