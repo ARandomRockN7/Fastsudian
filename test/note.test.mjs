@@ -363,16 +363,20 @@ test("classroom walkthrough heading uses that step's timestamp", async () => {
   const summary = note.markdown.split("## Summary")[1].split("## ")[0];
   const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
   const claims = keyIdeas.split("\n").filter((item) => item.startsWith("- ") && !/No key ideas/.test(item));
-  assert.ok(claims.length >= 3);
+  assert.ok(claims.length >= 1);
   assert.equal(/Today we will look/i.test(summary), false);
-  assert.match(summary, /Xylem|evaporat|stomata|dry/i);
-  assert.match(keyIdeas, /Xylem is the tissue that carries that water upward/);
+  assert.match(summary, /evaporat/i);
+  assert.match(summary, /Xylem|stomata|dry/i);
   assert.match(keyIdeas, /The pull starts when water evaporates from the leaf surface/);
-  assert.match(keyIdeas, /If the soil is dry, the plant closes its stomata and the pull slows down/);
-  assert.match(note.markdown, /## Definitions[\s\S]*\*\*Xylem\.\*\*/);
+  assert.match(keyIdeas, /0:14/);
+  assert.match(note.markdown, /## Definitions[\s\S]*\*\*Xylem:\*\* the tissue that carries that water upward/);
+  assert.equal(/\*\*Xylem\.\*\*/.test(note.markdown), false);
+  const summaryNorm = summary.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
   for (const line of claims) {
     const claim = line.replace(/^- /, "").replace(/\s+\d+:\d+$/, "");
     assert.match(claim, /^[A-Z0-9]/);
+    const claimNorm = claim.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    assert.equal(summaryNorm.includes(claimNorm), false, `summary repeated as key idea: ${claim}`);
   }
   assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
   assert.equal(note.markdown.includes("### Xylem is the tissue that carries that water upward — 0:02"), false);
