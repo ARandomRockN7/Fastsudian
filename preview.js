@@ -38,6 +38,25 @@ function parseFrontmatter(markdown) {
   return { props, body: text.slice(end + 5) };
 }
 
+function sectionBody(markdown, heading) {
+  const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = String(markdown || "")
+    .replace(/\r\n/g, "\n")
+    .match(new RegExp(`^## ${escaped}[ \\t]*\\n([\\s\\S]*?)(?=^## |\\Z)`, "m"));
+  return match ? match[1].trim() : "";
+}
+
+export function renderCompareHtml(markdown) {
+  const summary = sectionBody(markdown, "Summary");
+  const keyIdeas = sectionBody(markdown, "Key ideas");
+  return [
+    "<h2>Summary</h2>",
+    summary ? `<p>${inline(summary.replace(/\n+/g, " "))}</p>` : "<p>No summary was kept.</p>",
+    "<h2>Key ideas</h2>",
+    renderNoteHtml(`## Key ideas\n\n${keyIdeas || "- No key ideas were kept."}`).replace(/^<h2>Key ideas<\/h2>\n?/, ""),
+  ].join("\n");
+}
+
 export function renderNoteHtml(markdown) {
   const { props, body } = parseFrontmatter(markdown);
   const lines = body.split("\n");

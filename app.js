@@ -1,4 +1,4 @@
-import { renderNoteHtml } from "./preview.js";
+import { renderCompareHtml, renderNoteHtml } from "./preview.js";
 import { proposeBrainUpdate } from "./lib/propose.mjs";
 import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
@@ -505,8 +505,8 @@ abBtn.addEventListener("click", async () => {
     pendingWinner = null;
     abALabel.textContent = `Draft A · ${variants.a.label}`;
     abBLabel.textContent = `Draft B · ${variants.b.label}`;
-    abA.innerHTML = renderNoteHtml(draftA.markdown);
-    abB.innerHTML = renderNoteHtml(draftB.markdown);
+    abA.innerHTML = renderCompareHtml(draftA.markdown);
+    abB.innerHTML = renderCompareHtml(draftB.markdown);
     abWrap.hidden = false;
     abConfirm.hidden = true;
     lastTranscript = transcriptInput.value;

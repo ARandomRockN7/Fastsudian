@@ -11,7 +11,8 @@ import { applyProposal, proposeBrainUpdate } from "../lib/propose.mjs";
 import { evaluateNote } from "../lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
 import { defaultEvalSet } from "../lib/evalset.mjs";
-import { fallbackQuestions } from "../lib/template.mjs";
+import { fallbackQuestions, noteHasDefinition } from "../lib/template.mjs";
+import { renderCompareHtml } from "../preview.js";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -219,9 +220,10 @@ test("transcript fallback writes a short opening summary and timestamped study s
     ].join("\n"),
   });
   const summary = note.markdown.split("## Summary")[1].split("## ")[0];
-  assert.match(summary, /three themes running through the conference/);
   assert.equal(summary.includes("Good morning"), false);
+  assert.equal(summary.includes("I've been blown away"), false);
   assert.equal(summary.includes("In this video"), false);
+  assert.match(summary, /hierarchy of subjects|original ideas that have value|future we cannot see/);
   assert.match(note.markdown, /## Key ideas[\s\S]*iG9CE55wbtY&t=/);
   assert.match(note.markdown, /## Walkthrough[\s\S]*### /);
   assert.match(note.markdown, /## Definitions[\s\S]*Creativity/);
@@ -233,18 +235,112 @@ test("transcript fallback writes a short opening summary and timestamped study s
   const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
   assert.equal(/What did the speaker say at/.test(questions), false);
   assert.match(questions, /main argument/);
+  assert.match(questions, /define Creativity/);
+  const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
+  for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
+    const claim = line.replace(/^- /, "").replace(/\s+\[.*$/, "").replace(/\s+\d+:\d+$/, "");
+    assert.ok(claim.split(/\s+/).length <= 20);
+  }
 });
 
 test("fallback questions can be answered later from the note", () => {
   const questions = fallbackQuestions({
     summary: "Plants move water from roots to leaves.",
     keyIdeas: [{ claim: "Xylem carries water upward." }],
-    definitions: [{ term: "Xylem" }],
+    definitions: [{ term: "Xylem", definition: "the tissue that carries water upward" }],
     walkthrough: [{ heading: "Water evaporates from the leaf" }],
   });
   assert.equal(questions.some((question) => /What did the speaker say at/.test(question)), false);
   assert.match(questions.join(" "), /define Xylem/);
   assert.match(questions.join(" "), /walkthrough step/);
+});
+
+test("fallback does not ask for a definition the note does not contain", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem is the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+    ].join("\n"),
+  });
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.equal(/How does the note define/.test(questions), false);
+  assert.match(note.markdown, /No definition was stated in the transcript/);
+  assert.equal(noteHasDefinition([], "creativity"), false);
+});
+
+test("TED fallback skips opening banter and keeps extractive key ideas", async () => {
+  const { readFile } = await import("node:fs/promises");
+  let transcript = "";
+  try {
+    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
+  } catch {
+    transcript = [
+      "0:02",
+      "Good morning. How are you?",
+      "0:08",
+      "I've been blown away by the whole thing.",
+      "0:18",
+      "There have been three themes running through the conference.",
+      "8:19",
+      "Every education system on earth has the same hierarchy of subjects.",
+      "12:48",
+      "My definition -- creativity is the process of having original ideas that have value.",
+      "18:05",
+      "We have to educate our children for a future we cannot see.",
+    ].join("\n");
+  }
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    transcript,
+  });
+  const summary = note.markdown.split("## Summary")[1].split("## ")[0];
+  const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
+  const questions = note.markdown.split("## Questions to revisit")[1].split("## ")[0];
+  assert.equal(summary.includes("I've been blown away"), false);
+  assert.equal(summary.includes("Good morning"), false);
+  assert.equal(keyIdeas.includes("I've been blown away"), false);
+  assert.equal(/blown away/.test(questions), false);
+  if (/How does the note define creativity/i.test(questions)) {
+    assert.match(note.markdown, /## Definitions[\s\S]*creativity/i);
+  }
+  const haystack = transcript.toLowerCase();
+  for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
+    const claim = line.replace(/^- /, "").replace(/\s+\[.*$/, "").replace(/\s+\d+:\d+$/, "");
+    for (const word of claim.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean)) {
+      assert.equal(haystack.includes(word), true, `key idea word missing from transcript: ${word}`);
+    }
+  }
+});
+
+test("compare preview shows summary and key ideas without the missing-key warning", () => {
+  const html = renderCompareHtml(`# Title
+
+> [!warning] OpenAI key missing
+> OPENAI_API_KEY is not set on the server.
+
+## Summary
+
+Schools rank subjects.
+
+## Key ideas
+
+- Every education system has the same hierarchy.
+
+## Transcript
+
+- [0:02] Hello.
+`);
+  assert.match(html, /Summary/);
+  assert.match(html, /Key ideas/);
+  assert.equal(html.includes("OpenAI key missing"), false);
+  assert.equal(html.includes("Transcript"), false);
 });
 
 test("A/B drafts differ by summary length", async () => {
