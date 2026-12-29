@@ -4,7 +4,7 @@ import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
 import { applyProposal } from "./lib/propose.mjs";
-import { editLogMarkdown, editLogRows, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
+import { editLogMarkdown, editLogRows, formatLogTime, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -462,6 +462,8 @@ function clearBrainConfirm() {
 
 function brainFileKind(name) {
   const file = String(name || "").toLowerCase();
+  if (file.includes("edit-log") || file.includes("edit_log")) return "editLog";
+  if (file.includes("preference-log") || file.includes("preference_log")) return "preferenceLog";
   if (file.includes("style-guide") || file.includes("style_guide")) return "styleGuide";
   if (file.includes("gold")) return "goldExamples";
   if (file.includes("note-template") || file.includes("template")) return "noteTemplate";
@@ -496,18 +498,25 @@ brainConfirmBtn.addEventListener("click", async () => {
     noteTemplateInput.value = restored.noteTemplate;
     goldExamplesInput.value = restored.goldExamples;
     localStorage.setItem(BRAIN_KEY, JSON.stringify(currentBrain()));
-    setStatus(formStatus, "Restored the brain from the selected files.", "ok");
+    if (restored.editLog) localStorage.setItem(EDIT_KEY, JSON.stringify(parseEditLog(restored.editLog).slice(-20)));
+    if (restored.preferenceLog) localStorage.setItem(PREF_KEY, JSON.stringify(parsePreferenceLog(restored.preferenceLog).slice(-20)));
+    renderLogs();
+    const kept = [
+      restored.editLog ? "" : "edit log",
+      restored.preferenceLog ? "" : "preference log",
+    ].filter(Boolean);
+    setStatus(
+      formStatus,
+      kept.length
+        ? `Restored the brain from the selected files. Left the current ${kept.join(" and ")} unchanged.`
+        : "Restored the brain and the included logs from the selected files.",
+      "ok",
+    );
   }
 });
 
 function noteTitle() {
   return lastNote?.title || titleInput.value.trim() || "Untitled note";
-}
-
-function formatLogTime(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value || "";
-  return date.toLocaleString();
 }
 
 function rememberEdit(beforeMarkdown, afterMarkdown) {
@@ -601,9 +610,27 @@ restoreBrainFiles.addEventListener("change", async () => {
     setStatus(formStatus, "Choose the three brain files: style guide, note template, and gold examples.", "error");
     return;
   }
+  if (restored.editLog && parseEditLog(restored.editLog) == null) {
+    clearBrainConfirm();
+    setStatus(formStatus, "That edit log file could not be read. The current logs were left unchanged.", "error");
+    return;
+  }
+  if (restored.preferenceLog && parsePreferenceLog(restored.preferenceLog) == null) {
+    clearBrainConfirm();
+    setStatus(formStatus, "That preference log file could not be read. The current logs were left unchanged.", "error");
+    return;
+  }
   pendingBrainAction = "restore";
   pendingRestore = restored;
-  askBrainConfirm("Replace the brain in this browser with the selected files?");
+  const included = [
+    restored.editLog ? "edit log" : "",
+    restored.preferenceLog ? "preference log" : "",
+  ].filter(Boolean);
+  askBrainConfirm(
+    included.length
+      ? `Replace the brain and the included ${included.join(" and ")} in this browser with the selected files?`
+      : "Replace the brain in this browser with the selected files? The current logs will stay unchanged.",
+  );
 });
 
 viewRenderedBtn.addEventListener("click", () => {

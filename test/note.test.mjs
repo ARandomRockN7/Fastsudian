@@ -13,7 +13,7 @@ import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
 import { defaultEvalSet } from "../lib/evalset.mjs";
 import { fallbackQuestions, noteHasDefinition } from "../lib/template.mjs";
 import { renderCompareHtml } from "../preview.js";
-import { editLogMarkdown, preferenceLogMarkdown, summaryExcerpt } from "../lib/logs.mjs";
+import { editLogMarkdown, formatLogTime, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "../lib/logs.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -571,6 +571,9 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(html, />Reset to starter brain</);
   assert.match(html, /id="restore-brain-files"/);
   assert.match(app, /Replace the brain in this browser with the selected files\?/);
+  assert.match(app, /The current logs will stay unchanged/);
+  assert.match(app, /parseEditLog/);
+  assert.match(app, /parsePreferenceLog/);
   assert.match(app, /Reset to the starter brain\? This replaces the brain in this browser\./);
   assert.match(html, /placeholder="Optional YouTube link"/);
   assert.match(html, /placeholder="Optional title"/);
@@ -615,6 +618,21 @@ test("brain logs keep a short before and after and the winning draft", () => {
     { title: "Classroom talk", savedAt: "2026-12-29T02:01:00.000Z", winner: "A" },
   ]);
   assert.match(prefs, /Winner: Draft A/);
+  const restoredEdits = parseEditLog(edits);
+  assert.equal(restoredEdits[0].title, "Classroom talk");
+  assert.equal(restoredEdits[0].after, "Xylem carries water.");
+  const restoredPrefs = parsePreferenceLog(prefs);
+  assert.equal(restoredPrefs[0].winner, "A");
+  assert.deepEqual(parseEditLog("# Edit log\n\nNo note edits yet.\n"), []);
+  assert.deepEqual(parsePreferenceLog("# Preference log\n\nNo A/B picks yet.\n"), []);
+  assert.equal(parseEditLog("not a log"), null);
+  assert.equal(parsePreferenceLog("not a log"), null);
+  const pacific = formatLogTime("2026-12-29T02:15:00.000Z", "America/Los_Angeles");
+  assert.match(pacific, /Dec 28, 2026/);
+  assert.match(pacific, /6:15/);
+  assert.match(pacific, /PM/);
+  assert.match(pacific, /P[DS]T|PT/);
+  assert.equal(pacific.includes("2:15"), false);
 });
 
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
