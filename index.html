@@ -92,6 +92,7 @@
         <section id="chatgpt-wrap" class="panel paste-section">
           <h2>Paste result</h2>
           <p class="hint">Paste JSON or Markdown. Fastsudian renders it through the current template. A transcript-only note stays available if you skip this step.</p>
+          <p id="chatgpt-key-help" class="hint" hidden>OPENAI_API_KEY is not set on the server. Copy the compiled prompt into ChatGPT, then paste the result back to render a study note.</p>
           <label>
             ChatGPT result
             <textarea id="chatgpt-result" rows="8" placeholder="Paste the ChatGPT JSON or Markdown here."></textarea>
@@ -185,10 +186,16 @@
       <section id="proposal-wrap" hidden>
         <h2>Proposed style update</h2>
         <p id="proposal-message" class="hint"></p>
-        <label>
-          Proposed change
-          <textarea id="proposal-edit" rows="6"></textarea>
-        </label>
+        <div class="proposal-compare">
+          <div>
+            <h3>Current rule</h3>
+            <pre id="proposal-current"></pre>
+          </div>
+          <label>
+            Proposed rule
+            <textarea id="proposal-edit" rows="6"></textarea>
+          </label>
+        </div>
         <div class="actions">
           <button type="button" id="accept-proposal-btn">Accept</button>
           <button type="button" id="reject-proposal-btn">Reject</button>

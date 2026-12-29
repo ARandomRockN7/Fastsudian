@@ -80,7 +80,9 @@ test("rebuild keeps My notes", () => {
   });
   assert.equal(extractMyNotes(second.markdown), "Keep this sentence after rebuild.");
   assert.match(second.markdown, /iG9CE55wbtY&t=/);
-  assert.match(second.markdown, /OPENAI_API_KEY/);
+  assert.match(second.markdown, /OpenAI key missing/);
+  assert.match(second.markdown, /Transcript-only note\./);
+  assert.equal(second.markdown.includes("OPENAI_API_KEY"), false);
 });
 
 test("manual note works without a YouTube link", async () => {
@@ -165,6 +167,17 @@ test("compiled prompt keeps the transcript last", () => {
   assert.match(prompt, /Good morning/);
   const parsed = parseChatgptResult('{"summary":"Hi","key_ideas":[],"definitions":[],"walkthrough":[],"questions":[]}');
   assert.equal(parsed.kind, "json");
+});
+
+test("missing-key note and status stay short", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: "0:08\nXylem is the tissue that carries that water upward.\n",
+  });
+  assert.equal(note.message, "OpenAI key missing. Transcript-only note.");
+  assert.match(note.markdown, /> \[!warning\] OpenAI key missing\n> Transcript-only note\./);
+  assert.equal(note.markdown.includes("Copy the compiled prompt into ChatGPT"), false);
 });
 
 test("rejecting a proposal leaves the brain unchanged", () => {
@@ -568,8 +581,12 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(css, /\.preview-section \{ order: 3; \}/);
   assert.match(css, /\.paste-section \{ order: 5; \}/);
   assert.match(css, /\.properties-fold > summary \{ display: list-item; \}/);
-  assert.match(css, /\.callout\.warning \.warning-detail \{ display: none; \}/);
-  assert.match(preview, /warning-short/);
+  assert.match(html, /id="chatgpt-key-help"/);
+  assert.match(html, /Current rule/);
+  assert.match(html, /Proposed rule/);
+  assert.match(html, /id="proposal-current"/);
+  assert.match(css, /\.proposal-compare/);
+  assert.equal(preview.includes("warning-short"), false);
   assert.match(preview, /properties-fold/);
   assert.match(app, /fold\.open = !narrowPreview\(\)/);
   assert.match(app, /revealNarrowSummary/);

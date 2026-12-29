@@ -47,7 +47,9 @@ const checklistWrap = document.querySelector("#checklist-wrap");
 const checklistResults = document.querySelector("#checklist-results");
 const proposalWrap = document.querySelector("#proposal-wrap");
 const proposalMessage = document.querySelector("#proposal-message");
+const proposalCurrent = document.querySelector("#proposal-current");
 const proposalEdit = document.querySelector("#proposal-edit");
+const chatgptKeyHelp = document.querySelector("#chatgpt-key-help");
 const acceptProposalBtn = document.querySelector("#accept-proposal-btn");
 const rejectProposalBtn = document.querySelector("#reject-proposal-btn");
 const abBtn = document.querySelector("#ab-btn");
@@ -261,6 +263,16 @@ async function loadBrain() {
   goldExamplesInput.value = stored?.goldExamples || data.goldExamples || "";
 }
 
+async function syncChatgptHelp() {
+  try {
+    const response = await fetch("/api/health");
+    const data = await response.json();
+    chatgptKeyHelp.hidden = Boolean(data.openai);
+  } catch {
+    chatgptKeyHelp.hidden = false;
+  }
+}
+
 async function syncMode() {
   const automated = currentMode() === "automated";
   manualFields.hidden = automated;
@@ -336,6 +348,7 @@ async function writeNote(extra = {}) {
 window.addEventListener("resize", syncPropertiesFold);
 modeInputs.forEach((input) => input.addEventListener("change", syncMode));
 syncMode();
+syncChatgptHelp();
 loadBrain().catch((err) => setStatus(formStatus, err.message, "error"));
 renderEvalList();
 
@@ -520,10 +533,28 @@ function currentEditedMarkdown() {
   return previewMode === "source" ? sourcePreview.value : lastNote?.markdown;
 }
 
+function currentRuleText(proposal) {
+  const brain = currentBrain();
+  if (proposal.kind === "rule") {
+    const line = brain.styleGuide
+      .split("\n")
+      .map((item) => item.trim())
+      .find((item) => /summary is /i.test(item));
+    return line || "No summary rule is set.";
+  }
+  if (proposal.kind === "template") {
+    if (proposal.from) return `## ${proposal.from}`;
+    return brain.noteTemplate;
+  }
+  if (proposal.kind === "example") return "This edited note is not a gold example yet.";
+  return "";
+}
+
 function showProposal(proposal) {
   pendingProposal = proposal;
   proposalWrap.hidden = proposal.kind === "none";
   proposalMessage.textContent = proposal.message;
+  proposalCurrent.textContent = proposal.kind === "none" ? "" : currentRuleText(proposal);
   if (proposal.kind === "rule") proposalEdit.value = proposal.rule;
   else if (proposal.kind === "template") {
     proposalEdit.value = proposal.to
@@ -531,6 +562,7 @@ function showProposal(proposal) {
       : proposal.proposedTemplate || currentBrain().noteTemplate;
   } else if (proposal.kind === "example") proposalEdit.value = proposal.note;
   else proposalEdit.value = "";
+  if (proposal.kind !== "none") proposalWrap.scrollIntoView({ block: "nearest" });
 }
 
 saveEditsBtn.addEventListener("click", () => {

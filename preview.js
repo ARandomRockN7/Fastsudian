@@ -120,10 +120,10 @@ export function renderNoteHtml(markdown) {
     } else if (line.startsWith("> [!warning]")) {
       closeList();
       closeQuote();
-      html.push(`<aside class="callout warning"><strong>${inline(line.replace("> [!warning]", "").trim() || "Warning")}</strong><p class="warning-short">Transcript-only note.</p>`);
+      html.push(`<aside class="callout warning"><strong>${inline(line.replace("> [!warning]", "").trim() || "Warning")}</strong>`);
       i += 1;
       while (i < lines.length && lines[i].startsWith(">")) {
-        html.push(`<p class="warning-detail">${inline(lines[i].replace(/^>\s?/, ""))}</p>`);
+        html.push(`<p>${inline(lines[i].replace(/^>\s?/, ""))}</p>`);
         i += 1;
       }
       html.push("</aside>");
