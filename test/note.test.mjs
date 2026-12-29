@@ -311,12 +311,51 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
     assert.match(note.markdown, /## Definitions[\s\S]*creativity/i);
   }
   const haystack = transcript.toLowerCase();
+  const summaryNorm = summary.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
+  assert.equal(/something strikes you/i.test(keyIdeas), false);
   for (const line of keyIdeas.split("\n").filter((item) => item.startsWith("- "))) {
     const claim = line.replace(/^- /, "").replace(/\s+\[.*$/, "").replace(/\s+\d+:\d+$/, "");
-    for (const word of claim.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean)) {
+    assert.match(claim, /^[A-Z0-9]/);
+    const claimNorm = claim.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    assert.equal(summaryNorm.includes(claimNorm), false, `summary repeated as key idea: ${claim}`);
+    for (const word of claimNorm.split(/\s+/).filter(Boolean)) {
       assert.equal(haystack.includes(word), true, `key idea word missing from transcript: ${word}`);
     }
   }
+  const walkthrough = note.markdown.split("## Walkthrough")[1].split("## ")[0];
+  for (const match of walkthrough.matchAll(/^### (.+?) — (?:\[(\d+:\d+)\]\([^)]+\)|(\d+:\d+))/gm)) {
+    const heading = match[1].toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    const stamp = match[2] || match[3];
+    const stampIndex = transcript.search(new RegExp(`(?:^|\\n)${stamp.replace(":", "\\:")}\\n`));
+    assert.ok(stampIndex >= 0, `missing walkthrough timestamp ${stamp}`);
+    const window = transcript.slice(stampIndex, stampIndex + 280).toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+    const probe = heading.split(" ").filter(Boolean).slice(0, 5).join(" ");
+    assert.equal(window.includes(probe), true, `walkthrough heading "${match[1]}" is not at ${stamp}`);
+  }
+});
+
+test("classroom walkthrough heading uses that step's timestamp", async () => {
+  const transcript = [
+    "0:02",
+    "Today we will look at how plants move water from the roots to the leaves.",
+    "0:08",
+    "Xylem is the tissue that carries that water upward.",
+    "0:14",
+    "The pull starts when water evaporates from the leaf surface.",
+    "0:20",
+    "If the soil is dry, the plant closes its stomata and the pull slows down.",
+  ].join("\n");
+  const note = await buildNote({ mode: "manual", title: "Classroom talk", transcript });
+  const summary = note.markdown.split("## Summary")[1].split("## ")[0];
+  const keyIdeas = note.markdown.split("## Key ideas")[1].split("## ")[0];
+  const claims = keyIdeas.split("\n").filter((item) => item.startsWith("- ") && !/No key ideas/.test(item));
+  assert.ok(claims.length >= 1);
+  for (const line of claims) {
+    const claim = line.replace(/^- /, "").replace(/\s+\d+:\d+$/, "");
+    assert.match(claim, /^[A-Z0-9]/);
+    assert.equal(summary.toLowerCase().includes(claim.toLowerCase()), false);
+  }
+  assert.match(note.markdown, /### Xylem is the tissue that carries that water upward — 0:08/);
 });
 
 test("compare preview shows summary and key ideas without the missing-key warning", () => {
