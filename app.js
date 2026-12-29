@@ -48,6 +48,8 @@ const checklistBtn = document.querySelector("#checklist-btn");
 const checklistWrap = document.querySelector("#checklist-wrap");
 const checklistResults = document.querySelector("#checklist-results");
 const proposalWrap = document.querySelector("#proposal-wrap");
+const proposalCurrentLabel = document.querySelector("#proposal-current-label");
+const proposalProposedLabel = document.querySelector("#proposal-proposed-label");
 const proposalMessage = document.querySelector("#proposal-message");
 const proposalCurrent = document.querySelector("#proposal-current");
 const proposalEdit = document.querySelector("#proposal-edit");
@@ -182,6 +184,7 @@ async function runHeldOutEval() {
       markdown: data.markdown,
       template: noteTemplateInput.value,
       transcript: item.transcript,
+      styleGuide: styleGuideInput.value,
     });
     blocks.push(
       `<section class="eval-result"><h3>${item.title}: ${result.ok ? "Pass" : "Fail"}</h3><ul class="checklist">${result.checks
@@ -686,10 +689,18 @@ function currentRuleText(proposal) {
   return "";
 }
 
+function setProposalLabels(kind) {
+  const gold = kind === "example";
+  if (proposalCurrentLabel) proposalCurrentLabel.textContent = gold ? "Current gold example" : "Current rule";
+  if (proposalProposedLabel) proposalProposedLabel.textContent = gold ? "Proposed gold example" : "Proposed rule";
+  proposalEdit.setAttribute("aria-label", gold ? "Proposed gold example" : "Proposed rule");
+}
+
 function showProposal(proposal) {
   pendingProposal = proposal;
   proposalWrap.hidden = proposal.kind === "none";
   proposalMessage.textContent = proposal.message;
+  setProposalLabels(proposal.kind);
   proposalCurrent.textContent = proposal.kind === "none" ? "" : currentRuleText(proposal);
   if (proposal.kind === "rule") proposalEdit.value = proposal.rule;
   else if (proposal.kind === "template") {
@@ -778,6 +789,7 @@ checklistBtn.addEventListener("click", () => {
     markdown,
     template: noteTemplateInput.value,
     transcript: lastTranscript || transcriptInput.value,
+    styleGuide: styleGuideInput.value,
   });
   renderChecklist(checklistResults, result);
   checklistWrap.hidden = false;

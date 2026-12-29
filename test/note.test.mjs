@@ -629,8 +629,10 @@ test("held-out eval set stays off the gold examples and passes the checklist", a
       markdown: note.markdown,
       template: defaultBrain().noteTemplate,
       transcript: item.transcript,
+      styleGuide: defaultBrain().styleGuide,
     });
     assert.equal(result.ok, true);
+    assert.equal(result.checks.find((check) => check.id === "summary-length").ok, true);
   }
 });
 
@@ -657,12 +659,14 @@ test("checklist eval passes a fallback note and fails a broken one", async () =>
     markdown: note.markdown,
     template: defaultBrain().noteTemplate,
     transcript,
+    styleGuide: "The summary is 1 sentence.",
   });
   assert.equal(passed.ok, true);
   const broken = evaluateNote({
     markdown: note.markdown.replace("## My notes", "## Notes").replace(/\[0:02\][^\n]*/g, "no timestamp"),
     template: defaultBrain().noteTemplate,
     transcript,
+    styleGuide: "The summary is 1 sentence.",
   });
   assert.equal(broken.ok, false);
   assert.equal(broken.checks.find((check) => check.id === "my-notes").ok, false);
@@ -676,6 +680,62 @@ test("checklist fails a quote that is not in the transcript", () => {
     transcript: "0:02\nHello.\n",
   });
   assert.equal(result.checks.find((check) => check.id === "quotes").ok, false);
+});
+
+test("checklist reports whether the summary length matches the current style rule", async () => {
+  const transcript = [
+    "0:02",
+    "Today we will look at how plants move water from the roots to the leaves.",
+    "0:08",
+    "Xylem is the tissue that carries that water upward.",
+    "0:14",
+    "The pull starts when water evaporates from the leaf surface.",
+    "0:20",
+    "If the soil is dry, the plant closes its stomata and the pull slows down.",
+  ].join("\n");
+  const brain = defaultBrain();
+  const note = await buildNote({ mode: "manual", title: "Classroom talk", transcript, brain });
+  const starter = evaluateNote({
+    markdown: note.markdown,
+    template: brain.noteTemplate,
+    transcript,
+    styleGuide: brain.styleGuide,
+  });
+  const starterCheck = starter.checks.find((check) => check.id === "summary-length");
+  assert.equal(starterCheck.ok, true);
+  assert.match(starterCheck.detail, /2 to 4 sentences/);
+
+  const shortened = note.markdown.replace(
+    /## Summary\n\n[\s\S]*?\n\n## /,
+    "## Summary\n\nXylem is the tissue that carries that water upward.\n\n## ",
+  );
+  const failed = evaluateNote({
+    markdown: shortened,
+    template: brain.noteTemplate,
+    transcript,
+    styleGuide: brain.styleGuide,
+  });
+  const failedCheck = failed.checks.find((check) => check.id === "summary-length");
+  assert.equal(failedCheck.ok, false);
+  assert.match(failedCheck.detail, /summary length does not match the rule/i);
+
+  const proposal = proposeBrainUpdate({
+    original: note.markdown,
+    edited: shortened,
+    brain,
+  });
+  assert.equal(proposal.kind, "rule");
+  const accepted = applyProposal(brain, proposal, proposal.rule);
+  const regenerated = await buildNote({ mode: "manual", title: "Classroom talk", transcript, brain: accepted });
+  const afterAccept = evaluateNote({
+    markdown: regenerated.markdown,
+    template: accepted.noteTemplate,
+    transcript,
+    styleGuide: accepted.styleGuide,
+  });
+  const afterCheck = afterAccept.checks.find((check) => check.id === "summary-length");
+  assert.equal(afterCheck.ok, true);
+  assert.match(afterCheck.detail, /1 sentence/);
 });
 
 test("page keeps transcript, brain, and preview distinct and orders the main actions", async () => {
@@ -721,9 +781,12 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(css, /\.paste-section \{ order: 5; \}/);
   assert.match(css, /\.properties-fold > summary \{ display: list-item; \}/);
   assert.match(html, /id="chatgpt-key-help"/);
-  assert.match(html, /Current rule/);
-  assert.match(html, /<h3>Proposed rule<\/h3>/);
+  assert.match(html, /id="proposal-current-label">Current rule</);
+  assert.match(html, /id="proposal-proposed-label">Proposed rule</);
   assert.match(html, /id="proposal-current"/);
+  assert.match(app, /Current gold example/);
+  assert.match(app, /Proposed gold example/);
+  assert.match(app, /editReasonInput.value = ""/);
   assert.match(css, /\.proposal-compare/);
   assert.match(html, /id="edit-reason"/);
   assert.match(html, /Reason for this edit, optional/);
@@ -740,6 +803,7 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(app, /revealNarrowSummary/);
   assert.match(app, /localDateStamp/);
   assert.match(app, /goldExampleCompare/);
+  assert.match(app, /styleGuide: styleGuideInput.value/);
 });
 
 test("brain logs keep a short before and after and the winning draft", () => {
