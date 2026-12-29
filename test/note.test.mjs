@@ -273,6 +273,14 @@ test("A/B drafts differ by summary length", async () => {
   });
   assert.equal(pref.loser, "B");
   assert.match(pref.loserMarkdown, /## Summary/);
+  const gold = applyProposal(defaultBrain(), {
+    kind: "example",
+    label: "A/B winner kept as gold.",
+    note: "## Summary\n\nHi.\n\n## Transcript\n\n- [0:02] long line\n\n## My notes\n\nMine.\n",
+  });
+  assert.match(gold.goldExamples, /A\/B winner kept as gold/);
+  assert.match(gold.goldExamples, /omitted from this gold example/);
+  assert.equal(gold.goldExamples.includes("long line"), false);
 });
 
 test("held-out eval set stays off the gold examples and passes the checklist", async () => {

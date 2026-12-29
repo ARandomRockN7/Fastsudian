@@ -546,7 +546,11 @@ pickBBtn.addEventListener("click", () => pickDraft("B"));
 
 confirmGoldBtn.addEventListener("click", () => {
   if (!pendingWinner) return;
-  const next = applyProposal(currentBrain(), { kind: "example", note: pendingWinner.markdown }, pendingWinner.markdown);
+  const next = applyProposal(
+    currentBrain(),
+    { kind: "example", label: "A/B winner kept as gold.", note: pendingWinner.markdown },
+    pendingWinner.markdown,
+  );
   styleGuideInput.value = next.styleGuide;
   noteTemplateInput.value = next.noteTemplate;
   goldExamplesInput.value = next.goldExamples;

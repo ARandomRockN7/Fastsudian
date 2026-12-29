@@ -204,15 +204,24 @@ button[disabled] {
 
 .ab-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
 }
 
 .ab-grid article {
+  min-width: 0;
   padding: 0.8rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.ab-grid .note-preview,
+.ab-grid .properties dd {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .eval-list {
