@@ -206,8 +206,9 @@ function showPreview(markdown) {
 
 function revealNarrowSummary() {
   if (!narrowPreview()) return;
+  const properties = renderedPreview.querySelector(".properties-fold > summary");
   const title = renderedPreview.querySelector("h1");
-  (title || previewWrap).scrollIntoView({ block: "start" });
+  (properties || title || previewWrap).scrollIntoView({ block: "start" });
 }
 
 function missingTranscriptMessage() {
