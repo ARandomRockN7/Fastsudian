@@ -186,5 +186,21 @@ button[disabled] {
 
 .wikilink { color: #2f4a3c; }
 
+.checklist {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.checklist li[data-ok="true"] { background: #e7f3ea; }
+.checklist li[data-ok="false"] { background: #f8e4e1; }
+
 .status[data-kind="error"] { color: #8f1d1d; }
 .status[data-kind="ok"] { color: #215c38; }

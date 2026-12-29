@@ -119,11 +119,16 @@
             <button type="button" id="view-source-btn">Source</button>
             <button type="button" id="save-edits-btn">Save my edits</button>
             <button type="button" id="propose-btn">Propose a style update</button>
+            <button type="button" id="checklist-btn">Run checklist</button>
             <button type="button" id="download-btn" disabled>Download .md</button>
           </div>
         </div>
         <article id="rendered-preview" class="note-preview"></article>
         <textarea id="source-preview" rows="22" hidden></textarea>
+        <section id="checklist-wrap" hidden>
+          <h3>Note checklist</h3>
+          <ul id="checklist-results" class="checklist"></ul>
+        </section>
       </section>
 
       <section id="proposal-wrap" hidden>

@@ -8,6 +8,7 @@ import { buildNote } from "../lib/pipeline.mjs";
 import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
 import { applyProposal, proposeBrainUpdate } from "../lib/propose.mjs";
+import { evaluateNote } from "../lib/eval.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -238,6 +239,38 @@ test("renamed heading proposes a template change", () => {
   const next = applyProposal(defaultBrain(), proposal);
   assert.match(next.noteTemplate, /## Overview/);
   assert.equal(next.noteTemplate.includes("## Summary"), false);
+});
+
+test("checklist eval passes a fallback note and fails a broken one", async () => {
+  const transcript = "0:02\nGood morning. How are you?\n0:18\nThere have been three themes running through the conference.\n";
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript,
+  });
+  const passed = evaluateNote({
+    markdown: note.markdown,
+    template: defaultBrain().noteTemplate,
+    transcript,
+  });
+  assert.equal(passed.ok, true);
+  const broken = evaluateNote({
+    markdown: note.markdown.replace("## My notes", "## Notes").replace(/\[0:02\][^\n]*/g, "no timestamp"),
+    template: defaultBrain().noteTemplate,
+    transcript,
+  });
+  assert.equal(broken.ok, false);
+  assert.equal(broken.checks.find((check) => check.id === "my-notes").ok, false);
+});
+
+test("checklist fails a quote that is not in the transcript", () => {
+  const result = evaluateNote({
+    markdown:
+      "<!-- fastsudian:generated:start -->\n## Summary\n\nText.\n\n> \"this quote is invented\"\n\n## Transcript\n\n- [0:02] Hello.\n<!-- fastsudian:generated:end -->\n\n## My notes\n\nMine.\n",
+    template: "## Summary\n\n{{summary}}\n\n## Transcript\n\n{{transcript}}\n\n## My notes\n\n{{my_notes}}\n",
+    transcript: "0:02\nHello.\n",
+  });
+  assert.equal(result.checks.find((check) => check.id === "quotes").ok, false);
 });
 
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {

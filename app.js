@@ -1,5 +1,6 @@
 import { renderNoteHtml } from "./preview.js";
 import { applyProposal, proposeBrainUpdate } from "./lib/propose.mjs";
+import { evaluateNote } from "./lib/eval.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -31,6 +32,9 @@ const viewRenderedBtn = document.querySelector("#view-rendered-btn");
 const viewSourceBtn = document.querySelector("#view-source-btn");
 const saveEditsBtn = document.querySelector("#save-edits-btn");
 const proposeBtn = document.querySelector("#propose-btn");
+const checklistBtn = document.querySelector("#checklist-btn");
+const checklistWrap = document.querySelector("#checklist-wrap");
+const checklistResults = document.querySelector("#checklist-results");
 const proposalWrap = document.querySelector("#proposal-wrap");
 const proposalMessage = document.querySelector("#proposal-message");
 const proposalEdit = document.querySelector("#proposal-edit");
@@ -50,6 +54,7 @@ let sampleChatgptResult = "";
 let previewMode = "rendered";
 let generatedMarkdown = "";
 let pendingProposal = null;
+let lastTranscript = "";
 
 function currentMode() {
   return modeInputs.find((input) => input.checked)?.value || "manual";
@@ -184,8 +189,10 @@ async function writeNote(extra = {}) {
     if (!response.ok) throw new Error(data.error || "Could not write the note.");
     lastNote = data;
     generatedMarkdown = data.markdown;
+    lastTranscript = transcriptInput.value;
     pendingProposal = null;
     proposalWrap.hidden = true;
+    checklistWrap.hidden = true;
     if (data.prompt) {
       compiledPrompt.value = data.prompt;
       promptWrap.hidden = false;
@@ -364,6 +371,31 @@ rejectProposalBtn.addEventListener("click", () => {
   proposalWrap.hidden = true;
   pendingProposal = null;
   setStatus(formStatus, "Rejected the style update. The brain was left unchanged.", "ok");
+});
+
+checklistBtn.addEventListener("click", () => {
+  const markdown = currentEditedMarkdown();
+  if (!markdown) {
+    setStatus(formStatus, "Write a note before running the checklist.", "error");
+    return;
+  }
+  const result = evaluateNote({
+    markdown,
+    template: noteTemplateInput.value,
+    transcript: lastTranscript || transcriptInput.value,
+  });
+  checklistResults.innerHTML = result.checks
+    .map(
+      (check) =>
+        `<li data-ok="${check.ok ? "true" : "false"}"><strong>${check.ok ? "Pass" : "Fail"}.</strong> ${check.label}. ${check.detail}</li>`,
+    )
+    .join("");
+  checklistWrap.hidden = false;
+  setStatus(
+    formStatus,
+    result.ok ? "Checklist passed." : "Checklist found a problem. See the results under the preview.",
+    result.ok ? "ok" : "error",
+  );
 });
 
 downloadBtn.addEventListener("click", () => {
