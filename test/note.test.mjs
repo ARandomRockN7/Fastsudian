@@ -770,6 +770,44 @@ test("brain logs keep a short before and after and the winning draft", () => {
   assert.equal(pacific.includes("2:15"), false);
 });
 
+test("TED definition uses the transcript line that states it", async () => {
+  let transcript = "";
+  try {
+    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
+  } catch {
+    transcript = [
+      "13:09",
+      "In fact, creativity --",
+      "13:11",
+      "which I define as the process of having original ideas that have value --",
+    ].join("\n");
+  }
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    transcript,
+  });
+  const definitions = note.markdown.split("## Definitions")[1].split("## ")[0];
+  assert.match(definitions, /\*\*creativity:\*\* the process of having original ideas that have value/);
+  assert.match(definitions, /13:11/);
+  assert.equal(/13:09/.test(definitions), false);
+  const classroom = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem is the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  assert.match(classroom.markdown, /\*\*Xylem:\*\* the tissue that carries that water upward 0:08/);
+});
+
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {
   const files = [
     "lib/youtube.mjs",
