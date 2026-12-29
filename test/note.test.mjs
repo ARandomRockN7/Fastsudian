@@ -189,8 +189,43 @@ test("accepting a shorter-summary rule updates the style guide", async () => {
     brain: next,
   });
   const summary = note.markdown.split("## Summary")[1].split("## ")[0];
-  assert.match(summary, /Good morning/);
   assert.equal(summary.includes("How are you?"), false);
+  assert.equal(summary.trim().split(/(?<=[.!?])\s+/).filter(Boolean).length, 1);
+});
+
+test("transcript fallback writes a short opening summary and timestamped study sections", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    transcript: [
+      "0:02",
+      "Good morning. How are you?",
+      "0:04",
+      "(Audience) Good.",
+      "0:18",
+      "There have been three themes running through the conference.",
+      "0:23",
+      "One is the extraordinary evidence of human creativity.",
+      "8:19",
+      "Every education system on earth has the same hierarchy of subjects.",
+      "12:48",
+      "Creativity means the process of having original ideas that have value.",
+      "18:05",
+      "We have to educate our children for a future we cannot see.",
+    ].join("\n"),
+  });
+  const summary = note.markdown.split("## Summary")[1].split("## ")[0];
+  assert.match(summary, /three themes running through the conference/);
+  assert.equal(summary.includes("Good morning"), false);
+  assert.equal(summary.includes("In this video"), false);
+  assert.match(note.markdown, /## Key ideas[\s\S]*iG9CE55wbtY&t=/);
+  assert.match(note.markdown, /## Walkthrough[\s\S]*### /);
+  assert.match(note.markdown, /## Definitions[\s\S]*Creativity/);
+  assert.match(note.markdown, /original ideas that have value/);
+  assert.ok(note.markdown.indexOf("## Summary") < note.markdown.indexOf("## Transcript"));
+  assert.ok(note.markdown.indexOf("## Key ideas") < note.markdown.indexOf("## Transcript"));
+  assert.match(note.markdown, /## Transcript[\s\S]*\[0:02\]/);
+  assert.match(note.markdown, /## My notes/);
 });
 
 test("renamed heading proposes a template change", () => {
