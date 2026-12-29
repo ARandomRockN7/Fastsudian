@@ -1025,6 +1025,28 @@ test("TED definition uses the transcript line that states it", async () => {
   assert.match(classroom.markdown, /\*\*Xylem:\*\* the tissue that carries that water upward 0:08/);
 });
 
+test("a colon definition keeps the speaker wording", async () => {
+  const note = await buildNote({
+    mode: "manual",
+    title: "Classroom talk",
+    transcript: [
+      "0:02",
+      "Today we will look at how plants move water from the roots to the leaves.",
+      "0:08",
+      "Xylem: the tissue that carries that water upward.",
+      "0:14",
+      "The pull starts when water evaporates from the leaf surface.",
+      "0:20",
+      "If the soil is dry, the plant closes its stomata and the pull slows down.",
+    ].join("\n"),
+  });
+  const definitions = note.markdown.split("## Definitions")[1].split("## ")[0];
+  assert.match(definitions, /\*\*Xylem:\*\* the tissue that carries that water upward/);
+  assert.match(definitions, /0:08/);
+  assert.equal(/No definition was stated/.test(definitions), false);
+  assert.equal(note.markdown.includes("**Xylem.**"), false);
+});
+
 test("a second matching shorter-summary complaint proposes the rule", () => {
   const brain = defaultBrain();
   const original = "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n";
