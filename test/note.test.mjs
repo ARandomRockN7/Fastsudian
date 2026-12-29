@@ -13,6 +13,7 @@ import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
 import { defaultEvalSet } from "../lib/evalset.mjs";
 import { fallbackQuestions, noteHasDefinition } from "../lib/template.mjs";
 import { renderCompareHtml } from "../preview.js";
+import { editLogMarkdown, preferenceLogMarkdown, summaryExcerpt } from "../lib/logs.mjs";
 import { readFile } from "node:fs/promises";
 
 test("reads a YouTube watch id", () => {
@@ -586,10 +587,34 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(html, /Proposed rule/);
   assert.match(html, /id="proposal-current"/);
   assert.match(css, /\.proposal-compare/);
+  assert.match(html, /<h2>Edit log<\/h2>/);
+  assert.match(html, /<h2>Preference log<\/h2>/);
+  assert.match(html, /id="edit-log"/);
+  assert.match(html, /id="preference-log"/);
+  assert.match(app, /fastsudian-edit-log\.md/);
+  assert.match(app, /fastsudian-preference-log\.md/);
+  assert.match(css, /#proposal-current,\n#proposal-edit/);
   assert.equal(preview.includes("warning-short"), false);
   assert.match(preview, /properties-fold/);
   assert.match(app, /fold\.open = !narrowPreview\(\)/);
   assert.match(app, /revealNarrowSummary/);
+});
+
+test("brain logs keep a short before and after and the winning draft", () => {
+  const before = summaryExcerpt("## Summary\n\nXylem carries water. Leaves lose water. Dry soil slows the pull.\n\n## Key ideas\n\n- A\n");
+  const after = summaryExcerpt("## Summary\n\nXylem carries water.\n\n## Key ideas\n\n- A\n");
+  assert.match(before, /Xylem carries water/);
+  assert.equal(after, "Xylem carries water.");
+  const edits = editLogMarkdown([
+    { title: "Classroom talk", savedAt: "2026-12-29T02:00:00.000Z", before, after },
+  ]);
+  assert.match(edits, /Classroom talk/);
+  assert.match(edits, /Before: /);
+  assert.match(edits, /After: Xylem carries water\./);
+  const prefs = preferenceLogMarkdown([
+    { title: "Classroom talk", savedAt: "2026-12-29T02:01:00.000Z", winner: "A" },
+  ]);
+  assert.match(prefs, /Winner: Draft A/);
 });
 
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {

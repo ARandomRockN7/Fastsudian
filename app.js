@@ -4,6 +4,7 @@ import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
 import { applyProposal } from "./lib/propose.mjs";
+import { editLogMarkdown, editLogRows, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -68,6 +69,8 @@ const evalList = document.querySelector("#eval-list");
 const addEvalBtn = document.querySelector("#add-eval-btn");
 const runEvalBtn = document.querySelector("#run-eval-btn");
 const evalResults = document.querySelector("#eval-results");
+const editLogList = document.querySelector("#edit-log");
+const preferenceLogList = document.querySelector("#preference-log");
 const manualFields = document.querySelector("#manual-fields");
 const modeHelp = document.querySelector("#mode-help");
 const modeInputs = [...document.querySelectorAll('input[name="mode"]')];
@@ -349,6 +352,7 @@ window.addEventListener("resize", syncPropertiesFold);
 modeInputs.forEach((input) => input.addEventListener("change", syncMode));
 syncMode();
 syncChatgptHelp();
+renderLogs();
 loadBrain().catch((err) => setStatus(formStatus, err.message, "error"));
 renderEvalList();
 
@@ -496,11 +500,93 @@ brainConfirmBtn.addEventListener("click", async () => {
   }
 });
 
+function noteTitle() {
+  return lastNote?.title || titleInput.value.trim() || "Untitled note";
+}
+
+function formatLogTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value || "";
+  return date.toLocaleString();
+}
+
+function rememberEdit(beforeMarkdown, afterMarkdown) {
+  const edits = readJson(EDIT_KEY, []);
+  const before = summaryExcerpt(beforeMarkdown);
+  const after = summaryExcerpt(afterMarkdown);
+  const title = noteTitle();
+  const last = edits[edits.length - 1];
+  if (last && last.title === title && last.before === before && last.after === after) return;
+  edits.push({
+    id: `${Date.now()}-${edits.length}`,
+    savedAt: new Date().toISOString(),
+    title,
+    before,
+    after,
+    markdown: afterMarkdown,
+  });
+  localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
+  renderLogs();
+}
+
+function renderLogList(list, rows, emptyText, describe, onDelete) {
+  list.replaceChildren();
+  if (!rows.length) {
+    const item = document.createElement("li");
+    item.textContent = emptyText;
+    list.append(item);
+    return;
+  }
+  rows.forEach((row, index) => {
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = row.title;
+    const detail = document.createElement("span");
+    detail.textContent = row.detail;
+    const meta = document.createElement("span");
+    meta.className = "log-meta";
+    meta.textContent = formatLogTime(row.savedAt);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Delete";
+    button.addEventListener("click", () => onDelete(index, row));
+    item.append(title, detail, meta, button);
+    list.append(item);
+  });
+}
+
+function renderLogs() {
+  const edits = editLogRows(readJson(EDIT_KEY, [])).map((entry) => ({
+    ...entry,
+    title: entry.title || "Untitled note",
+    detail: `Before: ${entry.before || summaryExcerpt(entry.markdown)} After: ${entry.after || summaryExcerpt(entry.markdown)}`,
+  }));
+  const prefs = readJson(PREF_KEY, []).map((entry) => ({
+    ...entry,
+    title: entry.title || "Untitled note",
+    detail: `Draft ${entry.winner || "?"} won`,
+  }));
+  renderLogList(editLogList, edits, "No note edits yet.", null, (_index, row) => {
+    const next = readJson(EDIT_KEY, []).filter((entry) => (entry.id || entry.savedAt) !== (row.id || row.savedAt));
+    localStorage.setItem(EDIT_KEY, JSON.stringify(next));
+    renderLogs();
+    setStatus(formStatus, "Deleted that edit log row.", "ok");
+  });
+  renderLogList(preferenceLogList, prefs, "No A/B picks yet.", null, (_index, row) => {
+    const next = readJson(PREF_KEY, []).filter((entry) => (entry.id || entry.savedAt) !== (row.id || row.savedAt));
+    localStorage.setItem(PREF_KEY, JSON.stringify(next));
+    renderLogs();
+    setStatus(formStatus, "Deleted that preference log row.", "ok");
+  });
+}
+
 downloadBrainBtn.addEventListener("click", () => {
   const brain = currentBrain();
   downloadText("fastsudian-style-guide.md", brain.styleGuide);
   downloadText("fastsudian-note-template.md", brain.noteTemplate);
   downloadText("fastsudian-gold-examples.md", brain.goldExamples);
+  downloadText("fastsudian-edit-log.md", editLogMarkdown(readJson(EDIT_KEY, [])));
+  downloadText("fastsudian-preference-log.md", preferenceLogMarkdown(readJson(PREF_KEY, [])));
 });
 
 restoreBrainFiles.addEventListener("change", async () => {
@@ -572,9 +658,7 @@ saveEditsBtn.addEventListener("click", () => {
     return;
   }
   showPreview(markdown);
-  const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
-  edits.push({ savedAt: new Date().toISOString(), markdown });
-  localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
+  rememberEdit(generatedMarkdown || markdown, markdown);
   setStatus(formStatus, "Saved your preview edits in this browser. Download writes the edited note.", "ok");
 });
 
@@ -585,6 +669,7 @@ proposeBtn.addEventListener("click", () => {
     return;
   }
   showPreview(edited);
+  if (generatedMarkdown && edited && generatedMarkdown !== edited) rememberEdit(generatedMarkdown, edited);
   const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
   const proposal = proposeBrainUpdate({
     original: generatedMarkdown,
@@ -680,15 +765,18 @@ function pickDraft(side) {
   const winner = side === "A" ? abDrafts.a : abDrafts.b;
   const loser = side === "A" ? abDrafts.b : abDrafts.a;
   const prefs = readJson(PREF_KEY, []);
-  prefs.push(
-    preferenceEntry({
+  prefs.push({
+    ...preferenceEntry({
       winner: side,
       loser: side === "A" ? "B" : "A",
       winnerMarkdown: winner.markdown,
       loserMarkdown: loser.markdown,
     }),
-  );
+    id: `${Date.now()}-${prefs.length}`,
+    title: winner.title || noteTitle(),
+  });
   localStorage.setItem(PREF_KEY, JSON.stringify(prefs.slice(-20)));
+  renderLogs();
   pendingWinner = winner;
   generatedMarkdown = winner.markdown;
   lastNote = winner;
