@@ -17,6 +17,8 @@ npm start
 
 Open `http://127.0.0.1:8787`. Create an account, then use Submit, Review, or Brain Brawl.
 
+The header chooses one design skill at a time. The default is Editorial. The choice stays in the browser. The copied registry lives in `design/awesome-design-skills/`. Rebuild the screen themes with `python3 scripts/build-design-skills.py`.
+
 A supplied transcript is used before any transcription service. If a video has no captions and `TRANSCRIPTION_PROVIDER` plus `TRANSCRIPTION_API_KEY` are unset, the job stops with that missing capability and keeps the upload. The only implemented provider name is `openai`.
 
 ## Checks

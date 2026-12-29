@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skill="editorial">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knowledge Funnel</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/skills.css">
+  <script>
+    try {
+      const saved = localStorage.getItem("knowledge-funnel-design-skill");
+      if (saved) document.documentElement.dataset.skill = saved;
+    } catch (err) {}
+  </script>
 </head>
 <body>
   <header class="top">
@@ -13,6 +20,9 @@
       <h1>Knowledge Funnel</h1>
     </div>
     <nav>
+      <label class="skill-picker">Design skill
+        <select id="skill-select" aria-label="Design skill"></select>
+      </label>
       <button type="button" data-view="submit" class="nav active">Submit</button>
       <button type="button" data-view="review" class="nav">Review</button>
       <button type="button" data-view="brawl" class="nav">Brain Brawl</button>

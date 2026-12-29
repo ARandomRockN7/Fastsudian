@@ -1,0 +1,404 @@
+[
+  {
+    "slug": "agentic",
+    "name": "Agentic",
+    "overview": "Conversational AI-first interface with minimal controls, clear outcomes, and delegated task flows for agentic workflows.",
+    "style": "modern, bold"
+  },
+  {
+    "slug": "ant",
+    "name": "Ant",
+    "overview": "Structured, enterprise-focused design system emphasizing clarity, consistency, and efficiency for data-dense web applications.",
+    "style": "data-dense, enterprise"
+  },
+  {
+    "slug": "artistic",
+    "name": "Artistic",
+    "overview": "High-contrast, expressive style with creative typography and bold color choices for visually striking interfaces.",
+    "style": "high-contrast, artistic"
+  },
+  {
+    "slug": "basic",
+    "name": "Basic",
+    "overview": "Print-inspired visual language for books, magazines, and reports with editorial grids and expressive typography.",
+    "style": "modern, editorial"
+  },
+  {
+    "slug": "bento",
+    "name": "Bento",
+    "overview": "Modular grid layout with card-like blocks, clear hierarchy, soft spacing, and subtle visual contrast for organized, scannable interfaces.",
+    "style": "modern, clean"
+  },
+  {
+    "slug": "bold",
+    "name": "Bold",
+    "overview": "Strong visual presence with heavyweight typography, high-contrast colors, and commanding layouts.",
+    "style": "bold"
+  },
+  {
+    "slug": "brutalism",
+    "name": "Brutalism",
+    "overview": "Raw, anti-design aesthetic inspired by concrete architecture with unadorned elements, jarring layouts, and functional minimalism.",
+    "style": "bold"
+  },
+  {
+    "slug": "cafe",
+    "name": "Cafe",
+    "overview": "Cozy cafe-inspired interface with warm tones, soft typography, and clean layouts for a relaxed browsing experience.",
+    "style": "minimal, clean"
+  },
+  {
+    "slug": "claude",
+    "name": "Claude",
+    "overview": "Research-journal aesthetic on warm stone with near-black ink, restrained earthy accents, and editorially strict contrast.",
+    "style": "modern, minimal, clean"
+  },
+  {
+    "slug": "claymorphism",
+    "name": "Claymorphism",
+    "overview": "Soft, rounded 3D-like shapes mimicking malleable clay with playful, puffy elements and colorful surfaces.",
+    "style": "modern, high-contrast, playful"
+  },
+  {
+    "slug": "clean",
+    "name": "Clean",
+    "overview": "Simplicity-focused design with ample whitespace, legible typography, and a limited color palette to reduce visual clutter.",
+    "style": "minimal, clean"
+  },
+  {
+    "slug": "codex",
+    "name": "Codex",
+    "overview": "Radically minimal blank-canvas interface where black carries structure and typography drives hierarchy.",
+    "style": "modern, minimal, clean"
+  },
+  {
+    "slug": "colorful",
+    "name": "Colorful",
+    "overview": "Vibrant, high-contrast palettes and gradients for engaging, memorable, and modern user experiences.",
+    "style": "high-contrast, playful, premium"
+  },
+  {
+    "slug": "contemporary",
+    "name": "Contemporary",
+    "overview": "Current-era minimalist design with bento grids, dark mode support, and high-performance accessible layouts.",
+    "style": "modern, minimal, bold, playful"
+  },
+  {
+    "slug": "corporate",
+    "name": "Corporate",
+    "overview": "Professional, brand-aligned design with structured grids, minimalist layouts, and consistent enterprise patterns.",
+    "style": "enterprise, premium"
+  },
+  {
+    "slug": "cosmic",
+    "name": "Cosmic",
+    "overview": "Futuristic sci-fi aesthetic with dark themes, vibrant neon accents, and immersive spatial elements.",
+    "style": "playful, premium"
+  },
+  {
+    "slug": "creative",
+    "name": "Creative",
+    "overview": "Playful, character-driven design with expressive typography and bold graphics for landing pages and creative projects.",
+    "style": "playful"
+  },
+  {
+    "slug": "dithered",
+    "name": "Dithered",
+    "overview": "Dot-pattern rendering technique that simulates shades with a limited palette for nostalgic, retro, high-contrast visuals.",
+    "style": "modern, minimal"
+  },
+  {
+    "slug": "doodle",
+    "name": "Doodle",
+    "overview": "Hand-drawn, sketch-like style with doodles, handwritten fonts, and imperfect lines for a playful, informal feel.",
+    "style": "playful"
+  },
+  {
+    "slug": "dramatic",
+    "name": "Dramatic",
+    "overview": "High-contrast, theatrical design with bold layouts, immersive visuals, and unconventional compositions that command attention.",
+    "style": "modern, clean, high-contrast"
+  },
+  {
+    "slug": "editorial",
+    "name": "Editorial",
+    "overview": "Magazine-inspired editorial layout with refined serif typography, structured grids, and elegant reading experiences.",
+    "style": "modern, editorial"
+  },
+  {
+    "slug": "enterprise",
+    "name": "Enterprise",
+    "overview": "Dark-themed cloud-platform aesthetic with modular grids, glass-like panels, and strong data hierarchy for productivity dashboards.",
+    "style": "modern, clean, cloud-platform aesthetic (Heroku/Vercel/GitHub inspired), dark theme, subtle gradients, soft shadows, glass-like panels, rounded components"
+  },
+  {
+    "slug": "expressive",
+    "name": "Expressive",
+    "overview": "Vibrant, personality-driven design with bold colors, playful graphics, and dynamic layouts that balance creativity with structure.",
+    "style": "modern, playful"
+  },
+  {
+    "slug": "fantasy",
+    "name": "Fantasy",
+    "overview": "Game-inspired fantasy aesthetic with bold, premium visuals, rich color palettes, and immersive thematic elements.",
+    "style": "bold, premium"
+  },
+  {
+    "slug": "fiction",
+    "name": "Fiction",
+    "overview": "Playful, storybook-inspired interface with warm surfaces, chunky outlines, and expressive display typography.",
+    "style": "playful"
+  },
+  {
+    "slug": "flat",
+    "name": "Flat",
+    "overview": "Two-dimensional minimalist style with vibrant colors, clean typography, and no 3D effects for fast, user-friendly interfaces.",
+    "style": "minimal, enterprise"
+  },
+  {
+    "slug": "friendly",
+    "name": "Friendly",
+    "overview": "Approachable, intuitive design with rounded elements, ample whitespace, and soft pastel color palettes.",
+    "style": "bold, playful, premium"
+  },
+  {
+    "slug": "futuristic",
+    "name": "Futuristic",
+    "overview": "Forward-looking design with tech-inspired typography, modern layouts, and a sleek, innovation-driven aesthetic.",
+    "style": "modern"
+  },
+  {
+    "slug": "geometric",
+    "name": "Geometric",
+    "overview": "Geometric, structured design with clean typography, neutral colors, precise shapes, and intuitive layouts that stay out of the way.",
+    "style": "geometric, structured, clean"
+  },
+  {
+    "slug": "glassmorphism",
+    "name": "Glassmorphism",
+    "overview": "Frosted glass effect with translucent layers, subtle blur, and luminous borders for depth and modern elegance.",
+    "style": "clean, high-contrast, bold, enterprise, liquidglass effect, glassmorphism"
+  },
+  {
+    "slug": "gradient",
+    "name": "Gradient",
+    "overview": "Smooth color transitions and gradient-rich surfaces for modern, playful interfaces with visual depth.",
+    "style": "modern, playful"
+  },
+  {
+    "slug": "immersive",
+    "name": "Immersive",
+    "overview": "Exhibit-style interface that blends storytelling and game-like interaction on a continuous deep-green canvas.",
+    "style": "modern, clean, high-contrast"
+  },
+  {
+    "slug": "impeccable",
+    "name": "Impeccable",
+    "overview": "Graphic editorial-poster aesthetic with warm cream and burnt-orange rhythm plus a sharp amber accent.",
+    "style": "modern, clean, high-contrast"
+  },
+  {
+    "slug": "levels",
+    "name": "Levels",
+    "overview": "Conversion-focused design that removes friction and guides users toward action through clarity, trust, and speed.",
+    "style": "modern, clean"
+  },
+  {
+    "slug": "lingo",
+    "name": "Lingo",
+    "overview": "Playful, minimal design with bright colors, rounded shapes, tactile 3D borders, and friendly illustrations for approachable interfaces.",
+    "style": "bold, playful"
+  },
+  {
+    "slug": "material",
+    "name": "Material",
+    "overview": "Google's Material Design with layered surfaces, dynamic theming, built-in motion, and responsive cross-platform patterns.",
+    "style": "modern, minimal, clean"
+  },
+  {
+    "slug": "matrix",
+    "name": "Matrix",
+    "overview": "Dark cyber-terminal visual language with mono typography, dense data layouts, and one green interaction accent.",
+    "style": "high-contrast"
+  },
+  {
+    "slug": "minimal",
+    "name": "Minimal",
+    "overview": "Stripped-back design emphasizing whitespace, clean typography, and restrained color for maximum clarity and focus.",
+    "style": "minimal, clean, bold"
+  },
+  {
+    "slug": "modern",
+    "name": "Modern",
+    "overview": "Contemporary editorial style with serif typography, minimal palettes, and clean layouts for polished digital products.",
+    "style": "modern, minimal, clean, editorial"
+  },
+  {
+    "slug": "mono",
+    "name": "Mono",
+    "overview": "Monospace-driven, matrix-inspired design with high-contrast elements, compact density, and a hacker-chic aesthetic.",
+    "style": "minimal, clean, high-contrast, playful, matrix"
+  },
+  {
+    "slug": "neobrutalism",
+    "name": "Neobrutalism",
+    "overview": "Modern take on brutalism with bold borders, vivid accent colors, and raw, high-contrast layouts on warm surfaces.",
+    "style": "modern, clean, high-contrast"
+  },
+  {
+    "slug": "neon",
+    "name": "Neon",
+    "overview": "Electric neon glow effects with high-contrast color pairings for bold, attention-grabbing interfaces.",
+    "style": "high-contrast"
+  },
+  {
+    "slug": "neumorphism",
+    "name": "Neumorphism",
+    "overview": "Soft, extruded UI elements with inner and outer shadows on monochromatic surfaces for a tactile, embedded look.",
+    "style": "minimal, clean, high-contrast, playful, matrix"
+  },
+  {
+    "slug": "pacman",
+    "name": "Pacman",
+    "overview": "Retro arcade-inspired design with pixel fonts, dotted borders, playful high-contrast colors, and 8-bit game aesthetics.",
+    "style": "high-contrast, playful, dotted borders"
+  },
+  {
+    "slug": "paper",
+    "name": "Paper",
+    "overview": "Paper-textured, print-inspired design with minimal colors, clean serif/sans typography, and tactile surface qualities.",
+    "style": "minimal, clean"
+  },
+  {
+    "slug": "perspective",
+    "name": "Perspective",
+    "overview": "Spatial depth design with isometric views, vanishing points, and layered elements that guide attention through 3D-like realism.",
+    "style": "modern, clean, high-contrast"
+  },
+  {
+    "slug": "power",
+    "name": "Power",
+    "overview": "High-end dark aesthetic with bold headings, monochromatic palette, and premium feel for premium brand experiences.",
+    "style": "modern, bold, big headings"
+  },
+  {
+    "slug": "premium",
+    "name": "Premium",
+    "overview": "Apple-inspired premium aesthetic with precise spacing, modern typography, and a refined, polished visual language.",
+    "style": "modern"
+  },
+  {
+    "slug": "professional",
+    "name": "Professional",
+    "overview": "Polished, business-ready design with modern typography, structured layouts, and a trustworthy visual identity.",
+    "style": "modern"
+  },
+  {
+    "slug": "pulse",
+    "name": "Pulse",
+    "overview": "Dynamic, vibrant style with thick borders, geometric shapes, high-contrast colors, and expressive typography conveying motion and vitality.",
+    "style": "bold, geometric, vibrant, thick-bordered"
+  },
+  {
+    "slug": "refined",
+    "name": "Refined",
+    "overview": "Carefully curated, modern minimal style with elegant serif typography and understated, sophisticated palettes.",
+    "style": "modern, minimal"
+  },
+  {
+    "slug": "retro",
+    "name": "Retro",
+    "overview": "Throwback design with vintage-inspired typography, high-contrast retro palettes, and nostalgic visual elements.",
+    "style": "high-contrast, retro"
+  },
+  {
+    "slug": "riso",
+    "name": "Riso",
+    "overview": "Playful two-color risograph-inspired system with paper-like warmth, vivid pink actions, and bold blue structure.",
+    "style": "clean, high-contrast"
+  },
+  {
+    "slug": "roku",
+    "name": "Roku",
+    "overview": "App dashboard with purple-themed aesthetic, top-bar navigation, card-based layouts, and developer-first workflows.",
+    "style": "modern, clean, high-contrast, glass-like panels, soft shadows, rounded components"
+  },
+  {
+    "slug": "sega",
+    "name": "Sega",
+    "overview": "Arcade-inspired game interface with pixel typography, hard edges, and physically punchy, offset-shadow controls.",
+    "style": "modern, playful"
+  },
+  {
+    "slug": "shadcn",
+    "name": "Shadcn",
+    "overview": "Shadcn/ui-inspired design with minimal, clean components, monochrome palette, and utility-first patterns.",
+    "style": "minimal, clean"
+  },
+  {
+    "slug": "sketch",
+    "name": "Sketch",
+    "overview": "Hand-drawn sketch aesthetic on warm paper with soft teal accents, dashed outlines, and tactile illustrated shadows.",
+    "style": "modern, clean, high-contrast"
+  },
+  {
+    "slug": "skeumorphism",
+    "name": "Skeumorphism",
+    "overview": "Real-world mimicry with textured surfaces, 3D effects, and familiar physical metaphors for intuitive digital interfaces.",
+    "style": "playful"
+  },
+  {
+    "slug": "sleek",
+    "name": "Sleek",
+    "overview": "Modern minimalist aesthetic with clean lines, intentional color palette, subtle interactions, and consistent spacing.",
+    "style": "modern, minimal, clean"
+  },
+  {
+    "slug": "spacious",
+    "name": "Spacious",
+    "overview": "Generous whitespace, consistent padding, and grid-based layouts for clean, readable, and breathing interfaces.",
+    "style": "minimal, clean"
+  },
+  {
+    "slug": "square",
+    "name": "Square",
+    "overview": "Graceful, refined aesthetic with delicate typography, minimal palettes, and polished layouts that exude sophistication.",
+    "style": "minimal, clean"
+  },
+  {
+    "slug": "stitch",
+    "name": "Stitch",
+    "overview": "Clean, high-contrast enterprise design for data-driven workflows with intuitive drag-and-drop patterns and structured layouts.",
+    "style": "clean, high-contrast, enterprise"
+  },
+  {
+    "slug": "storytelling",
+    "name": "Storytelling",
+    "overview": "Narrative-driven design using visuals, copy, and interaction to guide users through engaging, emotionally resonant journeys.",
+    "style": "playful"
+  },
+  {
+    "slug": "terracotta",
+    "name": "Terracotta",
+    "overview": "Sun-baked, clay-toned editorial system with warm cream surfaces, serif headlines, and a single terracotta accent.",
+    "style": "modern, clean, high-contrast, playful"
+  },
+  {
+    "slug": "tetris",
+    "name": "Tetris",
+    "overview": "Classic block-game inspired design with playful colors, bold display fonts, and compact, high-energy layouts.",
+    "style": "high-contrast, playful, premium"
+  },
+  {
+    "slug": "vibrant",
+    "name": "Vibrant",
+    "overview": "Lively, colorful design with bold playful typography, warm accents, and dynamic visual energy.",
+    "style": "modern, clean, bold, playful"
+  },
+  {
+    "slug": "vintage",
+    "name": "Vintage",
+    "overview": "1950s-1990s nostalgia with skeuomorphic touches, grainy textures, retro color palettes, and pixel-style typography.",
+    "style": "clean, vintage, retro"
+  }
+]

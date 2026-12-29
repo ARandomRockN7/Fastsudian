@@ -1,4 +1,27 @@
-const state = { user: null, sourceId: null, view: "submit" };
+const state = { user: null, sourceId: null, view: "submit", skills: [] };
+const SKILL_KEY = "knowledge-funnel-design-skill";
+
+function applySkill(slug) {
+  const known = state.skills.some((skill) => skill.slug === slug);
+  const next = known ? slug : "editorial";
+  document.documentElement.dataset.skill = next;
+  const select = $("skill-select");
+  if (select) select.value = next;
+  try { localStorage.setItem(SKILL_KEY, next); } catch (err) {}
+}
+
+async function loadSkills() {
+  const response = await fetch("/design-skills.json");
+  state.skills = await response.json();
+  const select = $("skill-select");
+  select.innerHTML = state.skills
+    .map((skill) => `<option value="${escapeHtml(skill.slug)}">${escapeHtml(skill.name)}</option>`)
+    .join("");
+  let saved = "editorial";
+  try { saved = localStorage.getItem(SKILL_KEY) || "editorial"; } catch (err) {}
+  applySkill(saved);
+  select.addEventListener("change", () => applySkill(select.value));
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -84,8 +107,10 @@ async function openSource(id) {
       <button type="button" data-seek="${cue.start}">${cue.start.toFixed(1)}s</button>
       <div>${escapeHtml(cue.text)}</div>
       <textarea data-section="${escapeHtml(cue.id)}">${escapeHtml(quote)}</textarea>
-      <button type="button" data-save="${escapeHtml(cue.id)}">Save correction</button>
-      <button type="button" data-regen="${escapeHtml(cue.id)}">Rerun this section</button>
+      <div class="row">
+        <button type="button" data-save="${escapeHtml(cue.id)}">Save correction</button>
+        <button type="button" data-regen="${escapeHtml(cue.id)}">Rerun this section</button>
+      </div>
     </li>`;
     })
     .join("");
@@ -283,6 +308,7 @@ $("brawl-form").addEventListener("submit", async (event) => {
 });
 
 async function boot() {
+  await loadSkills();
   try {
     const me = await api("/api/me");
     state.user = me.user;

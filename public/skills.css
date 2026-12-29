@@ -1,0 +1,5316 @@
+/* Generated from design/awesome-design-skills. One skill is active at a time. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Limelight:wght@400;600;700&family=Nunito:wght@400;600;700&family=Oswald:wght@400;600;700&family=Inter:wght@400;600;700&family=Archivo+Black:wght@400;600;700&family=Darker+Grotesque:wght@400;600;700&family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Roboto:wght@400;600;700&family=Inconsolata:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Jost:wght@400;600;700&family=Overpass+Mono:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Audiowide:wght@400;600;700&family=Bangers:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&family=Delius+Swash+Caps:wght@400;600;700&family=Outfit:wght@400;600;700&family=Gelasio:wght@400;600;700&family=Ubuntu+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=New+Rocker:wght@400;600;700&family=Noto+Serif+Display:wght@400;600;700&family=Space+Mono:wght@400;600;700&family=Anonymous+Pro:wght@400;600;700&family=Chakra+Petch:wght@400;600;700&family=Fira+Code:wght@400;600;700&family=IBM+Plex+Serif:wght@400;600;700&family=STIX+Two+Text:wght@400;600;700&family=Source+Code+Pro:wght@400;600;700&family=Press+Start+2P:wght@400;600;700&family=PT+Mono:wght@400;600;700&family=Macondo:wght@400;600;700&family=VT323:wght@400;600;700&family=Germania+One:wght@400;600;700&family=Ubuntu:wght@400;600;700&family=Abril+Fatface:wght@400;600;700&family=DM+Serif+Display:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Fascinate:wght@400;600;700&family=Silkscreen:wght@400;600;700&display=swap");
+
+html[data-skill="agentic"] {
+  --paper: #F6F6F1;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #FF5701;
+  --accent-2: #F6F6F1;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F6F6F1;
+}
+html[data-skill="agentic"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="agentic"] h1,
+html[data-skill="agentic"] h2,
+html[data-skill="agentic"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="agentic"] h1 { font-size: var(--heading-size); }
+html[data-skill="agentic"] .eyebrow,
+html[data-skill="agentic"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="agentic"] .panel,
+html[data-skill="agentic"] .frame,
+html[data-skill="agentic"] input,
+html[data-skill="agentic"] textarea,
+html[data-skill="agentic"] select,
+html[data-skill="agentic"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="agentic"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="agentic"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="agentic"] button.ghost,
+html[data-skill="agentic"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="agentic"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="agentic"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="agentic"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="ant"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #1677ff;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="ant"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="ant"] h1,
+html[data-skill="ant"] h2,
+html[data-skill="ant"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="ant"] h1 { font-size: var(--heading-size); }
+html[data-skill="ant"] .eyebrow,
+html[data-skill="ant"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="ant"] .panel,
+html[data-skill="ant"] .frame,
+html[data-skill="ant"] input,
+html[data-skill="ant"] textarea,
+html[data-skill="ant"] select,
+html[data-skill="ant"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="ant"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="ant"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="ant"] button.ghost,
+html[data-skill="ant"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="ant"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="ant"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="ant"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="artistic"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Limelight", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Limelight", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="artistic"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="artistic"] h1,
+html[data-skill="artistic"] h2,
+html[data-skill="artistic"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="artistic"] h1 { font-size: var(--heading-size); }
+html[data-skill="artistic"] .eyebrow,
+html[data-skill="artistic"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="artistic"] .panel,
+html[data-skill="artistic"] .frame,
+html[data-skill="artistic"] input,
+html[data-skill="artistic"] textarea,
+html[data-skill="artistic"] select,
+html[data-skill="artistic"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="artistic"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="artistic"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="artistic"] button.ghost,
+html[data-skill="artistic"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="artistic"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="artistic"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="artistic"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="basic"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #0A1829;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #A855F7;
+  --accent-2: #0A1829;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Nunito", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="basic"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="basic"] h1,
+html[data-skill="basic"] h2,
+html[data-skill="basic"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="basic"] h1 { font-size: var(--heading-size); }
+html[data-skill="basic"] .eyebrow,
+html[data-skill="basic"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="basic"] .panel,
+html[data-skill="basic"] .frame,
+html[data-skill="basic"] input,
+html[data-skill="basic"] textarea,
+html[data-skill="basic"] select,
+html[data-skill="basic"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="basic"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="basic"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="basic"] button.ghost,
+html[data-skill="basic"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="basic"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="basic"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="basic"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="bento"] {
+  --paper: #F7F5F2;
+  --surface: #FFF5E6;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #FAD4C0;
+  --accent-2: #80A1C1;
+  --on-accent: #111111;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="bento"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="bento"] h1,
+html[data-skill="bento"] h2,
+html[data-skill="bento"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="bento"] h1 { font-size: var(--heading-size); }
+html[data-skill="bento"] .eyebrow,
+html[data-skill="bento"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="bento"] .panel,
+html[data-skill="bento"] .frame,
+html[data-skill="bento"] input,
+html[data-skill="bento"] textarea,
+html[data-skill="bento"] select,
+html[data-skill="bento"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="bento"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="bento"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="bento"] button.ghost,
+html[data-skill="bento"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="bento"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="bento"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="bento"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="bold"] {
+  --paper: #F7F5F2;
+  --surface: #111111;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #0077BC;
+  --accent-2: #009866;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 6px 6px 0 #111827;
+  --border: 3px solid #111827;
+  --font-body: "Archivo Black", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Archivo Black", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="bold"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="bold"] h1,
+html[data-skill="bold"] h2,
+html[data-skill="bold"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="bold"] h1 { font-size: var(--heading-size); }
+html[data-skill="bold"] .eyebrow,
+html[data-skill="bold"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="bold"] .panel,
+html[data-skill="bold"] .frame,
+html[data-skill="bold"] input,
+html[data-skill="bold"] textarea,
+html[data-skill="bold"] select,
+html[data-skill="bold"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="bold"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="bold"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="bold"] button.ghost,
+html[data-skill="bold"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="bold"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="bold"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="bold"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="brutalism"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #DD614C;
+  --accent-2: #DAA144;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 6px 6px 0 #111827;
+  --border: 3px solid #111827;
+  --font-body: "Darker Grotesque", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Darker Grotesque", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="brutalism"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="brutalism"] h1,
+html[data-skill="brutalism"] h2,
+html[data-skill="brutalism"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="brutalism"] h1 { font-size: var(--heading-size); }
+html[data-skill="brutalism"] .eyebrow,
+html[data-skill="brutalism"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="brutalism"] .panel,
+html[data-skill="brutalism"] .frame,
+html[data-skill="brutalism"] input,
+html[data-skill="brutalism"] textarea,
+html[data-skill="brutalism"] select,
+html[data-skill="brutalism"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="brutalism"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="brutalism"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="brutalism"] button.ghost,
+html[data-skill="brutalism"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="brutalism"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="brutalism"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="brutalism"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="cafe"] {
+  --paper: #E9E3DD;
+  --surface: #F9F7F5;
+  --ink: #3E2B1E;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #5D4432;
+  --accent-2: #E9E3DD;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #E9E3DD;
+}
+html[data-skill="cafe"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="cafe"] h1,
+html[data-skill="cafe"] h2,
+html[data-skill="cafe"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="cafe"] h1 { font-size: var(--heading-size); }
+html[data-skill="cafe"] .eyebrow,
+html[data-skill="cafe"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="cafe"] .panel,
+html[data-skill="cafe"] .frame,
+html[data-skill="cafe"] input,
+html[data-skill="cafe"] textarea,
+html[data-skill="cafe"] select,
+html[data-skill="cafe"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="cafe"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="cafe"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="cafe"] button.ghost,
+html[data-skill="cafe"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="cafe"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="cafe"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="cafe"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="cafe"] body {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 28%);
+}
+
+
+html[data-skill="claude"] {
+  --paper: #FAF9F6;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #141413;
+  --accent-2: #FAF9F6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Anthropic Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Anthropic Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #FAF9F6;
+}
+html[data-skill="claude"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="claude"] h1,
+html[data-skill="claude"] h2,
+html[data-skill="claude"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="claude"] h1 { font-size: var(--heading-size); }
+html[data-skill="claude"] .eyebrow,
+html[data-skill="claude"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="claude"] .panel,
+html[data-skill="claude"] .frame,
+html[data-skill="claude"] input,
+html[data-skill="claude"] textarea,
+html[data-skill="claude"] select,
+html[data-skill="claude"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="claude"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="claude"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="claude"] button.ghost,
+html[data-skill="claude"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="claude"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="claude"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="claude"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="claymorphism"] {
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --ink: #1C398E;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 22px;
+  --space: 8px;
+  --shadow: 0 16px 30px rgba(0,0,0,.12);
+  --border: 1px solid #D5D1CB;
+  --font-body: "Montserrat", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #FFFFFF;
+}
+html[data-skill="claymorphism"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="claymorphism"] h1,
+html[data-skill="claymorphism"] h2,
+html[data-skill="claymorphism"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="claymorphism"] h1 { font-size: var(--heading-size); }
+html[data-skill="claymorphism"] .eyebrow,
+html[data-skill="claymorphism"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="claymorphism"] .panel,
+html[data-skill="claymorphism"] .frame,
+html[data-skill="claymorphism"] input,
+html[data-skill="claymorphism"] textarea,
+html[data-skill="claymorphism"] select,
+html[data-skill="claymorphism"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="claymorphism"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="claymorphism"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="claymorphism"] button.ghost,
+html[data-skill="claymorphism"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="claymorphism"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="claymorphism"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="claymorphism"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="clean"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Inconsolata", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="clean"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="clean"] h1,
+html[data-skill="clean"] h2,
+html[data-skill="clean"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="clean"] h1 { font-size: var(--heading-size); }
+html[data-skill="clean"] .eyebrow,
+html[data-skill="clean"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="clean"] .panel,
+html[data-skill="clean"] .frame,
+html[data-skill="clean"] input,
+html[data-skill="clean"] textarea,
+html[data-skill="clean"] select,
+html[data-skill="clean"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="clean"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="clean"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="clean"] button.ghost,
+html[data-skill="clean"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="clean"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="clean"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="clean"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="codex"] {
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #000000;
+  --accent-2: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Open Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Open Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #FFFFFF;
+}
+html[data-skill="codex"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="codex"] h1,
+html[data-skill="codex"] h2,
+html[data-skill="codex"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="codex"] h1 { font-size: var(--heading-size); }
+html[data-skill="codex"] .eyebrow,
+html[data-skill="codex"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="codex"] .panel,
+html[data-skill="codex"] .frame,
+html[data-skill="codex"] input,
+html[data-skill="codex"] textarea,
+html[data-skill="codex"] select,
+html[data-skill="codex"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="codex"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="codex"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="codex"] button.ghost,
+html[data-skill="codex"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="codex"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="codex"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="codex"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="colorful"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: linear-gradient(135deg, #F7F5F2, #3B82F622 45%, #8B5CF6);
+}
+html[data-skill="colorful"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="colorful"] h1,
+html[data-skill="colorful"] h2,
+html[data-skill="colorful"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="colorful"] h1 { font-size: var(--heading-size); }
+html[data-skill="colorful"] .eyebrow,
+html[data-skill="colorful"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="colorful"] .panel,
+html[data-skill="colorful"] .frame,
+html[data-skill="colorful"] input,
+html[data-skill="colorful"] textarea,
+html[data-skill="colorful"] select,
+html[data-skill="colorful"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="colorful"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="colorful"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="colorful"] button.ghost,
+html[data-skill="colorful"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="colorful"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="colorful"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="colorful"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="contemporary"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #C800DF;
+  --accent-2: #E60076;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Jost", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Jost", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="contemporary"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="contemporary"] h1,
+html[data-skill="contemporary"] h2,
+html[data-skill="contemporary"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="contemporary"] h1 { font-size: var(--heading-size); }
+html[data-skill="contemporary"] .eyebrow,
+html[data-skill="contemporary"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="contemporary"] .panel,
+html[data-skill="contemporary"] .frame,
+html[data-skill="contemporary"] input,
+html[data-skill="contemporary"] textarea,
+html[data-skill="contemporary"] select,
+html[data-skill="contemporary"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="contemporary"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="contemporary"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="contemporary"] button.ghost,
+html[data-skill="contemporary"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="contemporary"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="contemporary"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="contemporary"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="corporate"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Open Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="corporate"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="corporate"] h1,
+html[data-skill="corporate"] h2,
+html[data-skill="corporate"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="corporate"] h1 { font-size: var(--heading-size); }
+html[data-skill="corporate"] .eyebrow,
+html[data-skill="corporate"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="corporate"] .panel,
+html[data-skill="corporate"] .frame,
+html[data-skill="corporate"] input,
+html[data-skill="corporate"] textarea,
+html[data-skill="corporate"] select,
+html[data-skill="corporate"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="corporate"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="corporate"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="corporate"] button.ghost,
+html[data-skill="corporate"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="corporate"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="corporate"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="corporate"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="cosmic"] {
+  --paper: #8B5CF6;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #3A4354;
+  --font-body: "Audiowide", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Audiowide", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #8B5CF6;
+}
+html[data-skill="cosmic"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="cosmic"] h1,
+html[data-skill="cosmic"] h2,
+html[data-skill="cosmic"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="cosmic"] h1 { font-size: var(--heading-size); }
+html[data-skill="cosmic"] .eyebrow,
+html[data-skill="cosmic"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="cosmic"] .panel,
+html[data-skill="cosmic"] .frame,
+html[data-skill="cosmic"] input,
+html[data-skill="cosmic"] textarea,
+html[data-skill="cosmic"] select,
+html[data-skill="cosmic"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="cosmic"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="cosmic"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="cosmic"] button.ghost,
+html[data-skill="cosmic"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="cosmic"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="cosmic"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="cosmic"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="creative"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Bangers", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Bangers", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="creative"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="creative"] h1,
+html[data-skill="creative"] h2,
+html[data-skill="creative"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="creative"] h1 { font-size: var(--heading-size); }
+html[data-skill="creative"] .eyebrow,
+html[data-skill="creative"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="creative"] .panel,
+html[data-skill="creative"] .frame,
+html[data-skill="creative"] input,
+html[data-skill="creative"] textarea,
+html[data-skill="creative"] select,
+html[data-skill="creative"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="creative"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="creative"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="creative"] button.ghost,
+html[data-skill="creative"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="creative"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="creative"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="creative"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="dithered"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Open Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="dithered"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="dithered"] h1,
+html[data-skill="dithered"] h2,
+html[data-skill="dithered"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="dithered"] h1 { font-size: var(--heading-size); }
+html[data-skill="dithered"] .eyebrow,
+html[data-skill="dithered"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="dithered"] .panel,
+html[data-skill="dithered"] .frame,
+html[data-skill="dithered"] input,
+html[data-skill="dithered"] textarea,
+html[data-skill="dithered"] select,
+html[data-skill="dithered"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="dithered"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="dithered"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="dithered"] button.ghost,
+html[data-skill="dithered"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="dithered"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="dithered"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="dithered"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="dithered"] body {
+  background-image: radial-gradient(#11182722 0.6px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+
+html[data-skill="doodle"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #49B6E5;
+  --accent-2: #263D5B;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Delius Swash Caps", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Delius Swash Caps", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="doodle"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="doodle"] h1,
+html[data-skill="doodle"] h2,
+html[data-skill="doodle"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="doodle"] h1 { font-size: var(--heading-size); }
+html[data-skill="doodle"] .eyebrow,
+html[data-skill="doodle"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="doodle"] .panel,
+html[data-skill="doodle"] .frame,
+html[data-skill="doodle"] input,
+html[data-skill="doodle"] textarea,
+html[data-skill="doodle"] select,
+html[data-skill="doodle"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="doodle"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="doodle"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="doodle"] button.ghost,
+html[data-skill="doodle"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="doodle"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="doodle"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="doodle"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="dramatic"] {
+  --paper: #F7F5F2;
+  --surface: #09090B;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #8B5CF6;
+  --accent-2: #F43F5E;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Outfit", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Outfit", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="dramatic"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="dramatic"] h1,
+html[data-skill="dramatic"] h2,
+html[data-skill="dramatic"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="dramatic"] h1 { font-size: var(--heading-size); }
+html[data-skill="dramatic"] .eyebrow,
+html[data-skill="dramatic"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="dramatic"] .panel,
+html[data-skill="dramatic"] .frame,
+html[data-skill="dramatic"] input,
+html[data-skill="dramatic"] textarea,
+html[data-skill="dramatic"] select,
+html[data-skill="dramatic"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="dramatic"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="dramatic"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="dramatic"] button.ghost,
+html[data-skill="dramatic"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="dramatic"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="dramatic"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="dramatic"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="editorial"] {
+  --paper: #f1f1f1;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #111111;
+  --accent-2: #f1f1f1;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 2px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Gelasio", Georgia, "Times New Roman", serif;
+  --font-display: "Gelasio", Georgia, "Times New Roman", serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, monospace;
+  --tracking: 0.08em;
+  --heading-size: 2.4rem;
+  --page-background: #f1f1f1;
+}
+html[data-skill="editorial"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="editorial"] h1,
+html[data-skill="editorial"] h2,
+html[data-skill="editorial"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="editorial"] h1 { font-size: var(--heading-size); }
+html[data-skill="editorial"] .eyebrow,
+html[data-skill="editorial"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="editorial"] .panel,
+html[data-skill="editorial"] .frame,
+html[data-skill="editorial"] input,
+html[data-skill="editorial"] textarea,
+html[data-skill="editorial"] select,
+html[data-skill="editorial"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="editorial"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="editorial"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="editorial"] button.ghost,
+html[data-skill="editorial"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="editorial"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="editorial"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="editorial"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="enterprise"] {
+  --paper: #0a4a8a;
+  --surface: #09090b;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #0C5CAB;
+  --accent-2: #0a4a8a;
+  --on-accent: #FFFFFF;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --ok: #10b981;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #3A4354;
+  --font-body: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Sans", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #0a4a8a;
+}
+html[data-skill="enterprise"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="enterprise"] h1,
+html[data-skill="enterprise"] h2,
+html[data-skill="enterprise"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="enterprise"] h1 { font-size: var(--heading-size); }
+html[data-skill="enterprise"] .eyebrow,
+html[data-skill="enterprise"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="enterprise"] .panel,
+html[data-skill="enterprise"] .frame,
+html[data-skill="enterprise"] input,
+html[data-skill="enterprise"] textarea,
+html[data-skill="enterprise"] select,
+html[data-skill="enterprise"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="enterprise"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="enterprise"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="enterprise"] button.ghost,
+html[data-skill="enterprise"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="enterprise"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="enterprise"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="enterprise"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="expressive"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #db2777;
+  --accent-2: #2563eb;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="expressive"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="expressive"] h1,
+html[data-skill="expressive"] h2,
+html[data-skill="expressive"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="expressive"] h1 { font-size: var(--heading-size); }
+html[data-skill="expressive"] .eyebrow,
+html[data-skill="expressive"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="expressive"] .panel,
+html[data-skill="expressive"] .frame,
+html[data-skill="expressive"] input,
+html[data-skill="expressive"] textarea,
+html[data-skill="expressive"] select,
+html[data-skill="expressive"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="expressive"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="expressive"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="expressive"] button.ghost,
+html[data-skill="expressive"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="expressive"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="expressive"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="expressive"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="fantasy"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #0250CC;
+  --accent-2: #FDC800;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "New Rocker", Impact, Haettenschweiler, sans-serif;
+  --font-display: "New Rocker", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="fantasy"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="fantasy"] h1,
+html[data-skill="fantasy"] h2,
+html[data-skill="fantasy"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="fantasy"] h1 { font-size: var(--heading-size); }
+html[data-skill="fantasy"] .eyebrow,
+html[data-skill="fantasy"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="fantasy"] .panel,
+html[data-skill="fantasy"] .frame,
+html[data-skill="fantasy"] input,
+html[data-skill="fantasy"] textarea,
+html[data-skill="fantasy"] select,
+html[data-skill="fantasy"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="fantasy"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="fantasy"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="fantasy"] button.ghost,
+html[data-skill="fantasy"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="fantasy"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="fantasy"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="fantasy"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="fiction"] {
+  --paper: #FFE9CE;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #222222;
+  --accent-2: #FFE9CE;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Cossette Texte", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Cossette Texte", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #FFE9CE;
+}
+html[data-skill="fiction"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="fiction"] h1,
+html[data-skill="fiction"] h2,
+html[data-skill="fiction"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="fiction"] h1 { font-size: var(--heading-size); }
+html[data-skill="fiction"] .eyebrow,
+html[data-skill="fiction"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="fiction"] .panel,
+html[data-skill="fiction"] .frame,
+html[data-skill="fiction"] input,
+html[data-skill="fiction"] textarea,
+html[data-skill="fiction"] select,
+html[data-skill="fiction"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="fiction"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="fiction"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="fiction"] button.ghost,
+html[data-skill="fiction"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="fiction"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="fiction"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="fiction"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="flat"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #F2673C;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="flat"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="flat"] h1,
+html[data-skill="flat"] h2,
+html[data-skill="flat"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="flat"] h1 { font-size: var(--heading-size); }
+html[data-skill="flat"] .eyebrow,
+html[data-skill="flat"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="flat"] .panel,
+html[data-skill="flat"] .frame,
+html[data-skill="flat"] input,
+html[data-skill="flat"] textarea,
+html[data-skill="flat"] select,
+html[data-skill="flat"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="flat"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="flat"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="flat"] button.ghost,
+html[data-skill="flat"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="flat"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="flat"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="flat"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="friendly"] {
+  --paper: #D9F2D8;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #F2D9DC;
+  --accent-2: #D9F2D8;
+  --on-accent: #111111;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --font-display: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #D9F2D8;
+}
+html[data-skill="friendly"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="friendly"] h1,
+html[data-skill="friendly"] h2,
+html[data-skill="friendly"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="friendly"] h1 { font-size: var(--heading-size); }
+html[data-skill="friendly"] .eyebrow,
+html[data-skill="friendly"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="friendly"] .panel,
+html[data-skill="friendly"] .frame,
+html[data-skill="friendly"] input,
+html[data-skill="friendly"] textarea,
+html[data-skill="friendly"] select,
+html[data-skill="friendly"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="friendly"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="friendly"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="friendly"] button.ghost,
+html[data-skill="friendly"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="friendly"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="friendly"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="friendly"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="futuristic"] {
+  --paper: #8B5CF6;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #3A4354;
+  --font-body: "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Audiowide", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "Anonymous Pro", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #8B5CF6;
+}
+html[data-skill="futuristic"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="futuristic"] h1,
+html[data-skill="futuristic"] h2,
+html[data-skill="futuristic"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="futuristic"] h1 { font-size: var(--heading-size); }
+html[data-skill="futuristic"] .eyebrow,
+html[data-skill="futuristic"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="futuristic"] .panel,
+html[data-skill="futuristic"] .frame,
+html[data-skill="futuristic"] input,
+html[data-skill="futuristic"] textarea,
+html[data-skill="futuristic"] select,
+html[data-skill="futuristic"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="futuristic"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="futuristic"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="futuristic"] button.ghost,
+html[data-skill="futuristic"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="futuristic"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="futuristic"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="futuristic"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="geometric"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="geometric"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="geometric"] h1,
+html[data-skill="geometric"] h2,
+html[data-skill="geometric"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="geometric"] h1 { font-size: var(--heading-size); }
+html[data-skill="geometric"] .eyebrow,
+html[data-skill="geometric"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="geometric"] .panel,
+html[data-skill="geometric"] .frame,
+html[data-skill="geometric"] input,
+html[data-skill="geometric"] textarea,
+html[data-skill="geometric"] select,
+html[data-skill="geometric"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="geometric"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="geometric"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="geometric"] button.ghost,
+html[data-skill="geometric"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="geometric"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="geometric"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="geometric"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="glassmorphism"] {
+  --paper: #F7F5F2;
+  --surface: rgba(255,255,255,.62);
+  --ink: #141414;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #1856FF;
+  --accent-2: #3A344E;
+  --on-accent: #FFFFFF;
+  --warn: #E89558;
+  --danger: #EA2143;
+  --ok: #07CA6B;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: 0 10px 30px rgba(20,20,40,.08);
+  --border: 1px solid rgba(255,255,255,.7);
+  --font-body: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: linear-gradient(135deg, #F7F5F2, #1856FF22 45%, #3A344E);
+}
+html[data-skill="glassmorphism"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="glassmorphism"] h1,
+html[data-skill="glassmorphism"] h2,
+html[data-skill="glassmorphism"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="glassmorphism"] h1 { font-size: var(--heading-size); }
+html[data-skill="glassmorphism"] .eyebrow,
+html[data-skill="glassmorphism"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="glassmorphism"] .panel,
+html[data-skill="glassmorphism"] .frame,
+html[data-skill="glassmorphism"] input,
+html[data-skill="glassmorphism"] textarea,
+html[data-skill="glassmorphism"] select,
+html[data-skill="glassmorphism"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="glassmorphism"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="glassmorphism"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="glassmorphism"] button.ghost,
+html[data-skill="glassmorphism"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="glassmorphism"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="glassmorphism"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="glassmorphism"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="glassmorphism"] .panel {
+  backdrop-filter: blur(16px);
+}
+
+
+html[data-skill="gradient"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #990FFA;
+  --accent-2: #E60076;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Montserrat", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: linear-gradient(135deg, #F7F5F2, #990FFA22 45%, #E60076);
+}
+html[data-skill="gradient"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="gradient"] h1,
+html[data-skill="gradient"] h2,
+html[data-skill="gradient"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="gradient"] h1 { font-size: var(--heading-size); }
+html[data-skill="gradient"] .eyebrow,
+html[data-skill="gradient"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="gradient"] .panel,
+html[data-skill="gradient"] .frame,
+html[data-skill="gradient"] input,
+html[data-skill="gradient"] textarea,
+html[data-skill="gradient"] select,
+html[data-skill="gradient"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="gradient"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="gradient"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="gradient"] button.ghost,
+html[data-skill="gradient"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="gradient"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="gradient"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="gradient"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="immersive"] {
+  --paper: #0023D1;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #00592B;
+  --accent-2: #0023D1;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #3A4354;
+  --font-body: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #0023D1;
+}
+html[data-skill="immersive"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="immersive"] h1,
+html[data-skill="immersive"] h2,
+html[data-skill="immersive"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="immersive"] h1 { font-size: var(--heading-size); }
+html[data-skill="immersive"] .eyebrow,
+html[data-skill="immersive"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="immersive"] .panel,
+html[data-skill="immersive"] .frame,
+html[data-skill="immersive"] input,
+html[data-skill="immersive"] textarea,
+html[data-skill="immersive"] select,
+html[data-skill="immersive"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="immersive"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="immersive"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="immersive"] button.ghost,
+html[data-skill="immersive"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="immersive"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="immersive"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="immersive"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="impeccable"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #CC8800;
+  --accent-2: #C55221;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Chakra Petch", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Chakra Petch", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="impeccable"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="impeccable"] h1,
+html[data-skill="impeccable"] h2,
+html[data-skill="impeccable"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="impeccable"] h1 { font-size: var(--heading-size); }
+html[data-skill="impeccable"] .eyebrow,
+html[data-skill="impeccable"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="impeccable"] .panel,
+html[data-skill="impeccable"] .frame,
+html[data-skill="impeccable"] input,
+html[data-skill="impeccable"] textarea,
+html[data-skill="impeccable"] select,
+html[data-skill="impeccable"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="impeccable"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="impeccable"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="impeccable"] button.ghost,
+html[data-skill="impeccable"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="impeccable"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="impeccable"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="impeccable"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="levels"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #27272A;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="levels"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="levels"] h1,
+html[data-skill="levels"] h2,
+html[data-skill="levels"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="levels"] h1 { font-size: var(--heading-size); }
+html[data-skill="levels"] .eyebrow,
+html[data-skill="levels"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="levels"] .panel,
+html[data-skill="levels"] .frame,
+html[data-skill="levels"] input,
+html[data-skill="levels"] textarea,
+html[data-skill="levels"] select,
+html[data-skill="levels"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="levels"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="levels"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="levels"] button.ghost,
+html[data-skill="levels"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="levels"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="levels"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="levels"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="lingo"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #3c3c3c;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #58cc02;
+  --accent-2: #ce82ff;
+  --on-accent: #FFFFFF;
+  --warn: #ffc800;
+  --danger: #ff4b4b;
+  --ok: #58cc02;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Nunito", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Nunito", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="lingo"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="lingo"] h1,
+html[data-skill="lingo"] h2,
+html[data-skill="lingo"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="lingo"] h1 { font-size: var(--heading-size); }
+html[data-skill="lingo"] .eyebrow,
+html[data-skill="lingo"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="lingo"] .panel,
+html[data-skill="lingo"] .frame,
+html[data-skill="lingo"] input,
+html[data-skill="lingo"] textarea,
+html[data-skill="lingo"] select,
+html[data-skill="lingo"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="lingo"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="lingo"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="lingo"] button.ghost,
+html[data-skill="lingo"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="lingo"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="lingo"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="lingo"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="material"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #6442D6;
+  --accent-2: #C8B3FD;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="material"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="material"] h1,
+html[data-skill="material"] h2,
+html[data-skill="material"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="material"] h1 { font-size: var(--heading-size); }
+html[data-skill="material"] .eyebrow,
+html[data-skill="material"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="material"] .panel,
+html[data-skill="material"] .frame,
+html[data-skill="material"] input,
+html[data-skill="material"] textarea,
+html[data-skill="material"] select,
+html[data-skill="material"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="material"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="material"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="material"] button.ghost,
+html[data-skill="material"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="material"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="material"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="material"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="matrix"] {
+  --paper: #0B0C14;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #2DB58A;
+  --accent-2: #0B0C14;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 0 0 0 1px #2DB58A;
+  --border: 1px solid #3A4354;
+  --font-body: "Space Mono", ui-monospace, monospace;
+  --font-display: "Space Mono", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #0B0C14;
+}
+html[data-skill="matrix"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="matrix"] h1,
+html[data-skill="matrix"] h2,
+html[data-skill="matrix"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="matrix"] h1 { font-size: var(--heading-size); }
+html[data-skill="matrix"] .eyebrow,
+html[data-skill="matrix"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="matrix"] .panel,
+html[data-skill="matrix"] .frame,
+html[data-skill="matrix"] input,
+html[data-skill="matrix"] textarea,
+html[data-skill="matrix"] select,
+html[data-skill="matrix"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="matrix"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="matrix"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="matrix"] button.ghost,
+html[data-skill="matrix"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="matrix"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="matrix"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="matrix"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="minimal"] {
+  --paper: #F7F5F2;
+  --surface: #F4F4F1;
+  --ink: #0C0C09;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #0C0C09;
+  --accent-2: #312C85;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Open Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Inconsolata", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="minimal"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="minimal"] h1,
+html[data-skill="minimal"] h2,
+html[data-skill="minimal"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="minimal"] h1 { font-size: var(--heading-size); }
+html[data-skill="minimal"] .eyebrow,
+html[data-skill="minimal"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="minimal"] .panel,
+html[data-skill="minimal"] .frame,
+html[data-skill="minimal"] input,
+html[data-skill="minimal"] textarea,
+html[data-skill="minimal"] select,
+html[data-skill="minimal"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="minimal"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="minimal"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="minimal"] button.ghost,
+html[data-skill="minimal"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="minimal"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="minimal"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="minimal"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="modern"] {
+  --paper: #F7F5F2;
+  --surface: #553F83;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #553F83;
+  --accent-2: #111111;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 2px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.08em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="modern"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="modern"] h1,
+html[data-skill="modern"] h2,
+html[data-skill="modern"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="modern"] h1 { font-size: var(--heading-size); }
+html[data-skill="modern"] .eyebrow,
+html[data-skill="modern"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="modern"] .panel,
+html[data-skill="modern"] .frame,
+html[data-skill="modern"] input,
+html[data-skill="modern"] textarea,
+html[data-skill="modern"] select,
+html[data-skill="modern"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="modern"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="modern"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="modern"] button.ghost,
+html[data-skill="modern"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="modern"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="modern"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="modern"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="mono"] {
+  --paper: #101218;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #37F712;
+  --accent-2: #00A6F4;
+  --on-accent: #111111;
+  --warn: #FE9900;
+  --danger: #FF2157;
+  --ok: #00A63D;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 0 0 0 1px #37F712;
+  --border: 1px solid #3A4354;
+  --font-body: "Space Mono", ui-monospace, monospace;
+  --font-display: "Space Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #101218;
+}
+html[data-skill="mono"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="mono"] h1,
+html[data-skill="mono"] h2,
+html[data-skill="mono"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="mono"] h1 { font-size: var(--heading-size); }
+html[data-skill="mono"] .eyebrow,
+html[data-skill="mono"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="mono"] .panel,
+html[data-skill="mono"] .frame,
+html[data-skill="mono"] input,
+html[data-skill="mono"] textarea,
+html[data-skill="mono"] select,
+html[data-skill="mono"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="mono"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="mono"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="mono"] button.ghost,
+html[data-skill="mono"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="mono"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="mono"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="mono"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="neobrutalism"] {
+  --paper: #F7F5F2;
+  --surface: #FBFBF9;
+  --ink: #1C293C;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #FDC800;
+  --accent-2: #432DD7;
+  --on-accent: #111111;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 6px 6px 0 #1C293C;
+  --border: 3px solid #1C293C;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="neobrutalism"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="neobrutalism"] h1,
+html[data-skill="neobrutalism"] h2,
+html[data-skill="neobrutalism"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="neobrutalism"] h1 { font-size: var(--heading-size); }
+html[data-skill="neobrutalism"] .eyebrow,
+html[data-skill="neobrutalism"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="neobrutalism"] .panel,
+html[data-skill="neobrutalism"] .frame,
+html[data-skill="neobrutalism"] input,
+html[data-skill="neobrutalism"] textarea,
+html[data-skill="neobrutalism"] select,
+html[data-skill="neobrutalism"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="neobrutalism"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="neobrutalism"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="neobrutalism"] button.ghost,
+html[data-skill="neobrutalism"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="neobrutalism"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="neobrutalism"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="neobrutalism"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="neon"] {
+  --paper: #101218;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #BBF351;
+  --accent-2: #00BCFF;
+  --on-accent: #111111;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 0 0 0 1px #BBF351;
+  --border: 1px solid #3A4354;
+  --font-body: "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-display: "STIX Two Text", Georgia, "Times New Roman", serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #101218;
+}
+html[data-skill="neon"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="neon"] h1,
+html[data-skill="neon"] h2,
+html[data-skill="neon"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="neon"] h1 { font-size: var(--heading-size); }
+html[data-skill="neon"] .eyebrow,
+html[data-skill="neon"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="neon"] .panel,
+html[data-skill="neon"] .frame,
+html[data-skill="neon"] input,
+html[data-skill="neon"] textarea,
+html[data-skill="neon"] select,
+html[data-skill="neon"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="neon"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="neon"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="neon"] button.ghost,
+html[data-skill="neon"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="neon"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="neon"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="neon"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="neumorphism"] {
+  --paper: #F1F2F5;
+  --surface: #E7E5E4;
+  --ink: #1E2938;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #006666;
+  --accent-2: #F1F2F5;
+  --on-accent: #FFFFFF;
+  --warn: #FE9900;
+  --danger: #FF2157;
+  --ok: #00A63D;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: 10px 10px 24px rgba(0,0,0,.12), -8px -8px 18px rgba(255,255,255,.8);
+  --border: 0;
+  --font-body: "Space Mono", ui-monospace, monospace;
+  --font-display: "Space Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F1F2F5;
+}
+html[data-skill="neumorphism"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="neumorphism"] h1,
+html[data-skill="neumorphism"] h2,
+html[data-skill="neumorphism"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="neumorphism"] h1 { font-size: var(--heading-size); }
+html[data-skill="neumorphism"] .eyebrow,
+html[data-skill="neumorphism"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="neumorphism"] .panel,
+html[data-skill="neumorphism"] .frame,
+html[data-skill="neumorphism"] input,
+html[data-skill="neumorphism"] textarea,
+html[data-skill="neumorphism"] select,
+html[data-skill="neumorphism"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="neumorphism"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="neumorphism"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="neumorphism"] button.ghost,
+html[data-skill="neumorphism"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="neumorphism"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="neumorphism"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="neumorphism"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="pacman"] {
+  --paper: #F7F5F2;
+  --surface: #000000;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #2A3FE5;
+  --accent-2: #F4B9B0;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Press Start 2P", ui-monospace, monospace;
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="pacman"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="pacman"] h1,
+html[data-skill="pacman"] h2,
+html[data-skill="pacman"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="pacman"] h1 { font-size: var(--heading-size); }
+html[data-skill="pacman"] .eyebrow,
+html[data-skill="pacman"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="pacman"] .panel,
+html[data-skill="pacman"] .frame,
+html[data-skill="pacman"] input,
+html[data-skill="pacman"] textarea,
+html[data-skill="pacman"] select,
+html[data-skill="pacman"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="pacman"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="pacman"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="pacman"] button.ghost,
+html[data-skill="pacman"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="pacman"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="pacman"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="pacman"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="paper"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #111111;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "PT Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="paper"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="paper"] h1,
+html[data-skill="paper"] h2,
+html[data-skill="paper"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="paper"] h1 { font-size: var(--heading-size); }
+html[data-skill="paper"] .eyebrow,
+html[data-skill="paper"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="paper"] .panel,
+html[data-skill="paper"] .frame,
+html[data-skill="paper"] input,
+html[data-skill="paper"] textarea,
+html[data-skill="paper"] select,
+html[data-skill="paper"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="paper"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="paper"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="paper"] button.ghost,
+html[data-skill="paper"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="paper"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="paper"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="paper"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="paper"] body {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 28%);
+}
+
+
+html[data-skill="perspective"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #00BD7D;
+  --accent-2: #00BD7D;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="perspective"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="perspective"] h1,
+html[data-skill="perspective"] h2,
+html[data-skill="perspective"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="perspective"] h1 { font-size: var(--heading-size); }
+html[data-skill="perspective"] .eyebrow,
+html[data-skill="perspective"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="perspective"] .panel,
+html[data-skill="perspective"] .frame,
+html[data-skill="perspective"] input,
+html[data-skill="perspective"] textarea,
+html[data-skill="perspective"] select,
+html[data-skill="perspective"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="perspective"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="perspective"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="perspective"] button.ghost,
+html[data-skill="perspective"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="perspective"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="perspective"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="perspective"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="power"] {
+  --paper: #FAFAFA;
+  --surface: #000000;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #FAFAFA;
+  --accent-2: #FAFAFA;
+  --on-accent: #111111;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 3.4rem;
+  --page-background: #FAFAFA;
+}
+html[data-skill="power"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="power"] h1,
+html[data-skill="power"] h2,
+html[data-skill="power"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="power"] h1 { font-size: var(--heading-size); }
+html[data-skill="power"] .eyebrow,
+html[data-skill="power"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="power"] .panel,
+html[data-skill="power"] .frame,
+html[data-skill="power"] input,
+html[data-skill="power"] textarea,
+html[data-skill="power"] select,
+html[data-skill="power"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="power"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="power"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="power"] button.ghost,
+html[data-skill="power"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="power"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="power"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="power"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="premium"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="premium"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="premium"] h1,
+html[data-skill="premium"] h2,
+html[data-skill="premium"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="premium"] h1 { font-size: var(--heading-size); }
+html[data-skill="premium"] .eyebrow,
+html[data-skill="premium"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="premium"] .panel,
+html[data-skill="premium"] .frame,
+html[data-skill="premium"] input,
+html[data-skill="premium"] textarea,
+html[data-skill="premium"] select,
+html[data-skill="premium"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="premium"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="premium"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="premium"] button.ghost,
+html[data-skill="premium"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="premium"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="premium"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="premium"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="professional"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #FECE14;
+  --accent-2: #000000;
+  --on-accent: #111111;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="professional"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="professional"] h1,
+html[data-skill="professional"] h2,
+html[data-skill="professional"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="professional"] h1 { font-size: var(--heading-size); }
+html[data-skill="professional"] .eyebrow,
+html[data-skill="professional"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="professional"] .panel,
+html[data-skill="professional"] .frame,
+html[data-skill="professional"] input,
+html[data-skill="professional"] textarea,
+html[data-skill="professional"] select,
+html[data-skill="professional"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="professional"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="professional"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="professional"] button.ghost,
+html[data-skill="professional"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="professional"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="professional"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="professional"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="pulse"] {
+  --paper: #F7F5F2;
+  --surface: #FDBA74;
+  --ink: #EA580C;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #EA580B;
+  --accent-2: #F59E0B;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: 6px 6px 0 #EA580C;
+  --border: 3px solid #EA580C;
+  --font-body: "Limelight", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Limelight", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="pulse"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="pulse"] h1,
+html[data-skill="pulse"] h2,
+html[data-skill="pulse"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="pulse"] h1 { font-size: var(--heading-size); }
+html[data-skill="pulse"] .eyebrow,
+html[data-skill="pulse"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="pulse"] .panel,
+html[data-skill="pulse"] .frame,
+html[data-skill="pulse"] input,
+html[data-skill="pulse"] textarea,
+html[data-skill="pulse"] select,
+html[data-skill="pulse"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="pulse"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="pulse"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="pulse"] button.ghost,
+html[data-skill="pulse"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="pulse"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="pulse"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="pulse"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="refined"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 2px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.08em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="refined"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="refined"] h1,
+html[data-skill="refined"] h2,
+html[data-skill="refined"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="refined"] h1 { font-size: var(--heading-size); }
+html[data-skill="refined"] .eyebrow,
+html[data-skill="refined"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="refined"] .panel,
+html[data-skill="refined"] .frame,
+html[data-skill="refined"] input,
+html[data-skill="refined"] textarea,
+html[data-skill="refined"] select,
+html[data-skill="refined"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="refined"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="refined"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="refined"] button.ghost,
+html[data-skill="refined"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="refined"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="refined"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="refined"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="retro"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Macondo", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Macondo", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="retro"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="retro"] h1,
+html[data-skill="retro"] h2,
+html[data-skill="retro"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="retro"] h1 { font-size: var(--heading-size); }
+html[data-skill="retro"] .eyebrow,
+html[data-skill="retro"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="retro"] .panel,
+html[data-skill="retro"] .frame,
+html[data-skill="retro"] input,
+html[data-skill="retro"] textarea,
+html[data-skill="retro"] select,
+html[data-skill="retro"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="retro"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="retro"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="retro"] button.ghost,
+html[data-skill="retro"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="retro"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="retro"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="retro"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="riso"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #F237A1;
+  --accent-2: #2C40A7;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Space Grotesk", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="riso"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="riso"] h1,
+html[data-skill="riso"] h2,
+html[data-skill="riso"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="riso"] h1 { font-size: var(--heading-size); }
+html[data-skill="riso"] .eyebrow,
+html[data-skill="riso"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="riso"] .panel,
+html[data-skill="riso"] .frame,
+html[data-skill="riso"] input,
+html[data-skill="riso"] textarea,
+html[data-skill="riso"] select,
+html[data-skill="riso"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="riso"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="riso"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="riso"] button.ghost,
+html[data-skill="riso"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="riso"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="riso"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="riso"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="roku"] {
+  --paper: #F7F5F2;
+  --surface: rgba(255,255,255,.62);
+  --ink: #09090b;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #9333ea;
+  --accent-2: #a855f7;
+  --on-accent: #FFFFFF;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --ok: #10b981;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: 0 10px 30px rgba(20,20,40,.08);
+  --border: 1px solid rgba(255,255,255,.7);
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: linear-gradient(135deg, #F7F5F2, #9333ea22 45%, #a855f7);
+}
+html[data-skill="roku"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="roku"] h1,
+html[data-skill="roku"] h2,
+html[data-skill="roku"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="roku"] h1 { font-size: var(--heading-size); }
+html[data-skill="roku"] .eyebrow,
+html[data-skill="roku"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="roku"] .panel,
+html[data-skill="roku"] .frame,
+html[data-skill="roku"] input,
+html[data-skill="roku"] textarea,
+html[data-skill="roku"] select,
+html[data-skill="roku"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="roku"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="roku"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="roku"] button.ghost,
+html[data-skill="roku"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="roku"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="roku"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="roku"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="roku"] .panel {
+  backdrop-filter: blur(16px);
+}
+
+
+html[data-skill="sega"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #4502FF;
+  --accent-2: #FFDA14;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "VT323", ui-monospace, monospace;
+  --font-display: "VT323", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="sega"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="sega"] h1,
+html[data-skill="sega"] h2,
+html[data-skill="sega"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="sega"] h1 { font-size: var(--heading-size); }
+html[data-skill="sega"] .eyebrow,
+html[data-skill="sega"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="sega"] .panel,
+html[data-skill="sega"] .frame,
+html[data-skill="sega"] input,
+html[data-skill="sega"] textarea,
+html[data-skill="sega"] select,
+html[data-skill="sega"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="sega"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="sega"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="sega"] button.ghost,
+html[data-skill="sega"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="sega"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="sega"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="sega"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="shadcn"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #000000;
+  --accent-2: #111111;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Geist", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Geist", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="shadcn"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="shadcn"] h1,
+html[data-skill="shadcn"] h2,
+html[data-skill="shadcn"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="shadcn"] h1 { font-size: var(--heading-size); }
+html[data-skill="shadcn"] .eyebrow,
+html[data-skill="shadcn"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="shadcn"] .panel,
+html[data-skill="shadcn"] .frame,
+html[data-skill="shadcn"] input,
+html[data-skill="shadcn"] textarea,
+html[data-skill="shadcn"] select,
+html[data-skill="shadcn"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="shadcn"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="shadcn"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="shadcn"] button.ghost,
+html[data-skill="shadcn"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="shadcn"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="shadcn"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="shadcn"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="sketch"] {
+  --paper: #F4EDE0;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #1DAD97;
+  --accent-2: #F4EDE0;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Delicious Handrawn", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Delicious Handrawn", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F4EDE0;
+}
+html[data-skill="sketch"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="sketch"] h1,
+html[data-skill="sketch"] h2,
+html[data-skill="sketch"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="sketch"] h1 { font-size: var(--heading-size); }
+html[data-skill="sketch"] .eyebrow,
+html[data-skill="sketch"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="sketch"] .panel,
+html[data-skill="sketch"] .frame,
+html[data-skill="sketch"] input,
+html[data-skill="sketch"] textarea,
+html[data-skill="sketch"] select,
+html[data-skill="sketch"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="sketch"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="sketch"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="sketch"] button.ghost,
+html[data-skill="sketch"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="sketch"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="sketch"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="sketch"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="sketch"] body {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 28%);
+}
+
+
+html[data-skill="skeumorphism"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #FA3C00;
+  --accent-2: #F08321;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 0 rgba(0,0,0,.18);
+  --border: 1px solid #D5D1CB;
+  --font-body: "Roboto", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Germania One", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="skeumorphism"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="skeumorphism"] h1,
+html[data-skill="skeumorphism"] h2,
+html[data-skill="skeumorphism"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="skeumorphism"] h1 { font-size: var(--heading-size); }
+html[data-skill="skeumorphism"] .eyebrow,
+html[data-skill="skeumorphism"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="skeumorphism"] .panel,
+html[data-skill="skeumorphism"] .frame,
+html[data-skill="skeumorphism"] input,
+html[data-skill="skeumorphism"] textarea,
+html[data-skill="skeumorphism"] select,
+html[data-skill="skeumorphism"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="skeumorphism"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="skeumorphism"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="skeumorphism"] button.ghost,
+html[data-skill="skeumorphism"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="skeumorphism"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="skeumorphism"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="skeumorphism"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="sleek"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="sleek"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="sleek"] h1,
+html[data-skill="sleek"] h2,
+html[data-skill="sleek"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="sleek"] h1 { font-size: var(--heading-size); }
+html[data-skill="sleek"] .eyebrow,
+html[data-skill="sleek"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="sleek"] .panel,
+html[data-skill="sleek"] .frame,
+html[data-skill="sleek"] input,
+html[data-skill="sleek"] textarea,
+html[data-skill="sleek"] select,
+html[data-skill="sleek"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="sleek"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="sleek"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="sleek"] button.ghost,
+html[data-skill="sleek"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="sleek"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="sleek"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="sleek"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="spacious"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Open Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="spacious"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="spacious"] h1,
+html[data-skill="spacious"] h2,
+html[data-skill="spacious"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="spacious"] h1 { font-size: var(--heading-size); }
+html[data-skill="spacious"] .eyebrow,
+html[data-skill="spacious"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="spacious"] .panel,
+html[data-skill="spacious"] .frame,
+html[data-skill="spacious"] input,
+html[data-skill="spacious"] textarea,
+html[data-skill="spacious"] select,
+html[data-skill="spacious"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="spacious"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="spacious"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="spacious"] button.ghost,
+html[data-skill="spacious"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="spacious"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="spacious"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="spacious"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="square"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Google Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Google Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Anonymous Pro", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="square"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="square"] h1,
+html[data-skill="square"] h2,
+html[data-skill="square"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="square"] h1 { font-size: var(--heading-size); }
+html[data-skill="square"] .eyebrow,
+html[data-skill="square"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="square"] .panel,
+html[data-skill="square"] .frame,
+html[data-skill="square"] input,
+html[data-skill="square"] textarea,
+html[data-skill="square"] select,
+html[data-skill="square"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="square"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="square"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="square"] button.ghost,
+html[data-skill="square"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="square"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="square"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="square"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="stitch"] {
+  --paper: #F7F5F2;
+  --surface: #EDEADE;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #072C2C;
+  --accent-2: #FF5F03;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Ubuntu", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Oswald", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="stitch"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="stitch"] h1,
+html[data-skill="stitch"] h2,
+html[data-skill="stitch"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="stitch"] h1 { font-size: var(--heading-size); }
+html[data-skill="stitch"] .eyebrow,
+html[data-skill="stitch"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="stitch"] .panel,
+html[data-skill="stitch"] .frame,
+html[data-skill="stitch"] input,
+html[data-skill="stitch"] textarea,
+html[data-skill="stitch"] select,
+html[data-skill="stitch"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="stitch"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="stitch"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="stitch"] button.ghost,
+html[data-skill="stitch"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="stitch"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="stitch"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="stitch"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="storytelling"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #3B82F6;
+  --accent-2: #8B5CF6;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 2px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Abril Fatface", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.08em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="storytelling"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="storytelling"] h1,
+html[data-skill="storytelling"] h2,
+html[data-skill="storytelling"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="storytelling"] h1 { font-size: var(--heading-size); }
+html[data-skill="storytelling"] .eyebrow,
+html[data-skill="storytelling"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="storytelling"] .panel,
+html[data-skill="storytelling"] .frame,
+html[data-skill="storytelling"] input,
+html[data-skill="storytelling"] textarea,
+html[data-skill="storytelling"] select,
+html[data-skill="storytelling"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="storytelling"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="storytelling"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="storytelling"] button.ghost,
+html[data-skill="storytelling"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="storytelling"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="storytelling"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="storytelling"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="terracotta"] {
+  --paper: #F3E9D8;
+  --surface: #FFFFFF;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #C56A3C;
+  --accent-2: #F3E9D8;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F3E9D8;
+}
+html[data-skill="terracotta"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="terracotta"] h1,
+html[data-skill="terracotta"] h2,
+html[data-skill="terracotta"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="terracotta"] h1 { font-size: var(--heading-size); }
+html[data-skill="terracotta"] .eyebrow,
+html[data-skill="terracotta"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="terracotta"] .panel,
+html[data-skill="terracotta"] .frame,
+html[data-skill="terracotta"] input,
+html[data-skill="terracotta"] textarea,
+html[data-skill="terracotta"] select,
+html[data-skill="terracotta"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="terracotta"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="terracotta"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="terracotta"] button.ghost,
+html[data-skill="terracotta"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="terracotta"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="terracotta"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="terracotta"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-skill="terracotta"] body {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 28%);
+}
+
+
+html[data-skill="tetris"] {
+  --paper: #7107E7;
+  --surface: #171b24;
+  --ink: #F4F7FB;
+  --muted: #C5CED8;
+  --line: #3A4354;
+  --accent: #1C202B;
+  --accent-2: #7107E7;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #3A4354;
+  --font-body: "Bangers", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Bangers", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #7107E7;
+}
+html[data-skill="tetris"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="tetris"] h1,
+html[data-skill="tetris"] h2,
+html[data-skill="tetris"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="tetris"] h1 { font-size: var(--heading-size); }
+html[data-skill="tetris"] .eyebrow,
+html[data-skill="tetris"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="tetris"] .panel,
+html[data-skill="tetris"] .frame,
+html[data-skill="tetris"] input,
+html[data-skill="tetris"] textarea,
+html[data-skill="tetris"] select,
+html[data-skill="tetris"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="tetris"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="tetris"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="tetris"] button.ghost,
+html[data-skill="tetris"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="tetris"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="tetris"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="tetris"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="vibrant"] {
+  --paper: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #2F281D;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #7C61D4;
+  --accent-2: #EAAE87;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 8px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Noto Sans", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Fascinate", Impact, Haettenschweiler, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: linear-gradient(135deg, #F7F5F2, #7C61D422 45%, #EAAE87);
+}
+html[data-skill="vibrant"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="vibrant"] h1,
+html[data-skill="vibrant"] h2,
+html[data-skill="vibrant"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="vibrant"] h1 { font-size: var(--heading-size); }
+html[data-skill="vibrant"] .eyebrow,
+html[data-skill="vibrant"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="vibrant"] .panel,
+html[data-skill="vibrant"] .frame,
+html[data-skill="vibrant"] input,
+html[data-skill="vibrant"] textarea,
+html[data-skill="vibrant"] select,
+html[data-skill="vibrant"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="vibrant"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="vibrant"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="vibrant"] button.ghost,
+html[data-skill="vibrant"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="vibrant"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="vibrant"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="vibrant"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+html[data-skill="vintage"] {
+  --paper: #F7F5F2;
+  --surface: #C0C0C0;
+  --ink: #000000;
+  --muted: #4B5563;
+  --line: #D5D1CB;
+  --accent: #008080;
+  --accent-2: #C0C0C0;
+  --on-accent: #FFFFFF;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius: 0px;
+  --space: 8px;
+  --shadow: none;
+  --border: 1px solid #D5D1CB;
+  --font-body: "Silkscreen", ui-monospace, monospace;
+  --font-display: "Silkscreen", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking: 0.02em;
+  --heading-size: 2.4rem;
+  --page-background: #F7F5F2;
+}
+html[data-skill="vintage"] body {
+  background: var(--page-background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+html[data-skill="vintage"] h1,
+html[data-skill="vintage"] h2,
+html[data-skill="vintage"] h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+html[data-skill="vintage"] h1 { font-size: var(--heading-size); }
+html[data-skill="vintage"] .eyebrow,
+html[data-skill="vintage"] .note-preview {
+  font-family: var(--font-mono);
+}
+html[data-skill="vintage"] .panel,
+html[data-skill="vintage"] .frame,
+html[data-skill="vintage"] input,
+html[data-skill="vintage"] textarea,
+html[data-skill="vintage"] select,
+html[data-skill="vintage"] button {
+  border-radius: var(--radius);
+}
+html[data-skill="vintage"] .panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+html[data-skill="vintage"] button:not([data-seek]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border);
+  min-height: 44px;
+}
+html[data-skill="vintage"] button.ghost,
+html[data-skill="vintage"] button.nav {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-skill="vintage"] button.nav.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-skill="vintage"] button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+html[data-skill="vintage"] .eyebrow {
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+

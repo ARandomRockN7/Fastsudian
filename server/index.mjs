@@ -813,6 +813,7 @@ const server = http.createServer(async (req, res) => {
         ".html": "text/html; charset=utf-8",
         ".js": "text/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8",
+        ".json": "application/json; charset=utf-8",
         ".svg": "image/svg+xml",
       };
       send(res, 200, await readFile(filePath), { "content-type": types[ext] || "application/octet-stream" });
