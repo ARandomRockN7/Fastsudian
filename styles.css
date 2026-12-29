@@ -11,6 +11,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font: 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, serif;
