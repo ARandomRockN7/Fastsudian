@@ -92,6 +92,7 @@ let previousMarkdown = "";
 let sampleChatgptResult = "";
 let previewMode = "rendered";
 let generatedMarkdown = "";
+let noteGeneration = 0;
 let pendingProposal = null;
 let lastTranscript = "";
 let abDrafts = null;
@@ -380,6 +381,7 @@ async function writeNote(extra = {}) {
     const data = await writeNoteRequest(extra);
     lastNote = data;
     generatedMarkdown = data.markdown;
+    noteGeneration += 1;
     lastTranscript = transcriptInput.value;
     pendingProposal = null;
     proposalWrap.hidden = true;
@@ -596,7 +598,7 @@ function rememberEdit(beforeMarkdown, afterMarkdown, reason = currentEditReason(
   const noted = oneLineReason(reason);
   const kind = shortenedSummaryKind(beforeMarkdown, afterMarkdown);
   const last = edits[edits.length - 1];
-  if (last && last.title === title && last.before === before && last.after === after) {
+  if (last && last.title === title && last.before === before && last.after === after && last.generation === noteGeneration) {
     let changed = false;
     if (noted && !oneLineReason(last.reason)) {
       last.reason = noted;
@@ -620,6 +622,7 @@ function rememberEdit(beforeMarkdown, afterMarkdown, reason = currentEditReason(
     after,
     reason: noted,
     kind,
+    generation: noteGeneration,
     markdown: afterMarkdown,
   });
   localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
