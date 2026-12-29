@@ -184,13 +184,30 @@ async function runHeldOutEval() {
   return blocks.length;
 }
 
+function narrowPreview() {
+  return window.matchMedia("(max-width: 900px)").matches;
+}
+
+function syncPropertiesFold() {
+  const fold = renderedPreview.querySelector(".properties-fold");
+  if (!fold) return;
+  fold.open = !narrowPreview();
+}
+
 function showPreview(markdown) {
   lastNote = { ...(lastNote || {}), markdown };
   sourcePreview.value = markdown;
   renderedPreview.innerHTML = renderNoteHtml(markdown);
   previewEmpty.hidden = true;
   renderedPreview.hidden = false;
+  syncPropertiesFold();
   setPreviewMode(previewMode);
+}
+
+function revealNarrowSummary() {
+  if (!narrowPreview()) return;
+  const title = renderedPreview.querySelector("h1");
+  (title || previewWrap).scrollIntoView({ block: "start" });
 }
 
 function missingTranscriptMessage() {
@@ -300,9 +317,7 @@ async function writeNote(extra = {}) {
       copyPromptBtn.disabled = false;
     }
     showPreview(data.markdown);
-    if (window.matchMedia("(max-width: 900px)").matches) {
-      previewWrap.scrollIntoView({ block: "start" });
-    }
+    revealNarrowSummary();
     setStatus(formStatus, data.message, data.openai === "missing" && data.source === "fallback" ? "error" : "ok");
   } catch (err) {
     setStatus(formStatus, err.message, "error");
@@ -312,6 +327,7 @@ async function writeNote(extra = {}) {
   }
 }
 
+window.addEventListener("resize", syncPropertiesFold);
 modeInputs.forEach((input) => input.addEventListener("change", syncMode));
 syncMode();
 loadBrain().catch((err) => setStatus(formStatus, err.message, "error"));

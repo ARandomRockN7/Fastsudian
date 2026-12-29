@@ -62,11 +62,14 @@ export function renderNoteHtml(markdown) {
   const lines = body.split("\n");
   const html = [];
   if (props.length) {
+    html.push('<details class="properties-fold" open>');
+    html.push("<summary>Properties</summary>");
     html.push('<dl class="properties">');
     for (const prop of props) {
       html.push(`<div><dt>${escapeHtml(prop.key)}</dt><dd>${escapeHtml(prop.value)}</dd></div>`);
     }
     html.push("</dl>");
+    html.push("</details>");
   }
 
   let i = 0;
