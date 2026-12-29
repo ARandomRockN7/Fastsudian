@@ -4,7 +4,7 @@ import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
 import { applyProposal } from "./lib/propose.mjs";
-import { editLogMarkdown, editLogRows, formatLogTime, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
+import { editLogMarkdown, editLogRows, formatLogTime, oneLineReason, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -42,6 +42,7 @@ const brainCancelBtn = document.querySelector("#brain-cancel-btn");
 const viewRenderedBtn = document.querySelector("#view-rendered-btn");
 const viewSourceBtn = document.querySelector("#view-source-btn");
 const saveEditsBtn = document.querySelector("#save-edits-btn");
+const editReasonInput = document.querySelector("#edit-reason");
 const proposeBtn = document.querySelector("#propose-btn");
 const checklistBtn = document.querySelector("#checklist-btn");
 const checklistWrap = document.querySelector("#checklist-wrap");
@@ -519,19 +520,32 @@ function noteTitle() {
   return lastNote?.title || titleInput.value.trim() || "Untitled note";
 }
 
-function rememberEdit(beforeMarkdown, afterMarkdown) {
+function currentEditReason() {
+  return oneLineReason(editReasonInput?.value);
+}
+
+function rememberEdit(beforeMarkdown, afterMarkdown, reason = currentEditReason()) {
   const edits = readJson(EDIT_KEY, []);
   const before = summaryExcerpt(beforeMarkdown);
   const after = summaryExcerpt(afterMarkdown);
   const title = noteTitle();
+  const noted = oneLineReason(reason);
   const last = edits[edits.length - 1];
-  if (last && last.title === title && last.before === before && last.after === after) return;
+  if (last && last.title === title && last.before === before && last.after === after) {
+    if (noted && !oneLineReason(last.reason)) {
+      last.reason = noted;
+      localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
+      renderLogs();
+    }
+    return;
+  }
   edits.push({
     id: `${Date.now()}-${edits.length}`,
     savedAt: new Date().toISOString(),
     title,
     before,
     after,
+    reason: noted,
     markdown: afterMarkdown,
   });
   localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
@@ -559,7 +573,14 @@ function renderLogList(list, rows, emptyText, describe, onDelete) {
     button.type = "button";
     button.textContent = "Delete";
     button.addEventListener("click", () => onDelete(index, row));
-    item.append(title, detail, meta, button);
+    item.append(title, detail);
+    if (row.reason) {
+      const reason = document.createElement("span");
+      reason.className = "log-reason";
+      reason.textContent = `Reason: ${row.reason}`;
+      item.append(reason);
+    }
+    item.append(meta, button);
     list.append(item);
   });
 }
@@ -569,6 +590,7 @@ function renderLogs() {
     ...entry,
     title: entry.title || "Untitled note",
     detail: `Before: ${entry.before || summaryExcerpt(entry.markdown)} After: ${entry.after || summaryExcerpt(entry.markdown)}`,
+    reason: oneLineReason(entry.reason),
   }));
   const prefs = readJson(PREF_KEY, []).map((entry) => ({
     ...entry,
@@ -686,6 +708,7 @@ saveEditsBtn.addEventListener("click", () => {
   }
   showPreview(markdown);
   rememberEdit(generatedMarkdown || markdown, markdown);
+  if (editReasonInput) editReasonInput.value = "";
   setStatus(formStatus, "Saved your preview edits in this browser. Download writes the edited note.", "ok");
 });
 
@@ -696,13 +719,15 @@ proposeBtn.addEventListener("click", () => {
     return;
   }
   showPreview(edited);
-  if (generatedMarkdown && edited && generatedMarkdown !== edited) rememberEdit(generatedMarkdown, edited);
+  const reason = currentEditReason();
+  if (generatedMarkdown && edited && generatedMarkdown !== edited) rememberEdit(generatedMarkdown, edited, reason);
   const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
   const proposal = proposeBrainUpdate({
     original: generatedMarkdown,
     edited,
     brain: currentBrain(),
     editLog: edits,
+    reason,
   });
   showProposal(proposal);
   setStatus(

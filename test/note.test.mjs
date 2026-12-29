@@ -725,6 +725,8 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(html, /<h3>Proposed rule<\/h3>/);
   assert.match(html, /id="proposal-current"/);
   assert.match(css, /\.proposal-compare/);
+  assert.match(html, /id="edit-reason"/);
+  assert.match(html, /Reason for this edit, optional/);
   assert.match(html, /<h2>Edit log<\/h2>/);
   assert.match(html, /<h2>Preference log<\/h2>/);
   assert.match(html, /id="edit-log"/);
@@ -756,6 +758,8 @@ test("brain logs keep a short before and after and the winning draft", () => {
   const restoredEdits = parseEditLog(edits);
   assert.equal(restoredEdits[0].title, "Classroom talk");
   assert.equal(restoredEdits[0].after, "Xylem carries water.");
+  assert.equal(restoredEdits[0].reason, "");
+  assert.equal(edits.includes("Reason:"), false);
   const restoredPrefs = parsePreferenceLog(prefs);
   assert.equal(restoredPrefs[0].winner, "A");
   assert.deepEqual(parseEditLog("# Edit log\n\nNo note edits yet.\n"), []);
@@ -768,6 +772,53 @@ test("brain logs keep a short before and after and the winning draft", () => {
   assert.match(pacific, /PM/);
   assert.match(pacific, /P[DS]T|PT/);
   assert.equal(pacific.includes("2:15"), false);
+});
+
+test("an optional edit reason is logged, restored, and read by the next proposal", () => {
+  const withReason = editLogMarkdown([
+    {
+      title: "Classroom talk",
+      savedAt: "2026-12-29T02:10:00.000Z",
+      before: "Xylem carries water. Leaves lose water. Dry soil slows the pull.",
+      after: "Xylem carries water.",
+      reason: "Summary was too long.",
+    },
+    {
+      title: "Classroom talk",
+      savedAt: "2026-12-29T02:12:00.000Z",
+      before: "Xylem carries water.",
+      after: "Xylem carries water upward.",
+    },
+  ]);
+  assert.match(withReason, /Reason: Summary was too long\./);
+  assert.equal(withReason.split("Reason:").length, 2);
+  const restored = parseEditLog(withReason);
+  assert.equal(restored[0].reason, "Summary was too long.");
+  assert.equal(restored[1].reason, "");
+  const proposal = proposeBrainUpdate({
+    original: "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n",
+    edited: "## Summary\n\nOne.\n\n## Key ideas\n\n- A\n",
+    brain: defaultBrain(),
+    editLog: restored,
+    reason: "Summary was too long.",
+  });
+  assert.match(proposal.message, /You noted: “Summary was too long\.”/);
+  const brain = defaultBrain();
+  const beforeGuide = brain.styleGuide;
+  proposeBrainUpdate({
+    original: "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n",
+    edited: "## Summary\n\nOne.\n\n## Key ideas\n\n- A\n",
+    brain,
+    reason: "Summary was too long.",
+  });
+  assert.equal(brain.styleGuide, beforeGuide);
+  const silent = proposeBrainUpdate({
+    original: "## Summary\n\nOne. Two. Three.\n\n## Key ideas\n\n- A\n",
+    edited: "## Summary\n\nOne.\n\n## Key ideas\n\n- A\n",
+    brain: defaultBrain(),
+    editLog: [restored[1]],
+  });
+  assert.equal(silent.message.includes("You noted:"), false);
 });
 
 test("TED definition uses the transcript line that states it", async () => {

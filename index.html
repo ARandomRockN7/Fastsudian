@@ -76,6 +76,10 @@
             <li><button type="button" id="save-edits-btn">Save edits</button></li>
             <li><button type="button" id="download-btn">Download</button></li>
           </ol>
+          <label class="edit-reason" for="edit-reason">
+            Reason for this edit, optional
+            <input id="edit-reason" type="text" maxlength="160" placeholder="Optional one-line reason" />
+          </label>
           <p id="form-status" class="status" role="status" aria-live="polite"></p>
           <div class="actions secondary-actions">
             <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
@@ -174,7 +178,7 @@
 
       <section id="edit-log-wrap">
         <h2>Edit log</h2>
-        <p class="hint">Note edits stay in this browser. Each row shows the note title, a short before-and-after, and the time. Download brain includes this log.</p>
+        <p class="hint">Note edits stay in this browser. Each row shows the note title, a short before-and-after, the time, and the reason if you typed one. Download brain includes this log.</p>
         <ul id="edit-log" class="log-list"></ul>
       </section>
 
