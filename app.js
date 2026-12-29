@@ -1,5 +1,5 @@
 import { renderCompareHtml, renderNoteHtml } from "./preview.js";
-import { goldExampleCompare, proposeBrainUpdate, sectionBody, sentenceCount } from "./lib/propose.mjs";
+import { goldExampleCompare, proposeBrainUpdate, sectionBody, sentenceCount, templateHeadingCompare } from "./lib/propose.mjs";
 import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
@@ -757,30 +757,34 @@ function currentRuleText(proposal) {
     return line || "No summary rule is set.";
   }
   if (proposal.kind === "template") {
-    if (proposal.from) return `## ${proposal.from}`;
+    if (proposal.from) return templateHeadingCompare(proposal).current;
     return brain.noteTemplate;
   }
   if (proposal.kind === "example") return goldExampleCompare(brain.goldExamples, proposal.note).current;
   return "";
 }
 
-function setProposalLabels(kind) {
+function setProposalLabels(proposal) {
+  const kind = proposal?.kind || proposal;
   const gold = kind === "example";
-  if (proposalCurrentLabel) proposalCurrentLabel.textContent = gold ? "Current gold example" : "Current rule";
-  if (proposalProposedLabel) proposalProposedLabel.textContent = gold ? "Proposed gold example" : "Proposed rule";
-  proposalEdit.setAttribute("aria-label", gold ? "Proposed gold example" : "Proposed rule");
+  const heading = kind === "template" && proposal?.from;
+  const current = gold ? "Current gold example" : heading ? "Current heading" : "Current rule";
+  const proposed = gold ? "Proposed gold example" : heading ? "Proposed heading" : "Proposed rule";
+  if (proposalCurrentLabel) proposalCurrentLabel.textContent = current;
+  if (proposalProposedLabel) proposalProposedLabel.textContent = proposed;
+  proposalEdit.setAttribute("aria-label", proposed);
 }
 
 function showProposal(proposal) {
   pendingProposal = proposal;
   proposalWrap.hidden = proposal.kind === "none";
   proposalMessage.textContent = proposal.message;
-  setProposalLabels(proposal.kind);
+  setProposalLabels(proposal);
   proposalCurrent.textContent = proposal.kind === "none" ? "" : currentRuleText(proposal);
   if (proposal.kind === "rule") proposalEdit.value = proposal.rule;
   else if (proposal.kind === "template") {
     proposalEdit.value = proposal.to
-      ? `Rename heading "${proposal.from}" to "${proposal.to}".`
+      ? templateHeadingCompare(proposal).proposed
       : proposal.proposedTemplate || currentBrain().noteTemplate;
   } else if (proposal.kind === "example") {
     proposalEdit.value = goldExampleCompare(currentBrain().goldExamples, proposal.note).proposed;

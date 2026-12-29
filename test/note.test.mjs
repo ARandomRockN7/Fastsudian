@@ -7,7 +7,7 @@ import { transcriptNote } from "../lib/note.mjs";
 import { buildNote } from "../lib/pipeline.mjs";
 import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
-import { applyProposal, goldExampleCompare, proposeBrainUpdate } from "../lib/propose.mjs";
+import { applyProposal, goldExampleCompare, proposeBrainUpdate, templateHeadingCompare } from "../lib/propose.mjs";
 import { goldBlocks, swapGoldFromLog } from "../lib/gold.mjs";
 import { evaluateNote } from "../lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
@@ -644,9 +644,14 @@ test("renamed heading proposes a template change", () => {
     brain: defaultBrain(),
   });
   assert.equal(proposal.kind, "template");
+  assert.equal(proposal.from, "Summary");
+  assert.equal(proposal.to, "Overview");
+  assert.deepEqual(templateHeadingCompare(proposal), { current: "Summary", proposed: "Overview" });
   const next = applyProposal(defaultBrain(), proposal);
   assert.match(next.noteTemplate, /## Overview/);
   assert.equal(next.noteTemplate.includes("## Summary"), false);
+  const editedHeading = applyProposal(defaultBrain(), proposal, "Overview");
+  assert.match(editedHeading.noteTemplate, /## Overview/);
 });
 
 test("checklist eval passes a fallback note and fails a broken one", async () => {
