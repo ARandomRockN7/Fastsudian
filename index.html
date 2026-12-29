@@ -135,6 +135,12 @@
           <textarea id="note-template" rows="14" aria-label="Note template"></textarea>
           <label for="gold-examples">Gold examples</label>
           <textarea id="gold-examples" rows="10" aria-label="Gold examples"></textarea>
+          <p class="hint">The compiled ChatGPT prompt uses only these active gold examples, at most five.</p>
+          <div id="gold-log-wrap">
+            <h3>Gold log</h3>
+            <p class="hint">Older gold examples stay here and stay out of the prompt. Swap one back into the five used in the prompt. The example that leaves the prompt stays in this log.</p>
+            <ul id="gold-log" class="log-list"></ul>
+          </div>
           <div class="actions brain-actions">
             <button type="button" id="save-brain-btn">Save brain</button>
             <button type="button" id="download-brain-btn">Download brain</button>

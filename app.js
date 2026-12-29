@@ -4,6 +4,7 @@ import { evaluateNote } from "./lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "./lib/ab.mjs";
 import { defaultEvalSet, normalizeEvalItem } from "./lib/evalset.mjs";
 import { applyProposal } from "./lib/propose.mjs";
+import { capActiveGold, goldBlocks, goldExampleLabel, goldExampleSummary, swapGoldFromLog } from "./lib/gold.mjs";
 import { editLogMarkdown, editLogRows, formatLogTime, localDateStamp, oneLineReason, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
 
 const form = document.querySelector("#note-form");
@@ -31,6 +32,7 @@ const renderResultBtn = document.querySelector("#render-result-btn");
 const styleGuideInput = document.querySelector("#style-guide");
 const noteTemplateInput = document.querySelector("#note-template");
 const goldExamplesInput = document.querySelector("#gold-examples");
+const goldLogList = document.querySelector("#gold-log");
 const saveBrainBtn = document.querySelector("#save-brain-btn");
 const downloadBrainBtn = document.querySelector("#download-brain-btn");
 const resetBrainBtn = document.querySelector("#reset-brain-btn");
@@ -83,6 +85,7 @@ const EDIT_KEY = "fastsudian.edits";
 const PREF_KEY = "fastsudian.preferences";
 const EVAL_KEY = "fastsudian.evalset";
 
+let goldLog = "";
 let lastNote = null;
 let uploadedName = "";
 let previousMarkdown = "";
@@ -103,7 +106,49 @@ function currentBrain() {
     styleGuide: styleGuideInput.value,
     noteTemplate: noteTemplateInput.value,
     goldExamples: goldExamplesInput.value,
+    goldLog,
   };
+}
+
+function persistBrain() {
+  localStorage.setItem(BRAIN_KEY, JSON.stringify(currentBrain()));
+}
+
+function applyGoldState(next) {
+  const capped = capActiveGold(next.goldExamples, next.goldLog);
+  goldExamplesInput.value = capped.goldExamples;
+  goldLog = capped.goldLog;
+  renderGoldLog();
+}
+
+function renderGoldLog() {
+  if (!goldLogList) return;
+  const blocks = goldBlocks(goldLog);
+  goldLogList.replaceChildren();
+  if (!blocks.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No inactive gold examples yet.";
+    goldLogList.append(empty);
+    return;
+  }
+  blocks.forEach((block, index) => {
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = goldExampleLabel(block);
+    const summary = document.createElement("span");
+    summary.className = "log-summary";
+    summary.textContent = goldExampleSummary(block) || "No summary saved.";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Swap into prompt";
+    button.addEventListener("click", () => {
+      applyGoldState(swapGoldFromLog(currentBrain(), index));
+      persistBrain();
+      setStatus(formStatus, "Swapped that gold example into the prompt. The example that left the prompt stayed in the gold log.", "ok");
+    });
+    item.append(title, summary, button);
+    goldLogList.append(item);
+  });
 }
 
 function setStatus(el, text, kind) {
@@ -269,6 +314,8 @@ async function loadBrain() {
   styleGuideInput.value = stored?.styleGuide || data.styleGuide || "";
   noteTemplateInput.value = stored?.noteTemplate || data.noteTemplate || "";
   goldExamplesInput.value = stored?.goldExamples || data.goldExamples || "";
+  goldLog = stored?.goldLog || data.goldLog || "";
+  applyGoldState({ goldExamples: goldExamplesInput.value, goldLog });
 }
 
 async function syncChatgptHelp() {
@@ -358,6 +405,7 @@ modeInputs.forEach((input) => input.addEventListener("change", syncMode));
 syncMode();
 syncChatgptHelp();
 renderLogs();
+renderGoldLog();
 loadBrain().catch((err) => setStatus(formStatus, err.message, "error"));
 renderEvalList();
 
@@ -442,7 +490,8 @@ renderResultBtn.addEventListener("click", async () => {
 });
 
 saveBrainBtn.addEventListener("click", () => {
-  localStorage.setItem(BRAIN_KEY, JSON.stringify(currentBrain()));
+  applyGoldState(currentBrain());
+  persistBrain();
   setStatus(formStatus, "Saved the style brain in this browser. Regenerating the held-out eval set…", "ok");
   runHeldOutEval()
     .then((count) => setStatus(formStatus, `Saved the style brain. Regenerated ${count} held-out note(s).`, "ok"))
@@ -470,6 +519,7 @@ function brainFileKind(name) {
   if (file.includes("edit-log") || file.includes("edit_log")) return "editLog";
   if (file.includes("preference-log") || file.includes("preference_log")) return "preferenceLog";
   if (file.includes("style-guide") || file.includes("style_guide")) return "styleGuide";
+  if (file.includes("gold-log") || file.includes("gold_log")) return "goldLog";
   if (file.includes("gold")) return "goldExamples";
   if (file.includes("note-template") || file.includes("template")) return "noteTemplate";
   return "";
@@ -494,6 +544,7 @@ brainConfirmBtn.addEventListener("click", async () => {
   restoreBrainFiles.value = "";
   if (action === "reset") {
     localStorage.removeItem(BRAIN_KEY);
+    goldLog = "";
     await loadBrain();
     setStatus(formStatus, "Restored the starter style brain.", "ok");
     return;
@@ -502,13 +553,16 @@ brainConfirmBtn.addEventListener("click", async () => {
     styleGuideInput.value = restored.styleGuide;
     noteTemplateInput.value = restored.noteTemplate;
     goldExamplesInput.value = restored.goldExamples;
-    localStorage.setItem(BRAIN_KEY, JSON.stringify(currentBrain()));
+    if (typeof restored.goldLog === "string") goldLog = restored.goldLog;
+    applyGoldState({ goldExamples: goldExamplesInput.value, goldLog });
+    persistBrain();
     if (restored.editLog) localStorage.setItem(EDIT_KEY, JSON.stringify(parseEditLog(restored.editLog).slice(-20)));
     if (restored.preferenceLog) localStorage.setItem(PREF_KEY, JSON.stringify(parsePreferenceLog(restored.preferenceLog).slice(-20)));
     renderLogs();
     const kept = [
       restored.editLog ? "" : "edit log",
       restored.preferenceLog ? "" : "preference log",
+      typeof restored.goldLog === "string" ? "" : "gold log",
     ].filter(Boolean);
     setStatus(
       formStatus,
@@ -620,6 +674,7 @@ downloadBrainBtn.addEventListener("click", () => {
   downloadText("fastsudian-style-guide.md", brain.styleGuide);
   downloadText("fastsudian-note-template.md", brain.noteTemplate);
   downloadText("fastsudian-gold-examples.md", brain.goldExamples);
+  downloadText("fastsudian-gold-log.md", brain.goldLog);
   downloadText("fastsudian-edit-log.md", editLogMarkdown(readJson(EDIT_KEY, [])));
   downloadText("fastsudian-preference-log.md", preferenceLogMarkdown(readJson(PREF_KEY, [])));
 });
@@ -651,6 +706,7 @@ restoreBrainFiles.addEventListener("change", async () => {
   const included = [
     restored.editLog ? "edit log" : "",
     restored.preferenceLog ? "preference log" : "",
+    typeof restored.goldLog === "string" ? "gold log" : "",
   ].filter(Boolean);
   askBrainConfirm(
     included.length
@@ -756,8 +812,8 @@ acceptProposalBtn.addEventListener("click", () => {
   const next = applyProposal(currentBrain(), pendingProposal, editedText);
   styleGuideInput.value = next.styleGuide;
   noteTemplateInput.value = next.noteTemplate;
-  goldExamplesInput.value = next.goldExamples;
-  localStorage.setItem(BRAIN_KEY, JSON.stringify(next));
+  applyGoldState(next);
+  persistBrain();
   const edits = JSON.parse(localStorage.getItem(EDIT_KEY) || "[]");
   edits.push({
     savedAt: new Date().toISOString(),
@@ -865,8 +921,8 @@ confirmGoldBtn.addEventListener("click", () => {
   );
   styleGuideInput.value = next.styleGuide;
   noteTemplateInput.value = next.noteTemplate;
-  goldExamplesInput.value = next.goldExamples;
-  localStorage.setItem(BRAIN_KEY, JSON.stringify(next));
+  applyGoldState(next);
+  persistBrain();
   abConfirm.hidden = true;
   pendingWinner = null;
   setStatus(formStatus, "Added the winning draft as a gold example. Regenerating the held-out eval set…", "ok");

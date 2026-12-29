@@ -8,6 +8,7 @@ import { buildNote } from "../lib/pipeline.mjs";
 import { missingTranscriptApiMessage } from "../lib/transcriptapi.mjs";
 import { compilePrompt, defaultBrain, parseChatgptResult } from "../lib/brain.mjs";
 import { applyProposal, goldExampleCompare, proposeBrainUpdate } from "../lib/propose.mjs";
+import { goldBlocks, swapGoldFromLog } from "../lib/gold.mjs";
 import { evaluateNote } from "../lib/eval.mjs";
 import { brainsForAb, preferenceEntry } from "../lib/ab.mjs";
 import { defaultEvalSet } from "../lib/evalset.mjs";
@@ -792,6 +793,10 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(html, /Reason for this edit, optional/);
   assert.match(html, /<h2>Edit log<\/h2>/);
   assert.match(html, /<h2>Preference log<\/h2>/);
+  assert.match(html, /<h3>Gold log<\/h3>/);
+  assert.match(html, /id="gold-log"/);
+  assert.match(app, /Swap into prompt/);
+  assert.match(app, /fastsudian-gold-log\.md/);
   assert.match(html, /id="edit-log"/);
   assert.match(html, /id="preference-log"/);
   assert.match(app, /fastsudian-edit-log\.md/);
@@ -980,6 +985,36 @@ test("TED definition uses the transcript line that states it", async () => {
     ].join("\n"),
   });
   assert.match(classroom.markdown, /\*\*Xylem:\*\* the tissue that carries that water upward 0:08/);
+});
+
+test("a sixth gold example stays in the gold log and can swap back into the prompt", () => {
+  let brain = defaultBrain();
+  const starter = brain.goldExamples;
+  for (let i = 1; i <= 5; i += 1) {
+    brain = applyProposal(
+      brain,
+      { kind: "example", label: `classroom gold ${i}.`, note: `## Summary\n\nKeep gold wording ${i}.\n\n## Key ideas\n\n- Xylem carries water 0:08\n` },
+      `## Summary\n\nKeep gold wording ${i}.\n\n## Key ideas\n\n- Xylem carries water 0:08\n`,
+    );
+  }
+  assert.equal(goldBlocks(brain.goldExamples).length, 5);
+  assert.equal(brain.goldExamples.includes("Do schools kill creativity"), false);
+  assert.match(brain.goldLog, /Do schools kill creativity/);
+  assert.match(brain.goldExamples, /Keep gold wording 5/);
+  const swapped = swapGoldFromLog(brain, 0);
+  assert.match(swapped.goldExamples, /Do schools kill creativity/);
+  assert.equal(goldBlocks(swapped.goldExamples).length, 5);
+  assert.match(swapped.goldLog, /Keep gold wording 1/);
+  assert.equal(swapped.goldExamples.includes("Keep gold wording 1"), false);
+  const prompt = compilePrompt({
+    brain: { ...brain, goldExamples: swapped.goldExamples, goldLog: swapped.goldLog },
+    title: "Classroom talk",
+    videoId: "",
+    cues: [{ start: 8, text: "Xylem is the tissue that carries that water upward." }],
+  });
+  assert.match(prompt, /Do schools kill creativity/);
+  assert.equal(prompt.includes("Keep gold wording 1"), false);
+  assert.equal(starter.includes("Keep gold wording 1"), false);
 });
 
 test("source does not fetch YouTube captions or ship Brain Brawl", async () => {

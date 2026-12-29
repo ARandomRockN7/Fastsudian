@@ -157,6 +157,9 @@ input[type="file"] {
 textarea { resize: vertical; min-height: 120px; }
 #transcript { min-height: 220px; }
 #style-guide, #gold-examples { min-height: 220px; }
+#gold-log-wrap { margin-top: 0.9rem; }
+#gold-log-wrap h3 { margin: 0 0 0.35rem; }
+#gold-log .log-summary { color: var(--ink); }
 #note-template { min-height: 280px; }
 #brain-wrap label { margin-top: 0.9rem; }
 .brain-confirm {
