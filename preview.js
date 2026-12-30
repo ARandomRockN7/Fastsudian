@@ -1,3 +1,5 @@
+import { locateSections } from "./lib/sections.mjs";
+
 function escapeHtml(value) {
   return String(value || "")
     .replace(/&/g, "&amp;")
@@ -39,11 +41,8 @@ function parseFrontmatter(markdown) {
 }
 
 function sectionBody(markdown, heading) {
-  const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = String(markdown || "")
-    .replace(/\r\n/g, "\n")
-    .match(new RegExp(`^## ${escaped}[ \\t]*\\n([\\s\\S]*?)(?=^## |\\Z)`, "m"));
-  return match ? match[1].trim() : "";
+  const sections = locateSections(markdown, heading);
+  return sections.length ? sections[0].body.trim() : "";
 }
 
 export function renderCompareHtml(markdown) {

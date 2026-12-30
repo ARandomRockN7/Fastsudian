@@ -82,8 +82,8 @@ test("rebuild keeps My notes", () => {
   });
   assert.equal(extractMyNotes(second.markdown), "Keep this sentence after rebuild.");
   assert.match(second.markdown, /iG9CE55wbtY&t=/);
-  assert.match(second.markdown, /OpenAI key missing/);
-  assert.match(second.markdown, /Transcript-only note\./);
+  assert.match(second.markdown, /Transcript only/);
+  assert.equal(second.markdown.includes("OpenAI key missing"), false);
   assert.equal(second.markdown.includes("OPENAI_API_KEY"), false);
 });
 
@@ -202,8 +202,9 @@ test("missing-key note and status stay short", async () => {
     title: "Classroom talk",
     transcript: "0:08\nXylem is the tissue that carries that water upward.\n",
   });
-  assert.equal(note.message, "OpenAI key missing. Transcript-only note.");
-  assert.match(note.markdown, /> \[!warning\] OpenAI key missing\n> Transcript-only note\./);
+  assert.equal(note.message, "Transcript only.");
+  assert.match(note.markdown, /> \[!note\] Transcript only\n> This note was written from the transcript\. No model was called\./);
+  assert.equal(note.markdown.includes("OpenAI key missing"), false);
   assert.equal(note.markdown.includes("Copy the compiled prompt into ChatGPT"), false);
 });
 
@@ -319,30 +320,36 @@ test("fallback does not ask for a definition the note does not contain", async (
   assert.equal(noteHasDefinition([], "creativity"), false);
 });
 
-test("TED fallback skips opening banter and keeps extractive key ideas", async () => {
-  const { readFile } = await import("node:fs/promises");
-  let transcript = "";
-  try {
-    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
-  } catch {
-    transcript = [
-      "0:02",
-      "Good morning. How are you?",
-      "0:08",
-      "I've been blown away by the whole thing.",
-      "0:18",
-      "There have been three themes running through the conference.",
-      "8:19",
-      "Every education system on earth has the same hierarchy of subjects.",
-      "12:48",
-      "My definition -- creativity is the process of having original ideas that have value.",
-      "18:05",
-      "We have to educate our children for a future we cannot see.",
-    ].join("\n");
-  }
+// Synthetic classroom exercise combining existing fixture excerpts and invented
+// teaching examples. Keep this composite separate from real video metadata.
+test("synthetic classroom fallback skips opening banter and keeps extractive key ideas", async () => {
+  const transcript = [
+    "0:02",
+    "Good morning. How are you?",
+    "0:08",
+    "I've been blown away by the whole thing.",
+    "0:18",
+    "There have been three themes running through the conference.",
+    "2:41",
+    "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
+    "2:49",
+    "Creativity now is as important in education as literacy, and we should treat it with the same status.",
+    "5:00",
+    "The first sketch is a record of the original idea.",
+    "8:19",
+    "Every education system on earth has the same hierarchy of subjects.",
+    "10:00",
+    "Classmates must share a draft before the group discussion.",
+    "12:48",
+    "My definition -- creativity is the process of having original ideas that have value.",
+    "15:15",
+    "The final project is a collection of our revised drawings.",
+    "18:05",
+    "We have to educate our children for a future we cannot see.",
+  ].join("\n");
   const note = await buildNote({
     mode: "manual",
-    youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
+    title: "Synthetic classroom exercise",
     transcript,
   });
   const summary = note.markdown.split("## Summary")[1].split("## ")[0];
@@ -362,12 +369,12 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
   assert.equal(/kids will take a chance/i.test(keyIdeas), false);
   const ideaLines = keyIdeas.split("\n").filter((item) => item.startsWith("- "));
   const contentionOpeners = ideaLines.filter((item) => /^- My contention\b/i.test(item));
-  assert.ok(contentionOpeners.length < 2, "two TED key ideas both open with My contention");
+  assert.ok(contentionOpeners.length < 2, "two key ideas both open with My contention");
   assert.match(keyIdeas, /all kids have tremendous talents, and we squander them, pretty ruthlessly/i);
   assert.match(keyIdeas, /creativity now is as important in education as literacy/i);
   assert.equal(/this gift wisely/i.test(keyIdeas), false);
   assert.equal(/scenarios that we've talked about/i.test(keyIdeas), false);
-  assert.ok(ideaLines.length >= 5, "TED note has fewer than five key ideas");
+  assert.ok(ideaLines.length >= 5, "classroom note has fewer than five key ideas");
   assert.match(note.markdown, /^## Links\b/m);
   assert.match(note.markdown, /^## Source\b/m);
   assert.match(note.markdown, /Transcript source: Pasted transcript\n/);
@@ -386,7 +393,8 @@ test("TED fallback skips opening banter and keeps extractive key ideas", async (
       assert.equal(haystack.includes(word), true, `key idea word missing from transcript: ${word}`);
     }
   }
-  const walkthrough = note.markdown.split("## Walkthrough")[1].split("## ")[0];
+  const walkthrough = note.markdown.split("## Walkthrough")[1].split("\n## ")[0];
+  assert.match(walkthrough, /^### /m);
   function walkthroughQuote(markdown) {
     const section = markdown.split("## Walkthrough")[1].split("\n## ")[0];
     const step = section.split("### ").find((part) => /hierarchy of subjects/i.test(part)) || "";
@@ -501,20 +509,14 @@ test("suggested links stay on terms the note already names", async () => {
   });
   assert.match(classroom.markdown, /## Links[\s\S]*\[\[Xylem\]\]/);
 
-  const { readFile } = await import("node:fs/promises");
-  let transcript = "";
-  try {
-    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
-  } catch {
-    transcript = [
-      "2:41",
-      "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
-      "8:19",
-      "Every education system on earth has the same hierarchy of subjects.",
-      "12:48",
-      "My definition -- creativity is the process of having original ideas that have value.",
-    ].join("\n");
-  }
+  const transcript = [
+    "2:41",
+    "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
+    "8:19",
+    "Every education system on earth has the same hierarchy of subjects.",
+    "12:48",
+    "My definition -- creativity is the process of having original ideas that have value.",
+  ].join("\n");
   const ted = await buildNote({
     mode: "manual",
     youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
@@ -545,22 +547,16 @@ test("suggested links stay on terms the note already names", async () => {
 });
 
 test("TED revisit questions stay tied to claims already in the note", async () => {
-  const { readFile } = await import("node:fs/promises");
-  let transcript = "";
-  try {
-    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
-  } catch {
-    transcript = [
-      "2:41",
-      "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
-      "2:49",
-      "Creativity now is as important in education as literacy, and we should treat it with the same status.",
-      "8:19",
-      "Every education system on earth has the same hierarchy of subjects.",
-      "12:48",
-      "My definition -- creativity is the process of having original ideas that have value.",
-    ].join("\n");
-  }
+  const transcript = [
+    "2:41",
+    "All kids have tremendous talents, and we squander them, pretty ruthlessly.",
+    "2:49",
+    "Creativity now is as important in education as literacy, and we should treat it with the same status.",
+    "8:19",
+    "Every education system on earth has the same hierarchy of subjects.",
+    "12:48",
+    "My definition -- creativity is the process of having original ideas that have value.",
+  ].join("\n");
   const note = await buildNote({
     mode: "manual",
     youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",
@@ -779,7 +775,7 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(html, /<h2>Note preview<\/h2>/);
   assert.match(html, /name="mode" value="manual" checked/);
   assert.match(html, /name="mode" value="automated"/);
-  const actions = ["Write note", "Copy ChatGPT prompt", "Paste result", "Save edits", "Download"];
+  const actions = ["Write note", "Copy ChatGPT prompt", "Paste result", "Save edits", "Download .md"];
   let cursor = html.indexOf('class="action-steps"');
   assert.ok(cursor > 0);
   for (const label of actions) {
@@ -988,17 +984,12 @@ test("watched date uses the browser local day, not the UTC day", async () => {
 });
 
 test("TED definition uses the transcript line that states it", async () => {
-  let transcript = "";
-  try {
-    transcript = await readFile("/tmp/fastsudian/ted-paste.txt", "utf8");
-  } catch {
-    transcript = [
-      "13:09",
-      "In fact, creativity --",
-      "13:11",
-      "which I define as the process of having original ideas that have value --",
-    ].join("\n");
-  }
+  const transcript = [
+    "13:09",
+    "In fact, creativity --",
+    "13:11",
+    "which I define as the process of having original ideas that have value --",
+  ].join("\n");
   const note = await buildNote({
     mode: "manual",
     youtubeUrl: "https://www.youtube.com/watch?v=iG9CE55wbtY",

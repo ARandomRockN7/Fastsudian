@@ -81,6 +81,16 @@
               <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
             </label>
             <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
+            <p id="transcript-coverage" class="hint" hidden></p>
+            <div id="cue-panel" class="cue-panel" hidden>
+              <h3>Source cues</h3>
+              <div id="cue-list"></div>
+              <p id="cue-evidence" class="hint" hidden></p>
+            </div>
+            <div class="actions">
+              <button type="button" id="new-note-btn">Start new note</button>
+              <button type="button" id="update-note-btn">Update this note</button>
+            </div>
           </form>
         </section>
 
@@ -92,7 +102,7 @@
             <li><button type="button" id="copy-prompt-btn">Copy ChatGPT prompt</button></li>
             <li><button type="button" id="paste-result-btn">Paste result</button></li>
             <li><button type="button" id="save-edits-btn">Save edits</button></li>
-            <li><button type="button" id="download-btn">Download</button></li>
+            <li><button type="button" id="download-btn">Download .md</button></li>
           </ol>
           <label class="edit-reason" for="edit-reason">
             Reason for this edit, optional
@@ -101,6 +111,7 @@
           <p id="form-status" class="status" role="status" aria-live="polite"></p>
           <div class="actions secondary-actions">
             <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
+            <button type="button" id="provider-btn">Generate with provider</button>
             <button type="button" id="ab-btn">Compare two drafts</button>
           </div>
         </section>
@@ -144,7 +155,8 @@
           </section>
         </section>
 
-        <section id="brain-wrap" class="panel brain-section">
+        <details id="brain-wrap" class="panel brain-section">
+          <summary>Style brain</summary>
           <h2>Style brain</h2>
           <p class="hint">The template controls headings and order. The style guide controls the writing. Save brain keeps them in this browser. Download is optional. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
           <label for="style-guide">Style guide</label>
@@ -173,7 +185,7 @@
               <button type="button" id="brain-cancel-btn">Cancel</button>
             </div>
           </div>
-        </section>
+        </details>
       </div>
 
       <section id="ab-wrap" hidden>
@@ -212,16 +224,17 @@
         <ul id="preference-log" class="log-list"></ul>
       </section>
 
-      <section id="eval-wrap">
+      <details id="eval-wrap">
+        <summary>Held-out eval set</summary>
         <h2>Held-out eval set</h2>
-        <p class="hint">These transcripts stay out of the gold examples. After a brain change, regenerate them and read the checklist.</p>
+        <p class="hint">These transcripts stay out of the gold examples. Regenerating them is a separate action. It names the example count and does not run when you save the brain.</p>
         <ul id="eval-list" class="eval-list"></ul>
         <div class="actions">
           <button type="button" id="add-eval-btn">Add current transcript</button>
           <button type="button" id="run-eval-btn">Regenerate and check</button>
         </div>
         <div id="eval-results"></div>
-      </section>
+      </details>
 
       <section id="proposal-wrap" hidden>
         <h2>Proposed style update</h2>

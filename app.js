@@ -98,6 +98,16 @@ let pendingProposal = null;
 let lastTranscript = "";
 let abDrafts = null;
 let pendingWinner = null;
+let requestSeq = 0;
+let oembedSeq = 0;
+let lastOembedUrl = "";
+let activeDocument = {
+  id: "",
+  revision: 0,
+  markdown: "",
+  filename: "",
+  dirty: false,
+};
 
 function currentMode() {
   return modeInputs.find((input) => input.checked)?.value || "manual";
@@ -170,6 +180,7 @@ function payload(extra = {}) {
     previousMarkdown,
     watched: localDateStamp(),
     brain: currentBrain(),
+    intent: extra.chatgptResult ? "paste" : "transcript",
     ...extra,
   };
 }
@@ -361,26 +372,47 @@ async function lookupTitle() {
     setStatus(oembedStatus, "");
     return;
   }
+  if (url === lastOembedUrl) return;
+  lastOembedUrl = url;
+  const seq = ++oembedSeq;
   try {
     const response = await fetch(`/api/oembed?url=${encodeURIComponent(url)}`);
     const data = await response.json();
+    if (seq !== oembedSeq) return;
     if (!response.ok) throw new Error(data.error || "Could not read that link.");
     const bits = [data.title, data.channel].filter(Boolean).join(" · ");
     setStatus(oembedStatus, bits || `Video ${data.videoId}`, "ok");
   } catch (err) {
+    if (seq !== oembedSeq) return;
     setStatus(oembedStatus, err.message, "error");
   }
 }
 
+function rememberDocument(data) {
+  activeDocument = {
+    id: activeDocument.id || `note-${Date.now()}`,
+    revision: (activeDocument.revision || 0) + 1,
+    markdown: data.markdown,
+    filename: data.filename || activeDocument.filename || "note.md",
+    dirty: false,
+  };
+}
+
 async function writeNote(extra = {}) {
   if (!requireManualTranscript()) return;
-  lastNote = null;
+  if (extra.chatgptResult != null && !String(extra.chatgptResult).trim()) {
+    setStatus(formStatus, "Paste a JSON or Markdown result before rendering it.", "error");
+    return;
+  }
+  const seq = ++requestSeq;
+  const source = transcriptInput.value;
   buildBtn.disabled = true;
   renderResultBtn.disabled = true;
   buildBtn.setAttribute("aria-busy", "true");
-  setStatus(formStatus, extra.chatgptResult ? "Rendering the pasted result…" : "Writing the note…");
+  setStatus(formStatus, extra.intent === "provider" ? "Generating with the configured provider…" : extra.chatgptResult ? "Rendering the pasted result…" : "Writing the transcript-only note…");
   try {
     const data = await writeNoteRequest(extra);
+    if (seq !== requestSeq || source !== transcriptInput.value) return;
     lastNote = data;
     generatedMarkdown = data.markdown;
     noteGeneration += 1;
@@ -393,15 +425,58 @@ async function writeNote(extra = {}) {
       promptWrap.hidden = false;
       copyPromptBtn.disabled = false;
     }
+    rememberDocument(data);
     showPreview(data.markdown);
+    renderCues(data);
     revealNarrowSummary();
-    setStatus(formStatus, data.message, data.openai === "missing" && data.source === "fallback" ? "error" : "ok");
+    setStatus(formStatus, data.message, "ok");
   } catch (err) {
-    setStatus(formStatus, err.message, "error");
+    if (seq !== requestSeq) return;
+    setStatus(formStatus, `${err.message} The last note and download are unchanged.`, "error");
   } finally {
-    buildBtn.disabled = false;
-    buildBtn.removeAttribute("aria-busy");
-    renderResultBtn.disabled = false;
+    if (seq === requestSeq) {
+      buildBtn.disabled = false;
+      buildBtn.removeAttribute("aria-busy");
+      renderResultBtn.disabled = false;
+    }
+  }
+}
+
+function renderCues(data) {
+  const panel = document.querySelector("#cue-panel");
+  const list = document.querySelector("#cue-list");
+  const coverage = document.querySelector("#transcript-coverage");
+  if (!panel || !list) return;
+  const cues = data?.cues || [];
+  if (!cues.length) {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  list.innerHTML = "";
+  cues.forEach((cue, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "cue";
+    const label = cue.timed === false ? `paragraph ${index + 1}` : cue.clock || "";
+    button.textContent = `${label} ${cue.text}`;
+    button.addEventListener("click", () => {
+      const evidence = document.querySelector("#cue-evidence");
+      if (evidence) {
+        evidence.hidden = false;
+        evidence.textContent = cue.text;
+      }
+      button.focus();
+    });
+    list.append(button);
+  });
+  if (coverage) {
+    const timed = data.timedCount ?? cues.filter((cue) => cue.timed !== false).length;
+    const untimed = data.untimedCount ?? cues.filter((cue) => cue.timed === false).length;
+    coverage.hidden = false;
+    coverage.textContent = untimed
+      ? `${cues.length} paragraph(s). ${untimed} untimed. No elapsed times were invented.`
+      : `${cues.length} timed cue(s).`;
   }
 }
 
@@ -423,6 +498,11 @@ fileInput.addEventListener("change", async () => {
   uploadedName = file.name;
   transcriptInput.value = await file.text();
   setStatus(formStatus, `Loaded ${file.name}.`, "ok");
+});
+
+transcriptInput.addEventListener("input", () => {
+  if (uploadedName && transcriptInput.value) uploadedName = "";
+  if (fileInput) fileInput.value = "";
 });
 
 previousInput.addEventListener("change", async () => {
@@ -497,10 +577,7 @@ renderResultBtn.addEventListener("click", async () => {
 saveBrainBtn.addEventListener("click", () => {
   applyGoldState(currentBrain());
   persistBrain();
-  setStatus(formStatus, "Saved the style brain in this browser. Regenerating the held-out eval set…", "ok");
-  runHeldOutEval()
-    .then((count) => setStatus(formStatus, `Saved the style brain. Regenerated ${count} held-out note(s).`, "ok"))
-    .catch((err) => setStatus(formStatus, err.message, "error"));
+  setStatus(formStatus, "Saved the style brain in this browser. Held-out notes were not regenerated.", "ok");
 });
 
 let pendingBrainAction = null;
@@ -601,7 +678,7 @@ function rememberEdit(beforeMarkdown, afterMarkdown, reason = currentEditReason(
   const noted = oneLineReason(reason);
   const kind = shortenedSummaryKind(beforeMarkdown, afterMarkdown);
   const last = edits[edits.length - 1];
-  if (last && last.title === title && last.before === before && last.after === after && last.generation === noteGeneration) {
+  if (last && last.title === title && last.markdown === afterMarkdown && last.generation === noteGeneration) {
     let changed = false;
     if (noted && !oneLineReason(last.reason)) {
       last.reason = noted;
@@ -747,7 +824,8 @@ viewRenderedBtn.addEventListener("click", () => {
 viewSourceBtn.addEventListener("click", () => setPreviewMode("source"));
 
 function currentEditedMarkdown() {
-  return previewMode === "source" ? sourcePreview.value : lastNote?.markdown;
+  if (previewMode === "source") return sourcePreview.value;
+  return activeDocument.markdown || lastNote?.markdown || "";
 }
 
 function currentRuleText(proposal) {
@@ -802,7 +880,15 @@ saveEditsBtn.addEventListener("click", () => {
     return;
   }
   showPreview(markdown);
+  activeDocument.markdown = markdown;
+  activeDocument.dirty = false;
   rememberEdit(generatedMarkdown || markdown, markdown);
+  try {
+    localStorage.setItem("fastsudian.active-note", markdown);
+  } catch {
+    setStatus(formStatus, "Couldn’t save in this browser. Download your note.", "error");
+    return;
+  }
   if (editReasonInput) editReasonInput.value = "";
   setStatus(formStatus, "Saved your preview edits in this browser. Download writes the edited note.", "ok");
 });
@@ -849,10 +935,7 @@ acceptProposalBtn.addEventListener("click", () => {
   localStorage.setItem(EDIT_KEY, JSON.stringify(edits.slice(-20)));
   proposalWrap.hidden = true;
   pendingProposal = null;
-  setStatus(formStatus, "Accepted the style update. Regenerating the held-out eval set…", "ok");
-  runHeldOutEval()
-    .then((count) => setStatus(formStatus, `Accepted the style update. Regenerated ${count} held-out note(s).`, "ok"))
-    .catch((err) => setStatus(formStatus, err.message, "error"));
+  setStatus(formStatus, "Accepted the style update. Held-out notes were not regenerated.", "ok");
 });
 
 rejectProposalBtn.addEventListener("click", () => {
@@ -951,10 +1034,7 @@ confirmGoldBtn.addEventListener("click", () => {
   persistBrain();
   abConfirm.hidden = true;
   pendingWinner = null;
-  setStatus(formStatus, "Added the winning draft as a gold example. Regenerating the held-out eval set…", "ok");
-  runHeldOutEval()
-    .then((count) => setStatus(formStatus, `Added the winning draft as a gold example. Regenerated ${count} held-out note(s).`, "ok"))
-    .catch((err) => setStatus(formStatus, err.message, "error"));
+  setStatus(formStatus, "Added the winning draft as a gold example. Held-out notes were not regenerated.", "ok");
 });
 
 skipGoldBtn.addEventListener("click", () => {
@@ -981,19 +1061,60 @@ addEvalBtn.addEventListener("click", () => {
 });
 
 runEvalBtn.addEventListener("click", () => {
-  setStatus(formStatus, "Regenerating held-out notes…");
+  const count = currentEvalSet().length;
+  setStatus(formStatus, `Regenerating ${count} held-out note(s) from the transcript. No provider call.`);
   runHeldOutEval()
-    .then((count) => setStatus(formStatus, `Regenerated ${count} held-out note(s) and ran the checklist.`, "ok"))
+    .then((done) => setStatus(formStatus, `Regenerated ${done} held-out note(s) and ran the checklist.`, "ok"))
     .catch((err) => setStatus(formStatus, err.message, "error"));
+});
+
+sourcePreview.addEventListener("input", () => {
+  activeDocument.markdown = sourcePreview.value;
+  activeDocument.dirty = true;
+  if (lastNote) lastNote.markdown = sourcePreview.value;
+});
+
+document.querySelector("#provider-btn")?.addEventListener("click", async () => {
+  await writeNote({ intent: "provider" });
+});
+
+document.querySelector("#new-note-btn")?.addEventListener("click", () => {
+  if (activeDocument.dirty && !window.confirm("Start a new note? Unsaved edits on this note will be cleared.")) return;
+  titleInput.value = "";
+  urlInput.value = "";
+  transcriptInput.value = "";
+  uploadedName = "";
+  previousMarkdown = "";
+  if (fileInput) fileInput.value = "";
+  if (previousInput) previousInput.value = "";
+  chatgptResult.value = "";
+  compiledPrompt.value = "";
+  promptWrap.hidden = true;
+  lastNote = null;
+  generatedMarkdown = "";
+  activeDocument = { id: "", revision: 0, markdown: "", filename: "", dirty: false };
+  renderedPreview.hidden = true;
+  previewEmpty.hidden = false;
+  sourcePreview.value = "";
+  setStatus(formStatus, "Started a new note.", "ok");
+});
+
+document.querySelector("#update-note-btn")?.addEventListener("click", async () => {
+  if (!lastNote) {
+    setStatus(formStatus, "Write a note before updating it.", "error");
+    return;
+  }
+  previousMarkdown = currentEditedMarkdown() || previousMarkdown;
+  await writeNote({ intent: "transcript" });
 });
 
 startDesignSkills().catch(() => {});
 
 downloadBtn.addEventListener("click", () => {
-  const markdown = previewMode === "source" ? sourcePreview.value : lastNote?.markdown;
+  const markdown = currentEditedMarkdown();
   if (!markdown) {
     setStatus(formStatus, "Write a note before downloading.", "error");
     return;
   }
-  downloadText(lastNote?.filename || "note.md", markdown);
+  downloadText(activeDocument.filename || lastNote?.filename || "note.md", markdown);
 });

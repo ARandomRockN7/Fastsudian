@@ -35,6 +35,7 @@ export async function POST(request) {
       watched: body.watched || "",
       brain: body.brain || {},
       chatgptResult: body.chatgptResult || "",
+      intent: body.intent || "",
     });
     return json(result);
   } catch (err) {
