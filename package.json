@@ -1,0 +1,12 @@
+{
+  "name": "fastsudian",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --import ./test/offline.mjs --test test/*.test.mjs"
+  }
+}

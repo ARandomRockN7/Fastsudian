@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fastsudian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600;700&family=Ubuntu+Mono&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/design-themes.css" />
+    <script>
+      try {
+        document.documentElement.dataset.designSkill = localStorage.getItem("fastsudian-design-skill") || "editorial";
+      } catch (err) {
+        document.documentElement.dataset.designSkill = "editorial";
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">YouTube to Obsidian</p>
+        <h1>Fastsudian</h1>
+        <p class="lede">
+          Paste a transcript, with or without a YouTube link, then write a note.
+          This page does not scrape YouTube.
+        </p>
+        <label class="design-skill" for="design-skill">
+          Design skill
+          <select id="design-skill" aria-label="Design skill">
+            <option value="editorial">Editorial</option>
+          </select>
+        </label>
+        <p id="design-skill-note" class="hint">Magazine-inspired editorial layout with refined serif typography, structured grids, and elegant reading experiences.</p>
+      </header>
+
+      <nav id="phone-nav" class="phone-nav" aria-label="Source and Note">
+        <button type="button" id="phone-source-btn" aria-pressed="true">Source</button>
+        <button type="button" id="phone-note-btn" aria-pressed="false">Note</button>
+      </nav>
+
+      <div class="page-grid">
+        <section id="transcript-wrap" class="panel transcript-section">
+          <h2>Transcript</h2>
+          <form id="note-form">
+            <fieldset class="modes">
+              <legend>Transcript mode</legend>
+              <label class="choice">
+                <input type="radio" name="mode" value="manual" checked />
+                Manual — paste or upload the transcript
+              </label>
+              <label class="choice">
+                <input type="radio" name="mode" value="automated" />
+                Automated — fetch with TranscriptAPI
+              </label>
+            </fieldset>
+            <p id="mode-help" class="hint">Paste the transcript yourself. A YouTube link is optional.</p>
+
+            <label>
+              Optional note title. A title you type is kept with or without a YouTube link.
+              <input id="note-title" name="title" type="text" placeholder="Optional title" />
+            </label>
+
+            <label>
+              YouTube link
+              <input id="youtube-url" name="youtubeUrl" type="url" placeholder="Optional YouTube link" />
+            </label>
+            <p id="oembed-status" class="status" hidden></p>
+
+            <div id="manual-fields">
+              <label>
+                Transcript
+                <textarea id="transcript" name="transcript" rows="14" placeholder="Paste the transcript here. Timestamps like 0:02 on their own line are kept."></textarea>
+              </label>
+
+              <label class="file">
+                Or upload VTT / SRT
+                <input id="transcript-file" name="file" type="file" accept=".vtt,.srt,text/vtt,text/plain" />
+              </label>
+            </div>
+
+            <details id="rebuild-wrap">
+              <summary>Rebuild from a previous note</summary>
+              <label class="file">
+                Previous note, if you are rebuilding
+                <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
+              </label>
+              <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
+            </details>
+            <p id="transcript-coverage" class="hint" hidden></p>
+            <div id="cue-panel" class="cue-panel" hidden>
+              <h3>Source cues</h3>
+              <div id="cue-list"></div>
+              <p id="cue-evidence" class="hint" hidden></p>
+              <button type="button" id="back-to-claim-btn" hidden>Back to claim</button>
+            </div>
+            <details id="note-session-wrap">
+              <summary>Start or update a note</summary>
+              <div class="actions">
+                <button type="button" id="new-note-btn">Start new note</button>
+                <button type="button" id="update-note-btn">Update this note</button>
+              </div>
+            </details>
+          </form>
+        </section>
+
+        <section id="actions-wrap" class="panel action-panel">
+          <h2>Next step</h2>
+          <p class="hint">Write a note from the transcript. Other actions stay closed until you need them.</p>
+          <button type="submit" form="note-form" id="build-btn">Write note</button>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+          <details id="more-actions-wrap">
+            <summary>More actions</summary>
+            <ol class="action-steps">
+              <li><button type="submit" form="note-form">Write note</button></li>
+              <li><button type="button" id="copy-prompt-btn">Copy ChatGPT prompt</button></li>
+              <li><button type="button" id="paste-result-btn">Paste result</button></li>
+              <li><button type="button" id="save-edits-btn">Save edits</button></li>
+              <li><button type="button" id="download-btn" hidden>Download .md</button></li>
+            </ol>
+            <label class="edit-reason" for="edit-reason">
+              Reason for this edit, optional
+              <input id="edit-reason" type="text" maxlength="160" placeholder="Optional one-line reason" />
+            </label>
+            <div class="actions secondary-actions">
+              <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
+              <button type="button" id="provider-btn">Generate with OpenAI</button>
+              <button type="button" id="ab-btn">Compare two drafts</button>
+              <button type="button" id="propose-btn">Propose a style update</button>
+              <button type="button" id="checklist-btn">Run checklist</button>
+            </div>
+          </details>
+        </section>
+
+        <details id="prompt-wrap" class="panel prompt-section" hidden>
+          <summary>Compiled ChatGPT prompt</summary>
+          <h2>Compiled ChatGPT prompt</h2>
+          <p class="hint">Copy this into ChatGPT. Then paste the JSON or Markdown result below.</p>
+          <textarea id="compiled-prompt" rows="12" readonly></textarea>
+        </details>
+
+        <details id="chatgpt-wrap" class="panel paste-section">
+          <summary>Paste result</summary>
+          <h2>Paste result</h2>
+          <p class="hint">Paste JSON or Markdown. Fastsudian renders it through the current template. A transcript-only note stays available if you skip this step.</p>
+          <p id="chatgpt-key-help" class="hint" hidden>OPENAI_API_KEY is not set on the server. Copy the compiled prompt into ChatGPT, then paste the result back to render a study note.</p>
+          <label>
+            ChatGPT result
+            <textarea id="chatgpt-result" rows="8" placeholder="Paste the ChatGPT JSON or Markdown here."></textarea>
+          </label>
+          <div class="actions">
+            <button type="button" id="sample-result-btn">Insert sample result</button>
+            <button type="button" id="render-result-btn">Render pasted result</button>
+          </div>
+        </details>
+
+        <section id="preview-wrap" class="panel preview-section">
+          <div class="preview-bar">
+            <h2>Note preview</h2>
+            <div class="actions">
+              <button type="button" id="view-rendered-btn">Rendered</button>
+              <button type="button" id="view-source-btn">Source</button>
+              <button type="button" id="download-note-btn" hidden>Download .md</button>
+            </div>
+          </div>
+          <p id="preview-empty" class="hint">Write a note to see the preview here.</p>
+          <section id="rebuild-review" class="rebuild-review" hidden>
+            <h3>Review the rebuilt note</h3>
+            <p id="rebuild-review-text" class="hint"></p>
+            <div class="actions">
+              <button type="button" id="keep-current-btn">Keep current</button>
+              <button type="button" id="use-revision-btn">Use revision</button>
+            </div>
+          </section>
+          <section id="note-review" class="rebuild-review" hidden>
+            <h3>Review this note before rebuilding</h3>
+            <p id="note-review-text" class="hint"></p>
+            <div class="actions">
+              <button type="button" id="download-original-btn">Download original</button>
+            </div>
+          </section>
+          <article id="rendered-preview" class="note-preview" tabindex="-1" hidden></article>
+          <textarea id="source-preview" rows="22" tabindex="-1" hidden></textarea>
+          <section id="checklist-wrap" hidden>
+            <h3>Note checklist</h3>
+            <ul id="checklist-results" class="checklist"></ul>
+          </section>
+        </section>
+
+        <details id="brain-wrap" class="panel brain-section">
+          <summary>Style brain</summary>
+          <h2>Style brain</h2>
+          <p class="hint">The template controls headings and order. The style guide controls the writing. Save brain keeps them in this browser. Download is optional. After you edit a note in Source, propose a style update. The brain changes only if you accept.</p>
+          <label for="style-guide">Style guide</label>
+          <textarea id="style-guide" rows="10" aria-label="Style guide"></textarea>
+          <label for="note-template">Note template</label>
+          <textarea id="note-template" rows="14" aria-label="Note template"></textarea>
+          <label for="gold-examples">Gold examples</label>
+          <textarea id="gold-examples" rows="10" aria-label="Gold examples"></textarea>
+          <p class="hint">The compiled ChatGPT prompt uses only these active gold examples, at most five.</p>
+          <div id="gold-log-wrap">
+            <h3>Gold log</h3>
+            <p class="hint">Older gold examples stay here and stay out of the prompt. Swap one back into the five used in the prompt. The example that leaves the prompt stays in this log.</p>
+            <ul id="gold-log" class="log-list"></ul>
+          </div>
+          <div class="actions brain-actions">
+            <button type="button" id="save-brain-btn">Save brain</button>
+            <button type="button" id="download-brain-btn">Download brain</button>
+            <button type="button" id="reset-brain-btn">Reset to starter brain</button>
+          </div>
+          <label for="restore-brain-files">Restore brain from files</label>
+          <input id="restore-brain-files" type="file" accept=".md,text/markdown,text/plain" multiple />
+          <div id="brain-confirm" class="brain-confirm" hidden>
+            <p id="brain-confirm-text"></p>
+            <div class="actions">
+              <button type="button" id="brain-confirm-btn">Confirm</button>
+              <button type="button" id="brain-cancel-btn">Cancel</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <details id="ab-wrap" hidden>
+        <summary>Compare two drafts</summary>
+        <h2>Compare two drafts</h2>
+        <p class="hint">Same transcript. Draft A uses a shorter summary. Draft B uses a longer summary. Each card shows the summary and key ideas first. Pick one. The winner becomes a gold example only if you confirm. The loser stays in the preference log.</p>
+        <div class="ab-grid">
+          <article>
+            <h3 id="ab-a-label">Draft A</h3>
+            <div id="ab-a" class="note-preview"></div>
+            <button type="button" id="pick-a-btn">Pick draft A</button>
+          </article>
+          <article>
+            <h3 id="ab-b-label">Draft B</h3>
+            <div id="ab-b" class="note-preview"></div>
+            <button type="button" id="pick-b-btn">Pick draft B</button>
+          </article>
+        </div>
+        <div id="ab-confirm" hidden>
+          <p id="ab-confirm-message" class="hint"></p>
+          <div class="actions">
+            <button type="button" id="confirm-gold-btn">Add winner as gold example</button>
+            <button type="button" id="skip-gold-btn">Keep preference only</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="edit-log-wrap">
+        <summary>Edit log</summary>
+        <h2>Edit log</h2>
+        <p class="hint">Note edits stay in this browser. Each row shows the note title, a short before-and-after, the time, and the reason if you typed one. Download brain includes this log.</p>
+        <ul id="edit-log" class="log-list"></ul>
+      </details>
+
+      <details id="preference-log-wrap">
+        <summary>Preference log</summary>
+        <h2>Preference log</h2>
+        <p class="hint">A/B picks stay in this browser. Each row shows which draft won and the time. Download brain includes this log.</p>
+        <ul id="preference-log" class="log-list"></ul>
+      </details>
+
+      <details id="eval-wrap">
+        <summary>Held-out eval set</summary>
+        <h2>Held-out eval set</h2>
+        <p class="hint">These transcripts stay out of the gold examples. Regenerating them is a separate action. It names the example count and does not run when you save the brain.</p>
+        <ul id="eval-list" class="eval-list"></ul>
+        <div class="actions">
+          <button type="button" id="add-eval-btn">Add current transcript</button>
+          <button type="button" id="run-eval-btn">Regenerate and check</button>
+        </div>
+        <div id="eval-results"></div>
+      </details>
+
+      <section id="proposal-wrap" hidden>
+        <h2>Proposed style update</h2>
+        <p id="proposal-message" class="hint"></p>
+        <div class="proposal-compare">
+          <div>
+            <h3 id="proposal-current-label">Current rule</h3>
+            <pre id="proposal-current"></pre>
+          </div>
+          <div>
+            <h3 id="proposal-proposed-label">Proposed rule</h3>
+            <textarea id="proposal-edit" rows="6" aria-label="Proposed rule"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="accept-proposal-btn">Accept</button>
+          <button type="button" id="reject-proposal-btn">Reject</button>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
