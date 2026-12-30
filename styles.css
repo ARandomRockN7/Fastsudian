@@ -81,12 +81,28 @@ details.brain-section > summary,
 details#eval-wrap > summary,
 details#ab-wrap > summary,
 details#edit-log-wrap > summary,
-details#preference-log-wrap > summary {
+details#preference-log-wrap > summary,
+details#more-actions-wrap > summary,
+details#rebuild-wrap > summary,
+details#note-session-wrap > summary,
+details#prompt-wrap > summary,
+details#chatgpt-wrap > summary {
   display: flex;
   align-items: center;
   min-height: var(--target);
   cursor: pointer;
   font: 700 var(--text-lg)/1.25 var(--font-display);
+}
+
+#rebuild-wrap,
+#note-session-wrap,
+#more-actions-wrap {
+  margin-top: var(--space-2);
+}
+
+#build-btn {
+  width: 100%;
+  margin-top: var(--space-2);
 }
 
 .eyebrow {
@@ -427,6 +443,15 @@ button[aria-busy="true"] {
   font-family: var(--font-mono);
 }
 
+.note-preview,
+.note-preview h1,
+.properties dd,
+#note-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .note-preview h1 { font-size: var(--text-2xl); }
 .note-preview h2 { margin-top: var(--space-3); }
 .note-preview details > summary,

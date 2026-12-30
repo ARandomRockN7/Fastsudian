@@ -24,6 +24,9 @@ const renderedPreview = document.querySelector("#rendered-preview");
 const pasteResultBtn = document.querySelector("#paste-result-btn");
 const sourcePreview = document.querySelector("#source-preview");
 const downloadBtn = document.querySelector("#download-btn");
+const downloadNoteBtn = document.querySelector("#download-note-btn");
+const moreActionsWrap = document.querySelector("#more-actions-wrap");
+const pasteWrap = document.querySelector("#chatgpt-wrap");
 const buildBtn = document.querySelector("#build-btn");
 const compileBtn = document.querySelector("#compile-btn");
 const copyPromptBtn = document.querySelector("#copy-prompt-btn");
@@ -464,6 +467,12 @@ function setPhonePane(pane, focusTarget) {
   restore?.focus();
 }
 
+function syncNoteActions() {
+  const hasNote = Boolean(currentEditedMarkdown());
+  if (downloadBtn) downloadBtn.hidden = !hasNote;
+  if (downloadNoteBtn) downloadNoteBtn.hidden = !hasNote;
+}
+
 function showPreview(markdown) {
   lastNote = { ...(lastNote || {}), markdown };
   sourcePreview.value = markdown;
@@ -473,6 +482,7 @@ function showPreview(markdown) {
   renderedPreview.hidden = false;
   syncPropertiesFold();
   setPreviewMode(previewMode);
+  syncNoteActions();
 }
 
 function revealNarrowSummary() {
@@ -749,6 +759,7 @@ async function compilePrompt() {
   if (!response.ok) throw new Error(data.error || "Could not compile the prompt.");
   compiledPrompt.value = data.prompt;
   promptWrap.hidden = false;
+  promptWrap.open = true;
   return data.prompt;
 }
 
@@ -769,6 +780,7 @@ copyPromptBtn.addEventListener("click", async () => {
   try {
     await compilePrompt();
     promptWrap.hidden = false;
+    promptWrap.open = true;
     try {
       await navigator.clipboard.writeText(compiledPrompt.value);
       setStatus(formStatus, "Copied the ChatGPT prompt.", "ok");
@@ -783,6 +795,10 @@ copyPromptBtn.addEventListener("click", async () => {
 });
 
 pasteResultBtn.addEventListener("click", () => {
+  if (pasteWrap) {
+    pasteWrap.hidden = false;
+    pasteWrap.open = true;
+  }
   chatgptResult.focus();
   chatgptResult.scrollIntoView({ block: "center" });
   setStatus(formStatus, "Paste the ChatGPT JSON or Markdown in Paste result, then render it.", "ok");
@@ -1331,6 +1347,7 @@ document.querySelector("#new-note-btn")?.addEventListener("click", () => {
   renderedPreview.hidden = true;
   previewEmpty.hidden = false;
   sourcePreview.value = "";
+  syncNoteActions();
   hideRebuildReview();
   noteReview.hidden = true;
   document.querySelector("#cue-panel").hidden = true;
@@ -1395,11 +1412,14 @@ downloadOriginalBtn?.addEventListener("click", () => {
 
 startDesignSkills().catch(() => {});
 
-downloadBtn.addEventListener("click", () => {
+function downloadCurrentNote() {
   const markdown = currentEditedMarkdown();
   if (!markdown) {
     setStatus(formStatus, "Write a note before downloading.", "error");
     return;
   }
   downloadText(activeDocument.filename || lastNote?.filename || "note.md", markdown);
-});
+}
+
+downloadBtn.addEventListener("click", downloadCurrentNote);
+downloadNoteBtn?.addEventListener("click", downloadCurrentNote);

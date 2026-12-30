@@ -69,6 +69,10 @@ test("advanced tools start closed and phones have Source and Note navigation", a
   assert.match(html, /<details id="eval-wrap">/);
   assert.match(html, /<details id="edit-log-wrap">/);
   assert.match(html, /<details id="preference-log-wrap">/);
+  assert.match(html, /<details id="more-actions-wrap">/);
+  assert.match(html, /<details id="chatgpt-wrap"/);
+  assert.match(html, /<details id="rebuild-wrap">/);
+  assert.match(html, /id="build-btn">Write note</);
   assert.equal(/<details[^>]*\sopen/.test(html), false);
   assert.match(html, /id="phone-source-btn"/);
   assert.match(html, /id="phone-note-btn"/);

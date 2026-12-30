@@ -23,8 +23,7 @@
         <p class="eyebrow">YouTube to Obsidian</p>
         <h1>Fastsudian</h1>
         <p class="lede">
-          Manual is the main path: paste a transcript, with or without a YouTube link.
-          The main actions run in order: write note, copy ChatGPT prompt, paste result, save edits, download.
+          Paste a transcript, with or without a YouTube link, then write a note.
           This page does not scrape YouTube.
         </p>
         <label class="design-skill" for="design-skill">
@@ -81,11 +80,14 @@
               </label>
             </div>
 
-            <label class="file">
-              Previous note, if you are rebuilding
-              <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
-            </label>
-            <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
+            <details id="rebuild-wrap">
+              <summary>Rebuild from a previous note</summary>
+              <label class="file">
+                Previous note, if you are rebuilding
+                <input id="previous-file" type="file" accept=".md,text/markdown,text/plain" />
+              </label>
+              <p class="hint">If you upload a previous note, the generated sections are replaced and <code>## My notes</code> is kept.</p>
+            </details>
             <p id="transcript-coverage" class="hint" hidden></p>
             <div id="cue-panel" class="cue-panel" hidden>
               <h3>Source cues</h3>
@@ -93,42 +95,53 @@
               <p id="cue-evidence" class="hint" hidden></p>
               <button type="button" id="back-to-claim-btn" hidden>Back to claim</button>
             </div>
-            <div class="actions">
-              <button type="button" id="new-note-btn">Start new note</button>
-              <button type="button" id="update-note-btn">Update this note</button>
-            </div>
+            <details id="note-session-wrap">
+              <summary>Start or update a note</summary>
+              <div class="actions">
+                <button type="button" id="new-note-btn">Start new note</button>
+                <button type="button" id="update-note-btn">Update this note</button>
+              </div>
+            </details>
           </form>
         </section>
 
         <section id="actions-wrap" class="panel action-panel">
-          <h2>Main actions</h2>
-          <p class="hint">Use these in order. Write note first. Copy the ChatGPT prompt if you want a study note. Paste the result, save edits, then download.</p>
-          <ol class="action-steps">
-            <li><button type="submit" form="note-form" id="build-btn">Write note</button></li>
-            <li><button type="button" id="copy-prompt-btn">Copy ChatGPT prompt</button></li>
-            <li><button type="button" id="paste-result-btn">Paste result</button></li>
-            <li><button type="button" id="save-edits-btn">Save edits</button></li>
-            <li><button type="button" id="download-btn">Download .md</button></li>
-          </ol>
-          <label class="edit-reason" for="edit-reason">
-            Reason for this edit, optional
-            <input id="edit-reason" type="text" maxlength="160" placeholder="Optional one-line reason" />
-          </label>
+          <h2>Next step</h2>
+          <p class="hint">Write a note from the transcript. Other actions stay closed until you need them.</p>
+          <button type="submit" form="note-form" id="build-btn">Write note</button>
           <p id="form-status" class="status" role="status" aria-live="polite"></p>
-          <div class="actions secondary-actions">
-            <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
-            <button type="button" id="provider-btn">Generate with OpenAI</button>
-            <button type="button" id="ab-btn">Compare two drafts</button>
-          </div>
+          <details id="more-actions-wrap">
+            <summary>More actions</summary>
+            <ol class="action-steps">
+              <li><button type="submit" form="note-form">Write note</button></li>
+              <li><button type="button" id="copy-prompt-btn">Copy ChatGPT prompt</button></li>
+              <li><button type="button" id="paste-result-btn">Paste result</button></li>
+              <li><button type="button" id="save-edits-btn">Save edits</button></li>
+              <li><button type="button" id="download-btn" hidden>Download .md</button></li>
+            </ol>
+            <label class="edit-reason" for="edit-reason">
+              Reason for this edit, optional
+              <input id="edit-reason" type="text" maxlength="160" placeholder="Optional one-line reason" />
+            </label>
+            <div class="actions secondary-actions">
+              <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
+              <button type="button" id="provider-btn">Generate with OpenAI</button>
+              <button type="button" id="ab-btn">Compare two drafts</button>
+              <button type="button" id="propose-btn">Propose a style update</button>
+              <button type="button" id="checklist-btn">Run checklist</button>
+            </div>
+          </details>
         </section>
 
-        <section id="prompt-wrap" class="panel prompt-section" hidden>
+        <details id="prompt-wrap" class="panel prompt-section" hidden>
+          <summary>Compiled ChatGPT prompt</summary>
           <h2>Compiled ChatGPT prompt</h2>
           <p class="hint">Copy this into ChatGPT. Then paste the JSON or Markdown result below.</p>
           <textarea id="compiled-prompt" rows="12" readonly></textarea>
-        </section>
+        </details>
 
-        <section id="chatgpt-wrap" class="panel paste-section">
+        <details id="chatgpt-wrap" class="panel paste-section">
+          <summary>Paste result</summary>
           <h2>Paste result</h2>
           <p class="hint">Paste JSON or Markdown. Fastsudian renders it through the current template. A transcript-only note stays available if you skip this step.</p>
           <p id="chatgpt-key-help" class="hint" hidden>OPENAI_API_KEY is not set on the server. Copy the compiled prompt into ChatGPT, then paste the result back to render a study note.</p>
@@ -140,7 +153,7 @@
             <button type="button" id="sample-result-btn">Insert sample result</button>
             <button type="button" id="render-result-btn">Render pasted result</button>
           </div>
-        </section>
+        </details>
 
         <section id="preview-wrap" class="panel preview-section">
           <div class="preview-bar">
@@ -148,8 +161,7 @@
             <div class="actions">
               <button type="button" id="view-rendered-btn">Rendered</button>
               <button type="button" id="view-source-btn">Source</button>
-              <button type="button" id="propose-btn">Propose a style update</button>
-              <button type="button" id="checklist-btn">Run checklist</button>
+              <button type="button" id="download-note-btn" hidden>Download .md</button>
             </div>
           </div>
           <p id="preview-empty" class="hint">Write a note to see the preview here.</p>

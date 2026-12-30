@@ -776,13 +776,18 @@ test("page keeps transcript, brain, and preview distinct and orders the main act
   assert.match(html, /name="mode" value="manual" checked/);
   assert.match(html, /name="mode" value="automated"/);
   const actions = ["Write note", "Copy ChatGPT prompt", "Paste result", "Save edits", "Download .md"];
-  let cursor = html.indexOf('class="action-steps"');
+  let cursor = html.indexOf('id="build-btn"');
   assert.ok(cursor > 0);
+  assert.ok(html.indexOf('class="action-steps"') > cursor);
+  cursor = html.indexOf('class="action-steps"');
   for (const label of actions) {
     const at = html.indexOf(`>${label}<`, cursor);
     assert.ok(at > cursor, `missing action ${label}`);
     cursor = at;
   }
+  assert.match(html, /<h2>Next step<\/h2>/);
+  assert.match(html, /<details id="more-actions-wrap">/);
+  assert.match(html, /<summary>Paste result<\/summary>/);
   assert.match(app, /Paste a transcript in the Transcript box, or upload a VTT or SRT file\./);
   assert.match(app, /Automated needs TRANSCRIPTAPI_API_KEY, and no key is configured/);
   assert.match(html, />Save brain</);
