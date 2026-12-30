@@ -36,6 +36,11 @@
         <p id="design-skill-note" class="hint">Magazine-inspired editorial layout with refined serif typography, structured grids, and elegant reading experiences.</p>
       </header>
 
+      <nav id="phone-nav" class="phone-nav" aria-label="Source and Note">
+        <button type="button" id="phone-source-btn" aria-pressed="true">Source</button>
+        <button type="button" id="phone-note-btn" aria-pressed="false">Note</button>
+      </nav>
+
       <div class="page-grid">
         <section id="transcript-wrap" class="panel transcript-section">
           <h2>Transcript</h2>
@@ -86,6 +91,7 @@
               <h3>Source cues</h3>
               <div id="cue-list"></div>
               <p id="cue-evidence" class="hint" hidden></p>
+              <button type="button" id="back-to-claim-btn" hidden>Back to claim</button>
             </div>
             <div class="actions">
               <button type="button" id="new-note-btn">Start new note</button>
@@ -111,7 +117,7 @@
           <p id="form-status" class="status" role="status" aria-live="polite"></p>
           <div class="actions secondary-actions">
             <button type="button" id="compile-btn">Compile ChatGPT prompt</button>
-            <button type="button" id="provider-btn">Generate with provider</button>
+            <button type="button" id="provider-btn">Generate with OpenAI</button>
             <button type="button" id="ab-btn">Compare two drafts</button>
           </div>
         </section>
@@ -147,8 +153,23 @@
             </div>
           </div>
           <p id="preview-empty" class="hint">Write a note to see the preview here.</p>
-          <article id="rendered-preview" class="note-preview" hidden></article>
-          <textarea id="source-preview" rows="22" hidden></textarea>
+          <section id="rebuild-review" class="rebuild-review" hidden>
+            <h3>Review the rebuilt note</h3>
+            <p id="rebuild-review-text" class="hint"></p>
+            <div class="actions">
+              <button type="button" id="keep-current-btn">Keep current</button>
+              <button type="button" id="use-revision-btn">Use revision</button>
+            </div>
+          </section>
+          <section id="note-review" class="rebuild-review" hidden>
+            <h3>Review this note before rebuilding</h3>
+            <p id="note-review-text" class="hint"></p>
+            <div class="actions">
+              <button type="button" id="download-original-btn">Download original</button>
+            </div>
+          </section>
+          <article id="rendered-preview" class="note-preview" tabindex="-1" hidden></article>
+          <textarea id="source-preview" rows="22" tabindex="-1" hidden></textarea>
           <section id="checklist-wrap" hidden>
             <h3>Note checklist</h3>
             <ul id="checklist-results" class="checklist"></ul>
@@ -188,7 +209,8 @@
         </details>
       </div>
 
-      <section id="ab-wrap" hidden>
+      <details id="ab-wrap" hidden>
+        <summary>Compare two drafts</summary>
         <h2>Compare two drafts</h2>
         <p class="hint">Same transcript. Draft A uses a shorter summary. Draft B uses a longer summary. Each card shows the summary and key ideas first. Pick one. The winner becomes a gold example only if you confirm. The loser stays in the preference log.</p>
         <div class="ab-grid">
@@ -210,19 +232,21 @@
             <button type="button" id="skip-gold-btn">Keep preference only</button>
           </div>
         </div>
-      </section>
+      </details>
 
-      <section id="edit-log-wrap">
+      <details id="edit-log-wrap">
+        <summary>Edit log</summary>
         <h2>Edit log</h2>
         <p class="hint">Note edits stay in this browser. Each row shows the note title, a short before-and-after, the time, and the reason if you typed one. Download brain includes this log.</p>
         <ul id="edit-log" class="log-list"></ul>
-      </section>
+      </details>
 
-      <section id="preference-log-wrap">
+      <details id="preference-log-wrap">
+        <summary>Preference log</summary>
         <h2>Preference log</h2>
         <p class="hint">A/B picks stay in this browser. Each row shows which draft won and the time. Download brain includes this log.</p>
         <ul id="preference-log" class="log-list"></ul>
-      </section>
+      </details>
 
       <details id="eval-wrap">
         <summary>Held-out eval set</summary>

@@ -7,6 +7,8 @@ import { applyProposal } from "./lib/propose.mjs";
 import { capActiveGold, goldBlocks, goldExampleLabel, goldExampleSummary, swapGoldFromLog } from "./lib/gold.mjs";
 import { editLogMarkdown, editLogRows, formatLogTime, localDateStamp, oneLineReason, parseEditLog, parsePreferenceLog, preferenceLogMarkdown, summaryExcerpt } from "./lib/logs.mjs";
 import { startDesignSkills } from "./design-theme.js";
+import { inspectNoteBoundaries, locateSections, replaceSection } from "./lib/sections.mjs";
+import { myNotesState } from "./lib/my-notes.mjs";
 
 const form = document.querySelector("#note-form");
 const urlInput = document.querySelector("#youtube-url");
@@ -80,11 +82,23 @@ const preferenceLogList = document.querySelector("#preference-log");
 const manualFields = document.querySelector("#manual-fields");
 const modeHelp = document.querySelector("#mode-help");
 const modeInputs = [...document.querySelectorAll('input[name="mode"]')];
+const phoneSourceBtn = document.querySelector("#phone-source-btn");
+const phoneNoteBtn = document.querySelector("#phone-note-btn");
+const backToClaimBtn = document.querySelector("#back-to-claim-btn");
+const rebuildReview = document.querySelector("#rebuild-review");
+const rebuildReviewText = document.querySelector("#rebuild-review-text");
+const keepCurrentBtn = document.querySelector("#keep-current-btn");
+const useRevisionBtn = document.querySelector("#use-revision-btn");
+const noteReview = document.querySelector("#note-review");
+const noteReviewText = document.querySelector("#note-review-text");
+const downloadOriginalBtn = document.querySelector("#download-original-btn");
+const providerBtn = document.querySelector("#provider-btn");
 
 const BRAIN_KEY = "fastsudian.brain";
 const EDIT_KEY = "fastsudian.edits";
 const PREF_KEY = "fastsudian.preferences";
 const EVAL_KEY = "fastsudian.evalset";
+const NOTE_KEY = "fastsudian.active-note";
 
 let goldLog = "";
 let lastNote = null;
@@ -108,6 +122,13 @@ let activeDocument = {
   filename: "",
   dirty: false,
 };
+let lastClaimButton = null;
+let lastCueButton = null;
+let phonePane = "source";
+const phoneFocus = { source: null, note: null };
+let rebuildSnapshot = "";
+let pendingRevision = "";
+let originalDownload = "";
 
 function currentMode() {
   return modeInputs.find((input) => input.checked)?.value || "manual";
@@ -267,10 +288,187 @@ function syncPropertiesFold() {
   fold.open = !narrowPreview();
 }
 
+function persistActiveNote() {
+  try {
+    localStorage.setItem(
+      NOTE_KEY,
+      JSON.stringify({
+        ...activeDocument,
+        title: titleInput.value.trim(),
+        transcript: transcriptInput.value,
+        youtubeUrl: urlInput.value.trim(),
+        previousMarkdown,
+        generatedMarkdown,
+      }),
+    );
+    return true;
+  } catch {
+    setStatus(formStatus, "Couldn’t save in this browser. Download your note.", "error");
+    return false;
+  }
+}
+
+function restoreActiveNote() {
+  let stored = null;
+  try {
+    const raw = localStorage.getItem(NOTE_KEY);
+    if (!raw) return;
+    stored = raw.startsWith("{") ? JSON.parse(raw) : { markdown: raw };
+  } catch {
+    return;
+  }
+  if (!stored?.markdown) return;
+  if (stored.title) titleInput.value = stored.title;
+  if (stored.transcript) transcriptInput.value = stored.transcript;
+  if (stored.youtubeUrl) urlInput.value = stored.youtubeUrl;
+  if (stored.previousMarkdown) previousMarkdown = stored.previousMarkdown;
+  activeDocument = {
+    id: stored.id || `note-${Date.now()}`,
+    revision: stored.revision || 1,
+    markdown: stored.markdown,
+    filename: stored.filename || "note.md",
+    dirty: Boolean(stored.dirty),
+  };
+  lastNote = { markdown: stored.markdown, filename: activeDocument.filename, title: stored.title || "" };
+  generatedMarkdown = stored.generatedMarkdown || stored.markdown;
+  showPreview(stored.markdown);
+}
+
+function generatedSectionsChanged(before, after) {
+  const headings = ["Summary", "Overview", "Key ideas", "Walkthrough", "Definitions"];
+  return headings.some((heading) => {
+    const left = locateSections(before, heading)[0]?.body || "";
+    const right = locateSections(after, heading)[0]?.body || "";
+    return left.trim() !== right.trim();
+  });
+}
+
+function showRebuildReview(snapshot, revision) {
+  rebuildSnapshot = snapshot;
+  pendingRevision = revision;
+  rebuildReview.hidden = false;
+  rebuildReviewText.textContent =
+    "Generated sections changed. Keep the current note, or use this revision. Personal notes stay in the current text until you choose.";
+}
+
+function hideRebuildReview() {
+  rebuildReview.hidden = true;
+  rebuildSnapshot = "";
+  pendingRevision = "";
+}
+
+function showNoteReview(reason, original) {
+  originalDownload = original || previousMarkdown || currentEditedMarkdown();
+  noteReview.hidden = false;
+  noteReviewText.textContent = reason;
+}
+
+function wireClaimRefs() {
+  const pattern = /(\d+:\d{2}(?::\d{2})?|paragraph \d+)/g;
+  const walker = document.createTreeWalker(renderedPreview, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    const text = node.nodeValue || "";
+    if (!pattern.test(text)) return;
+    pattern.lastIndex = 0;
+    const parent = node.parentElement;
+    if (!parent || parent.closest("button, a, summary")) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    text.replace(pattern, (match, _g, offset) => {
+      if (offset > last) frag.append(text.slice(last, offset));
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "claim-ref";
+      button.dataset.ref = match;
+      button.textContent = match;
+      frag.append(button);
+      last = offset + match.length;
+      return match;
+    });
+    if (last < text.length) frag.append(text.slice(last));
+    parent.replaceChild(frag, node);
+  });
+  renderedPreview.querySelectorAll("a").forEach((link) => {
+    const label = (link.textContent || "").trim();
+    if (!/^\d+:\d{2}(?::\d{2})?$/.test(label)) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "claim-ref";
+    button.dataset.ref = label;
+    button.textContent = label;
+    const external = link.cloneNode(true);
+    external.className = "claim-external";
+    external.textContent = `Open ${label} on YouTube`;
+    link.replaceWith(button, external);
+  });
+}
+
+function clockSeconds(value) {
+  const parts = String(value || "")
+    .split(":")
+    .map((part) => Number(part));
+  if (parts.some((part) => !Number.isFinite(part))) return null;
+  return parts.reduce((total, part) => total * 60 + part, 0);
+}
+
+function cueForRef(ref) {
+  const buttons = [...document.querySelectorAll("#cue-list .cue")];
+  const exact = buttons.find((button) => button.textContent.trim().startsWith(ref));
+  if (exact) return exact;
+  const target = clockSeconds(ref);
+  if (target == null) return null;
+  let chosen = null;
+  buttons.forEach((button) => {
+    const clock = button.textContent.trim().split(/\s+/)[0];
+    const start = clockSeconds(clock);
+    if (start != null && start <= target) chosen = button;
+  });
+  return chosen;
+}
+
+function highlightCue(ref, claimButton) {
+  const buttons = [...document.querySelectorAll("#cue-list .cue")];
+  const match = cueForRef(ref);
+  buttons.forEach((button) => button.classList.toggle("cue-active", button === match));
+  const evidence = document.querySelector("#cue-evidence");
+  if (evidence) {
+    evidence.hidden = false;
+    evidence.textContent = match ? match.textContent.replace(ref, "").trim() : "No matching cue for this claim.";
+  }
+  lastClaimButton = claimButton;
+  lastCueButton = match || null;
+  if (backToClaimBtn) backToClaimBtn.hidden = !claimButton;
+  if (narrowPreview()) setPhonePane("source", match || document.querySelector("#cue-panel"));
+  else match?.focus();
+}
+
+function paneRoot(pane) {
+  return pane === "note" ? previewWrap : document.querySelector("#transcript-wrap");
+}
+
+function canFocus(el) {
+  return Boolean(el && document.contains(el) && !el.disabled && typeof el.focus === "function" && el.offsetParent !== null);
+}
+
+function setPhonePane(pane, focusTarget) {
+  const active = document.activeElement;
+  if (phonePane && paneRoot(phonePane)?.contains(active)) phoneFocus[phonePane] = active;
+  phonePane = pane;
+  document.body.dataset.phonePane = pane;
+  phoneSourceBtn?.setAttribute("aria-pressed", pane === "source" ? "true" : "false");
+  phoneNoteBtn?.setAttribute("aria-pressed", pane === "note" ? "true" : "false");
+  const fallback = pane === "note" ? (previewMode === "source" ? sourcePreview : renderedPreview) : transcriptInput;
+  const restore = [focusTarget, phoneFocus[pane], fallback].find((el) => canFocus(el));
+  restore?.focus();
+}
+
 function showPreview(markdown) {
   lastNote = { ...(lastNote || {}), markdown };
   sourcePreview.value = markdown;
   renderedPreview.innerHTML = renderNoteHtml(markdown);
+  wireClaimRefs();
   previewEmpty.hidden = true;
   renderedPreview.hidden = false;
   syncPropertiesFold();
@@ -404,12 +602,22 @@ async function writeNote(extra = {}) {
     setStatus(formStatus, "Paste a JSON or Markdown result before rendering it.", "error");
     return;
   }
+  const current = currentEditedMarkdown();
+  if (current) {
+    const inspection = inspectNoteBoundaries(current);
+    if (!inspection.ok) {
+      showNoteReview(`${inspection.reason} The original note is still available to download.`, current);
+      setStatus(formStatus, `${inspection.reason} The last note and download are unchanged.`, "error");
+      return;
+    }
+  }
   const seq = ++requestSeq;
   const source = transcriptInput.value;
+  const snapshot = current;
   buildBtn.disabled = true;
   renderResultBtn.disabled = true;
   buildBtn.setAttribute("aria-busy", "true");
-  setStatus(formStatus, extra.intent === "provider" ? "Generating with the configured provider…" : extra.chatgptResult ? "Rendering the pasted result…" : "Writing the transcript-only note…");
+  setStatus(formStatus, extra.intent === "provider" ? "Generating with OpenAI…" : extra.chatgptResult ? "Rendering the pasted result…" : "Writing the transcript-only note…");
   try {
     const data = await writeNoteRequest(extra);
     if (seq !== requestSeq || source !== transcriptInput.value) return;
@@ -420,6 +628,7 @@ async function writeNote(extra = {}) {
     pendingProposal = null;
     proposalWrap.hidden = true;
     checklistWrap.hidden = true;
+    noteReview.hidden = true;
     if (data.prompt) {
       compiledPrompt.value = data.prompt;
       promptWrap.hidden = false;
@@ -428,10 +637,20 @@ async function writeNote(extra = {}) {
     rememberDocument(data);
     showPreview(data.markdown);
     renderCues(data);
+    persistActiveNote();
+    if (snapshot && generatedSectionsChanged(snapshot, data.markdown) && myNotesState(snapshot).status !== "absent") {
+      showRebuildReview(snapshot, data.markdown);
+    } else {
+      hideRebuildReview();
+    }
     revealNarrowSummary();
+    if (narrowPreview()) setPhonePane("note", viewRenderedBtn);
     setStatus(formStatus, data.message, "ok");
   } catch (err) {
     if (seq !== requestSeq) return;
+    if (/Review the note|My notes section|code fence/i.test(err.message)) {
+      showNoteReview(err.message, previousMarkdown || snapshot);
+    }
     setStatus(formStatus, `${err.message} The last note and download are unchanged.`, "error");
   } finally {
     if (seq === requestSeq) {
@@ -466,6 +685,8 @@ function renderCues(data) {
         evidence.hidden = false;
         evidence.textContent = cue.text;
       }
+      document.querySelectorAll("#cue-list .cue").forEach((item) => item.classList.toggle("cue-active", item === button));
+      lastCueButton = button;
       button.focus();
     });
     list.append(button);
@@ -488,6 +709,8 @@ renderLogs();
 renderGoldLog();
 loadBrain().catch((err) => setStatus(formStatus, err.message, "error"));
 renderEvalList();
+document.body.dataset.phonePane = "source";
+restoreActiveNote();
 
 urlInput.addEventListener("change", lookupTitle);
 urlInput.addEventListener("blur", lookupTitle);
@@ -883,12 +1106,7 @@ saveEditsBtn.addEventListener("click", () => {
   activeDocument.markdown = markdown;
   activeDocument.dirty = false;
   rememberEdit(generatedMarkdown || markdown, markdown);
-  try {
-    localStorage.setItem("fastsudian.active-note", markdown);
-  } catch {
-    setStatus(formStatus, "Couldn’t save in this browser. Download your note.", "error");
-    return;
-  }
+  if (!persistActiveNote()) return;
   if (editReasonInput) editReasonInput.value = "";
   setStatus(formStatus, "Saved your preview edits in this browser. Download writes the edited note.", "ok");
 });
@@ -982,6 +1200,7 @@ abBtn.addEventListener("click", async () => {
     abA.innerHTML = renderCompareHtml(draftA.markdown);
     abB.innerHTML = renderCompareHtml(draftB.markdown);
     abWrap.hidden = false;
+    abWrap.open = true;
     abConfirm.hidden = true;
     lastTranscript = transcriptInput.value;
     setStatus(formStatus, "Pick the draft you prefer. The brain stays unchanged until you confirm a gold example.", "ok");
@@ -1074,7 +1293,23 @@ sourcePreview.addEventListener("input", () => {
   if (lastNote) lastNote.markdown = sourcePreview.value;
 });
 
-document.querySelector("#provider-btn")?.addEventListener("click", async () => {
+providerBtn?.addEventListener("click", async () => {
+  let openai = false;
+  try {
+    const response = await fetch("/api/health");
+    const data = await response.json();
+    openai = Boolean(data.openai);
+  } catch {
+    openai = false;
+  }
+  if (!openai) {
+    setStatus(formStatus, "Generate with OpenAI needs OPENAI_API_KEY. Create a transcript-only note, or paste a result.", "error");
+    return;
+  }
+  const ok = window.confirm(
+    "Generate with OpenAI? This sends the current transcript and style brain to the server. Personal notes stay in this browser.",
+  );
+  if (!ok) return;
   await writeNote({ intent: "provider" });
 });
 
@@ -1096,6 +1331,14 @@ document.querySelector("#new-note-btn")?.addEventListener("click", () => {
   renderedPreview.hidden = true;
   previewEmpty.hidden = false;
   sourcePreview.value = "";
+  hideRebuildReview();
+  noteReview.hidden = true;
+  document.querySelector("#cue-panel").hidden = true;
+  try {
+    localStorage.removeItem(NOTE_KEY);
+  } catch {
+    /* keep the in-memory reset even if storage is blocked */
+  }
   setStatus(formStatus, "Started a new note.", "ok");
 });
 
@@ -1106,6 +1349,48 @@ document.querySelector("#update-note-btn")?.addEventListener("click", async () =
   }
   previousMarkdown = currentEditedMarkdown() || previousMarkdown;
   await writeNote({ intent: "transcript" });
+});
+
+phoneSourceBtn?.addEventListener("click", () => setPhonePane("source"));
+phoneNoteBtn?.addEventListener("click", () => setPhonePane("note"));
+
+renderedPreview.addEventListener("click", (event) => {
+  const button = event.target.closest(".claim-ref");
+  if (!button) return;
+  highlightCue(button.dataset.ref, button);
+});
+
+backToClaimBtn?.addEventListener("click", () => {
+  if (narrowPreview()) setPhonePane("note", lastClaimButton);
+  else lastClaimButton?.focus();
+});
+
+keepCurrentBtn?.addEventListener("click", () => {
+  if (!rebuildSnapshot) return;
+  rememberDocument({ markdown: rebuildSnapshot, filename: activeDocument.filename });
+  showPreview(rebuildSnapshot);
+  persistActiveNote();
+  hideRebuildReview();
+  setStatus(formStatus, "Kept the current note. The revision was not applied.", "ok");
+});
+
+useRevisionBtn?.addEventListener("click", () => {
+  if (!pendingRevision) return;
+  const personal = myNotesState(rebuildSnapshot);
+  const section = personal.status === "absent" ? "" : `## My notes\n\n${personal.body}\n`;
+  const next = section ? replaceSection(pendingRevision, "My notes", section) || pendingRevision : pendingRevision;
+  rememberDocument({ markdown: next, filename: activeDocument.filename });
+  generatedMarkdown = pendingRevision;
+  showPreview(next);
+  persistActiveNote();
+  hideRebuildReview();
+  setStatus(formStatus, "Using the rebuilt revision. Personal notes were kept.", "ok");
+});
+
+downloadOriginalBtn?.addEventListener("click", () => {
+  const markdown = originalDownload || previousMarkdown || currentEditedMarkdown();
+  if (!markdown) return;
+  downloadText(activeDocument.filename || "original-note.md", markdown);
 });
 
 startDesignSkills().catch(() => {});

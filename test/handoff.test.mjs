@@ -60,6 +60,27 @@ test("blank paste and unknown intent are rejected without replacing a note", asy
   assert.equal(unknown.status, 400);
 });
 
+test("advanced tools start closed and phones have Source and Note navigation", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(html, /<details id="brain-wrap"/);
+  assert.match(html, /<details id="eval-wrap">/);
+  assert.match(html, /<details id="edit-log-wrap">/);
+  assert.match(html, /<details id="preference-log-wrap">/);
+  assert.equal(/<details[^>]*\sopen/.test(html), false);
+  assert.match(html, /id="phone-source-btn"/);
+  assert.match(html, /id="phone-note-btn"/);
+  assert.match(html, />Source</);
+  assert.match(html, />Note</);
+  assert.match(css, /--target: 44px/);
+  assert.match(css, /body\[data-phone-pane="source"\] \.preview-section \{ display: none; \}/);
+  assert.match(app, /setPhonePane/);
+  assert.match(app, /Back to claim|backToClaimBtn/);
+  assert.match(app, /Couldn’t save in this browser. Download your note./);
+});
+
 test("a gold example omits private notes and an ambiguous note is left out", () => {
   const kept = compactStudyExample("## Summary\n\nKeep this.\n\n## Transcript\n\nOLD\n\n## My notes\n\nPRIVATE\n");
   assert.match(kept, /Keep this/);
